@@ -3,6 +3,8 @@ import { copy, lessons, type Lang } from "./content";
 import "./style.css";
 import { languages, levels, targets, names, topics, type Course } from './courses/catalog';
 import { extra } from './components/extra';
+import { foundation } from './courses/foundation';
+import FoundationViewer from './components/FoundationViewer';
 function read<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -27,7 +29,7 @@ function App() {
     const d = read<unknown>("mt-done", []);
     return Array.isArray(d)
       ? d.filter(
-          (x) => typeof x === "string" && lessons.some((l) => l.id === x),
+          (x) => typeof x === "string" && [...lessons, ...foundation].some((l) => l.id === x),
         )
       : [];
   });
@@ -42,6 +44,7 @@ function App() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; save('mt-dark', dark); }, [dark]);
   useEffect(() => save('mt-goal', goal), [goal]);
+  const fullLesson = foundation.find(l=>l.id===page);
   const lesson = lessons.find((l) => l.id === page);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -68,7 +71,7 @@ function App() {
   }
   function paths() {
     return <div className="paths">{languages.map(c => {
-      const items = lessons.filter(l => l.course === c);
+      const items = [...lessons,...foundation].filter(l => l.course === c);
       return <article className="tile" key={c}>
         <span className="flag">{c.toUpperCase()}</span><span className="level">A1 – C2</span>
         <h2>{names[lang][c]}</h2><p>340 · {e.planned} / {items.length} · {e.available}</p>
@@ -83,8 +86,9 @@ function App() {
       <div className="paths">{levels.map((level,i)=>{
         if(filter!=='all' && filter!==level) return null;
         const items=lessons.filter(l=>l.course===course && l.level===level);
-        return <article className="tile" key={level}><span className="flag">{level}</span><h2>{topics[course][i]}</h2><p>{targets[i]} · {e.planned} / {items.length} · {e.available}</p>
-        <div className="lessonlist">{items.length ? items.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>):<p>{e.empty}</p>}</div></article>;
+        const full=level==='A1'?foundation.filter(l=>l.course===course):[];
+        return <article className="tile" key={level}><span className="flag">{level}</span><h2>{topics[course][i]}</h2><p>{targets[i]} · {e.planned} / {items.length+full.length} · {e.available}</p>
+        <div className="lessonlist">{full.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>)}{items.length ? items.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>):full.length?null:<p>{e.empty}</p>}</div></article>;
       })}</div></>;
   }
   return (
@@ -141,7 +145,7 @@ function App() {
             </section>
             <h2 className="sectiontitle">{t.explore}</h2>
             {paths()}
-            <section className="tile"><h2>{e.skills}</h2><p>{e.skillList}</p><p>3 · A1–C2 · 1'020 {e.planned} / {lessons.length} {e.available}</p></section>
+            <section className="tile"><h2>{e.skills}</h2><p>{e.skillList}</p><p>3 · A1–C2 · 1'020 {e.planned} / {lessons.length+foundation.length} {e.available}</p></section>
           </>
         )}
         {page === "courses" && (
@@ -155,7 +159,7 @@ function App() {
             <h1>{t.progress}</h1>
             <div className="stats">
               <article>
-                <strong>{done.length}/{lessons.length}</strong>
+                <strong>{done.length}/{lessons.length+foundation.length}</strong>
                 {t.completed}
               </article>
               <article>
@@ -180,6 +184,7 @@ function App() {
           </>
         )}
         {page === 'test' && <article className="lesson"><h1>{e.test}</h1><p>{e.testNote}</p><div className="tabs">{languages.map(c=><button key={c} aria-pressed={course===c} onClick={()=>{setCourse(c);setAnswers({});}}>{names[lang][c]}</button>)}</div>{lessons.filter(l=>l.course===course).map(l=><section key={l.id}><h3>{l.question}</h3>{l.options.map((o,i)=><button className={'option '+(answers[l.id]===i?'chosen':'')} key={o} onClick={()=>setAnswers(old=>({...old,[l.id]:i}))}>{o}</button>)}</section>)}<p role="status">{e.result}: {lessons.filter(l=>l.course===course && answers[l.id]===l.correct).length}/{lessons.filter(l=>l.course===course).length}</p><button className="secondary" onClick={()=>setAnswers({})}>{t.reset}</button></article>}
+        {fullLesson && <FoundationViewer key={fullLesson.id} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>setDone(old=>old.includes(fullLesson.id)?old:[...old,fullLesson.id])}/>}
         {lesson && (
           <article className="lesson">
             <span className="level">
