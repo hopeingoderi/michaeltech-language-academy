@@ -4,14 +4,18 @@ import "./style.css";
 import { languages, levels, targets, names, topics, type Course } from './courses/catalog';
 import { extra } from './components/extra';
 import { foundation } from './courses/foundation';
+import { foundation2 } from './courses/foundation2';
 import FoundationViewer from './components/FoundationViewer';
+
+const allFoundation = [...foundation, ...foundation2];
+
 const activeLessons = lessons.filter(
   l => l.level !== 'A1'
 );
 
 const availableLessons = [
   ...activeLessons,
-  ...foundation
+  ...allFoundation
 ];
 function read<T>(key: string, fallback: T): T {
   try {
@@ -37,7 +41,7 @@ function App() {
     const d = read<unknown>("mt-done", []);
     return Array.isArray(d)
       ? d.filter(
-          (x) => typeof x === "string" && [...lessons, ...foundation].some((l) => l.id === x),
+          (x) => typeof x === "string" && [...lessons, ...allFoundation].some((l) => l.id === x),
         )
       : [];
   });
@@ -52,7 +56,7 @@ function App() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; save('mt-dark', dark); }, [dark]);
   useEffect(() => save('mt-goal', goal), [goal]);
-  const fullLesson = foundation.find(l=>l.id===page);
+  const fullLesson = allFoundation.find(l=>l.id===page);
   const lesson = lessons.find((l) => l.id === page);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -98,7 +102,7 @@ function App() {
         const items = activeLessons.filter(
        l => l.course === course && l.level === level
       );
-        const full=level==='A1'?foundation.filter(l=>l.course===course):[];
+        const full=level==='A1'?allFoundation.filter(l=>l.course===course):[];
         return <article className="tile" key={level}><span className="flag">{level}</span><h2>{topics[course][i]}</h2><p>{targets[i]} · {e.planned} / {items.length+full.length} · {e.available}</p>
         <div className="lessonlist">{full.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>)}{items.length ? items.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>):full.length?null:<p>{e.empty}</p>}</div></article>;
       })}</div></>;
