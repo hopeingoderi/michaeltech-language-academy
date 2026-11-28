@@ -5,10 +5,14 @@ import { languages, levels, targets, names, topics, type Course } from './course
 import { extra } from './components/extra';
 import { foundation } from './courses/foundation';
 import { foundation2 } from './courses/foundation2';
+import { foundation3 } from "./courses/foundation3";
 import FoundationViewer from './components/FoundationViewer';
 
-const allFoundation = [...foundation, ...foundation2];
-
+const allFoundation = [
+  ...foundation,
+  ...foundation2,
+  ...foundation3
+];
 const activeLessons = lessons.filter(
   l => l.level !== 'A1'
 );

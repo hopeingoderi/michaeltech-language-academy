@@ -528,3 +528,9 @@ footer {
         transition: none !important;
     }
 }
+/* Premium lesson readability */
+.premium-lesson { max-width: 900px; color: var(--text); }
+.premium-lesson .lesson-intro { font-size: 1.1rem; color: var(--text); line-height: 1.75; }
+.premium-lesson h2 { margin-top: 32px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); }
+.premium-lesson .grammar-rules { display: grid; gap: 10px; }
+.premium-lesson .grammar-rules p { margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--soft); color: var(--text); line-height: 1.7; }

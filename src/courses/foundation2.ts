@@ -53,10 +53,7 @@ export const foundation2: FoundationLesson[] = [
         "The weekend starts tomorrow."
       ]
     ],
-    "dialogue": [
-      "A: Welcher Tag ist heute?",
-      "B: Heute ist Montag."
-    ],
+    "dialogue": ["A: Welcher Tag ist heute?", "B: Heute ist Montag.", "A: Hast du am Freitag frei?", "B: Ja, am Freitag habe ich frei."],
     "pronunciation": "Betone Montag auf Mon-.",
     "reading": "Am Donnerstag lerne ich. Am Freitag habe ich frei. Am Samstag spiele ich Fussball. Am Sonntag ruhe ich mich aus.",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -216,10 +213,7 @@ export const foundation2: FoundationLesson[] = [
         "Das Wochenende beginnt morgen."
       ]
     ],
-    "dialogue": [
-      "A: What day is it today?",
-      "B: Today is Monday."
-    ],
+    "dialogue": ["A: What day is it today?", "B: Today is Monday.", "A: Do you have Friday off?", "B: Yes, I have Friday off."],
     "pronunciation": "Stress the first syllable of Monday.",
     "reading": "I study on Thursday. I have Friday off. I play football on Saturday. I rest on Sunday.",
     "speaking": "Say five sentences of your own about the topic.",
@@ -379,10 +373,7 @@ export const foundation2: FoundationLesson[] = [
         "Das Wochenende beginnt morgen."
       ]
     ],
-    "dialogue": [
-      "A: Quel jour sommes-nous ?",
-      "B: Aujourd’hui, c’est lundi."
-    ],
+    "dialogue": ["A: Quel jour sommes-nous ?", "B: Aujourd’hui, c’est lundi.", "A: Tu es libre vendredi ?", "B: Oui, je suis libre vendredi."],
     "pronunciation": "Dans lundi, un est nasal.",
     "reading": "J’étudie jeudi. Je suis libre vendredi. Je joue au football samedi. Je me repose dimanche.",
     "speaking": "Dis cinq phrases personnelles sur le thème.",
@@ -541,10 +532,7 @@ export const foundation2: FoundationLesson[] = [
         "When does the film start?"
       ]
     ],
-    "dialogue": [
-      "A: Wie spät ist es?",
-      "B: Es ist acht Uhr."
-    ],
+    "dialogue": ["A: Wie spät ist es?", "B: Es ist halb neun.", "A: Wann beginnt der Kurs?", "B: Um neun Uhr."],
     "pronunciation": "Übe acht und Nacht mit ch.",
     "reading": "Es ist Viertel nach neun. Es ist Viertel vor zehn. Ich komme um zehn Uhr. Der Kurs beginnt um elf Uhr.",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -703,10 +691,7 @@ export const foundation2: FoundationLesson[] = [
         "Wann beginnt der Film?"
       ]
     ],
-    "dialogue": [
-      "A: What time is it?",
-      "B: It is eight o’clock."
-    ],
+    "dialogue": ["A: What time is it?", "B: It is half past eight.", "A: When does the class start?", "B: At nine o’clock."],
     "pronunciation": "Practise the silent w in two.",
     "reading": "It is quarter past nine. It is quarter to ten. I arrive at ten o’clock. The class starts at eleven.",
     "speaking": "Say five sentences of your own about the topic.",
@@ -865,10 +850,7 @@ export const foundation2: FoundationLesson[] = [
         "Wann beginnt der Film?"
       ]
     ],
-    "dialogue": [
-      "A: Quelle heure est-il ?",
-      "B: Il est huit heures."
-    ],
+    "dialogue": ["A: Quelle heure est-il ?", "B: Il est huit heures et demie.", "A: À quelle heure commence le cours ?", "B: À neuf heures."],
     "pronunciation": "Fais la liaison dans dix heures.",
     "reading": "Il est neuf heures et quart. Il est dix heures moins le quart. J’arrive à dix heures. Le cours commence à onze heures.",
     "speaking": "Dis cinq phrases personnelles sur le thème.",
@@ -1028,10 +1010,7 @@ export const foundation2: FoundationLesson[] = [
         "I go to bed."
       ]
     ],
-    "dialogue": [
-      "A: Wann stehst du auf?",
-      "B: Ich stehe um sieben Uhr auf."
-    ],
+    "dialogue": ["A: Wann stehst du auf?", "B: Um sieben Uhr.", "A: Was machst du dann?", "B: Ich frühstücke und gehe zur Arbeit."],
     "pronunciation": "Betone auf in aufstehen.",
     "reading": "Ich gehe zur Arbeit. Ich esse um zwölf Uhr. Ich mache eine Pause. Ich komme nach Hause.",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -1191,10 +1170,7 @@ export const foundation2: FoundationLesson[] = [
         "Ich gehe ins Bett."
       ]
     ],
-    "dialogue": [
-      "A: When do you get up?",
-      "B: I get up at seven."
-    ],
+    "dialogue": ["A: When do you get up?", "B: At seven.", "A: What do you do then?", "B: I have breakfast and go to work."],
     "pronunciation": "Stress get up naturally in a sentence.",
     "reading": "I go to work. I eat at twelve. I take a break. I come home.",
     "speaking": "Say five sentences of your own about the topic.",
@@ -1354,10 +1330,7 @@ export const foundation2: FoundationLesson[] = [
         "Ich gehe ins Bett."
       ]
     ],
-    "dialogue": [
-      "A : À quelle heure te lèves-tu ?",
-      "B : Je me lève à sept heures."
-    ],
+    "dialogue": ["A: À quelle heure te lèves-tu ?", "B: À sept heures.", "A: Qu’est-ce que tu fais ensuite ?", "B: Je prends mon petit-déjeuner et je vais au travail."],
     "pronunciation": "Distingue lève et lever.",
     "reading": "Je vais au travail. Je mange à midi. Je fais une pause. Je rentre à la maison.",
     "speaking": "Dis cinq phrases personnelles sur le thème.",
@@ -1517,10 +1490,7 @@ export const foundation2: FoundationLesson[] = [
         "The bill, please."
       ]
     ],
-    "dialogue": [
-      "A: Was möchten Sie trinken?",
-      "B: Ich möchte einen Kaffee."
-    ],
+    "dialogue": ["A: Was möchten Sie trinken?", "B: Ein Wasser, bitte.", "A: Möchten Sie auch etwas essen?", "B: Ja, eine Suppe, bitte."],
     "pronunciation": "Übe das ö in möchte.",
     "reading": "Ich mag Reis. Ich esse kein Fleisch. Die Suppe ist warm. Der Apfel ist rot.",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -1680,10 +1650,7 @@ export const foundation2: FoundationLesson[] = [
         "Die Rechnung, bitte."
       ]
     ],
-    "dialogue": [
-      "A: What would you like to drink?",
-      "B: I would like a coffee."
-    ],
+    "dialogue": ["A: What would you like to drink?", "B: Water, please.", "A: Would you like something to eat too?", "B: Yes, some soup, please."],
     "pronunciation": "Practise /θ/ in thirsty.",
     "reading": "I like rice. I do not eat meat. The soup is warm. The apple is red.",
     "speaking": "Say five sentences of your own about the topic.",
@@ -1843,10 +1810,7 @@ export const foundation2: FoundationLesson[] = [
         "Die Rechnung, bitte."
       ]
     ],
-    "dialogue": [
-      "A : Vous désirez boire quelque chose ?",
-      "B : Je voudrais un café."
-    ],
+    "dialogue": ["A: Qu’est-ce que vous voulez boire ?", "B: De l’eau, s’il vous plaît.", "A: Vous voulez aussi manger quelque chose ?", "B: Oui, une soupe, s’il vous plaît."],
     "pronunciation": "Prononce faim avec une voyelle nasale.",
     "reading": "J’aime le riz. Je ne mange pas de viande. La soupe est chaude. La pomme est rouge.",
     "speaking": "Dis cinq phrases personnelles sur le thème.",
@@ -2006,10 +1970,7 @@ export const foundation2: FoundationLesson[] = [
         "Here is your change."
       ]
     ],
-    "dialogue": [
-      "A: Was kostet das?",
-      "B: Das kostet fünf Franken."
-    ],
+    "dialogue": ["A: Was kostet das Brot?", "B: Drei Franken.", "A: Ich nehme zwei Brote, bitte.", "B: Das macht sechs Franken."],
     "pronunciation": "Übe ei in Preis.",
     "reading": "Haben Sie Brot? Ich nehme das. Das ist zu teuer. Kann ich mit Karte bezahlen?",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -2168,10 +2129,7 @@ export const foundation2: FoundationLesson[] = [
         "Hier ist Ihr Wechselgeld."
       ]
     ],
-    "dialogue": [
-      "A: How much does that cost?",
-      "B: That costs five francs."
-    ],
+    "dialogue": ["A: How much is the bread?", "B: Three francs.", "A: Two loaves, please.", "B: That’s six francs."],
     "pronunciation": "Practise /tʃ/ in checkout.",
     "reading": "Do you have bread? I’ll take that. That is too expensive. Can I pay by card?",
     "speaking": "Say five sentences of your own about the topic.",
@@ -2331,10 +2289,7 @@ export const foundation2: FoundationLesson[] = [
         "Hier ist Ihr Wechselgeld."
       ]
     ],
-    "dialogue": [
-      "A: Combien ça coûte ?",
-      "B: Ça coûte cinq francs."
-    ],
+    "dialogue": ["A: Combien coûte le pain ?", "B: Trois francs.", "A: Je prends deux pains, s’il vous plaît.", "B: Ça fait six francs."],
     "pronunciation": "Prononce cher /ʃɛʁ/.",
     "reading": "Vous avez du pain ? Je prends ça. C’est trop cher. Je peux payer par carte ?",
     "speaking": "Dis cinq phrases personnelles sur le thème.",
@@ -2494,10 +2449,7 @@ export const foundation2: FoundationLesson[] = [
         "The door is open."
       ]
     ],
-    "dialogue": [
-      "A: Wo ist der Schlüssel?",
-      "B: Er liegt auf dem Tisch."
-    ],
+    "dialogue": ["A: Wohnst du in einer Wohnung?", "B: Ja, in Bern.", "A: Wie viele Zimmer hat sie?", "B: Sie hat drei Zimmer."],
     "pronunciation": "Übe das ü in Küche.",
     "reading": "Das Bett steht im Schlafzimmer. Hier ist das Bad. Wir haben einen Balkon. Der Tisch steht am Fenster.",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -2657,10 +2609,7 @@ export const foundation2: FoundationLesson[] = [
         "Die Tür ist offen."
       ]
     ],
-    "dialogue": [
-      "A: Where is the key?",
-      "B: It is on the table."
-    ],
+    "dialogue": ["A: Do you live in a flat?", "B: Yes, in Bern.", "A: How many rooms does it have?", "B: It has three rooms."],
     "pronunciation": "Practise /h/ in house.",
     "reading": "The bed is in the bedroom. Here is the bathroom. We have a balcony. The table is by the window.",
     "speaking": "Say five sentences of your own about the topic.",
@@ -2820,10 +2769,7 @@ export const foundation2: FoundationLesson[] = [
         "Die Tür ist offen."
       ]
     ],
-    "dialogue": [
-      "A : Où est la clé ?",
-      "B : Elle est sur la table."
-    ],
+    "dialogue": ["A: Tu habites dans un appartement ?", "B: Oui, à Berne.", "A: Il a combien de pièces ?", "B: Il a trois pièces."],
     "pronunciation": "Distingue petit et petite.",
     "reading": "Le lit est dans la chambre. Voici la salle de bains. Nous avons un balcon. La table est près de la fenêtre.",
     "speaking": "Dis cinq phrases personnelles sur le thème.",
@@ -2983,10 +2929,7 @@ export const foundation2: FoundationLesson[] = [
         "Are you coming along?"
       ]
     ],
-    "dialogue": [
-      "A: Was machst du gern?",
-      "B: Ich spiele gern Fussball."
-    ],
+    "dialogue": ["A: Was machst du gern in deiner Freizeit?", "B: Ich spiele gern Fussball.", "A: Spielst du am Samstag?", "B: Ja, kommst du mit?"],
     "pronunciation": "Übe sp in spielen.",
     "reading": "Ich schwimme gern. Sie tanzt am Samstag. Wir spielen Karten. Er liest gern.",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -3146,10 +3089,7 @@ export const foundation2: FoundationLesson[] = [
         "Kommst du mit?"
       ]
     ],
-    "dialogue": [
-      "A: What do you like doing?",
-      "B: I like playing football."
-    ],
+    "dialogue": ["A: What do you like doing in your free time?", "B: I like playing football.", "A: Are you playing on Saturday?", "B: Yes, do you want to join me?"],
     "pronunciation": "Practise /ŋ/ in swimming.",
     "reading": "I like swimming. She dances on Saturday. We play cards. He likes reading.",
     "speaking": "Say five sentences of your own about the topic.",
@@ -3309,10 +3249,7 @@ export const foundation2: FoundationLesson[] = [
         "Kommst du mit?"
       ]
     ],
-    "dialogue": [
-      "A: Qu’est-ce que tu aimes faire ?",
-      "B: J’aime jouer au football."
-    ],
+    "dialogue": ["A: Qu’est-ce que tu aimes faire pendant ton temps libre ?", "B: J’aime jouer au football.", "A: Tu joues samedi ?", "B: Oui, tu veux venir ?"],
     "pronunciation": "Dans loisirs, prononce s comme /z/.",
     "reading": "J’aime nager. Elle danse samedi. Nous jouons aux cartes. Il aime lire.",
     "speaking": "Dis cinq phrases personnelles sur le thème.",
@@ -3472,10 +3409,7 @@ export const foundation2: FoundationLesson[] = [
         "I have tomorrow off."
       ]
     ],
-    "dialogue": [
-      "A: Hast du morgen Zeit?",
-      "B: Ja, morgen habe ich frei."
-    ],
+    "dialogue": ["A: Hast du am Samstag Zeit?", "B: Ja, am Nachmittag.", "A: Möchtest du um drei Uhr Kaffee trinken?", "B: Gerne, bis Samstag!"],
     "pronunciation": "Lies langsam und deutlich.",
     "reading": "Ich esse einen Apfel. Ich möchte Tee. Das kostet zehn Franken. Ich bezahle mit Karte.",
     "speaking": "Sprich über das Thema in fünf eigenen Sätzen.",
@@ -3635,10 +3569,7 @@ export const foundation2: FoundationLesson[] = [
         "Morgen habe ich frei."
       ]
     ],
-    "dialogue": [
-      "A: Are you free tomorrow?",
-      "B: Yes, I have tomorrow off."
-    ],
+    "dialogue": ["A: Are you free on Saturday?", "B: Yes, in the afternoon.", "A: Would you like a coffee at three?", "B: Sure, see you on Saturday!"],
     "pronunciation": "Read aloud with natural sentence stress.",
     "reading": "I eat an apple. I would like tea. That costs ten francs. I pay by card.",
     "speaking": "Say five sentences of your own about the topic.",
@@ -3798,10 +3729,7 @@ export const foundation2: FoundationLesson[] = [
         "Morgen habe ich frei."
       ]
     ],
-    "dialogue": [
-      "A : Tu es libre demain ?",
-      "B : Oui, je suis libre demain."
-    ],
+    "dialogue": ["A: Tu es libre samedi ?", "B: Oui, l’après-midi.", "A: Tu veux prendre un café à trois heures ?", "B: Avec plaisir, à samedi !"],
     "pronunciation": "Lis à voix haute en respectant les liaisons.",
     "reading": "Je mange une pomme. Je voudrais du thé. Ça coûte dix francs. Je paie par carte.",
     "speaking": "Dis cinq phrases personnelles sur le thème.",

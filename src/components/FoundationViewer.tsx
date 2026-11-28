@@ -15,6 +15,17 @@ export default function FoundationViewer({
   const [audio, setAudio] = useState("");
   const labels = {
     de: {
+      grammar: "Grammatik",
+      vocabulary: "Wortschatz",
+      dialogue: "Dialog",
+      pronunciation: "Aussprache",
+      reading: "Lesen und Hören",
+      speaking: "Sprechen",
+      writing: "Schreiben",
+      back: "Zurück zu den Kursen",
+      audioError: "Audio nicht verfügbar",
+      lesson: "Lektion",
+
       cards: "Karteikarten",
       flip: "Umdrehen",
       next: "Weiter",
@@ -33,6 +44,17 @@ export default function FoundationViewer({
       fail: "Bitte wiederholen",
     },
     en: {
+      grammar: "Grammar",
+      vocabulary: "Vocabulary",
+      dialogue: "Dialogue",
+      pronunciation: "Pronunciation",
+      reading: "Reading and listening",
+      speaking: "Speaking",
+      writing: "Writing",
+      back: "Back to courses",
+      audioError: "Audio unavailable",
+      lesson: "Lesson",
+
       cards: "Flashcards",
       flip: "Flip card",
       next: "Next",
@@ -51,6 +73,17 @@ export default function FoundationViewer({
       fail: "Please retry",
     },
     fr: {
+      grammar: "Grammaire",
+      vocabulary: "Vocabulaire",
+      dialogue: "Dialogue",
+      pronunciation: "Prononciation",
+      reading: "Lecture et écoute",
+      speaking: "Expression orale",
+      writing: "Expression écrite",
+      back: "Retour aux cours",
+      audioError: "Audio indisponible",
+      lesson: "Leçon",
+
       cards: "Cartes mémoire",
       flip: "Retourner",
       next: "Suivant",
@@ -71,29 +104,32 @@ export default function FoundationViewer({
   }[l.course];
   function speak(s: string) {
     if (!("speechSynthesis" in window)) {
-      setAudio("Audio unavailable");
+      setAudio(labels.audioError);
       return;
     }
+    setAudio("");
     const u = new SpeechSynthesisUtterance(s);
     u.lang = { de: "de-DE", en: "en-GB", fr: "fr-FR" }[l.course];
     u.rate = 0.8;
-    u.onerror = () => setAudio("Audio unavailable");
+    u.onerror = (event) => {
+      if (event.error !== "canceled" && event.error !== "interrupted") setAudio(labels.audioError);
+    };
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
   }
   return (
-    <article className="lesson">
-      <span className="level">A1 · Module 1 · {l.id.slice(-2)}</span>
+    <article className="lesson premium-lesson" lang={l.course}>
+      <span className="level">A1 · {labels.lesson} {l.id.slice(-2)}</span>
       <h1>{l.title}</h1>
-      <p>{l.theory}</p>
-      <h2>Grammar / Grammatik / Grammaire</h2>
-      {l.grammar.map((s) => (
-        <p key={s}>{s}</p>
-      ))}
-      <h2>Vocabulary / Wortschatz / Vocabulaire</h2>
+      <p className="lesson-intro">{l.theory}</p>
+      <h2>{labels.grammar}</h2>
+      <div className="grammar-rules">
+        {l.grammar.map((s, i) => <p key={i}>{s}</p>)}
+      </div>
+      <h2>{labels.vocabulary}</h2>
       {l.vocabulary.map(([w, t]) => (
         <p key={w}>
-          <button className="secondary" onClick={() => speak(w)}>
+          <button className="secondary" aria-label={`${labels.audio}: ${w}`} onClick={() => speak(w)}>
             ▶
           </button>{" "}
           <strong>{w}</strong> — {t}
@@ -107,24 +143,24 @@ export default function FoundationViewer({
         course={l.course}
         speak={speak}
       />
-      <h2>Dialogue</h2>
+      <h2>{labels.dialogue}</h2>
       {l.dialogue.map((s) => (
         <p key={s}>{s}</p>
       ))}
       <button className="secondary" onClick={() => speak(l.dialogue.join(" "))}>
-        ▶ Audio
+        ▶ {labels.audio}
       </button>
       <p role="status">{audio}</p>
-      <h2>Pronunciation</h2>
+      <h2>{labels.pronunciation}</h2>
       <p>{l.pronunciation}</p>
-      <h2>Reading / Listening</h2>
+      <h2>{labels.reading}</h2>
       <button className="secondary" onClick={() => speak(l.reading)}>
-        ▶ Audio
+        ▶ {labels.audio}
       </button>
       <p>{l.reading}</p>
-      <h2>Speaking</h2>
+      <h2>{labels.speaking}</h2>
       <p>{l.speaking}</p>
-      <h2>Writing</h2>
+      <h2>{labels.writing}</h2>
       <p>{l.writing}</p>
       <ExerciseEngine
         questions={l.exercises}
@@ -133,7 +169,7 @@ export default function FoundationViewer({
         labels={labels}
       />
       <button className="secondary" onClick={onBack}>
-        Back / Zurück / Retour
+        {labels.back}
       </button>
     </article>
   );
