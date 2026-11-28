@@ -5,6 +5,14 @@ import { languages, levels, targets, names, topics, type Course } from './course
 import { extra } from './components/extra';
 import { foundation } from './courses/foundation';
 import FoundationViewer from './components/FoundationViewer';
+const activeLessons = lessons.filter(
+  l => l.level !== 'A1'
+);
+
+const availableLessons = [
+  ...activeLessons,
+  ...foundation
+];
 function read<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -71,7 +79,9 @@ function App() {
   }
   function paths() {
     return <div className="paths">{languages.map(c => {
-      const items = [...lessons,...foundation].filter(l => l.course === c);
+      const items = availableLessons.filter(
+         l => l.course === c
+     );
       return <article className="tile" key={c}>
         <span className="flag">{c.toUpperCase()}</span><span className="level">A1 – C2</span>
         <h2>{names[lang][c]}</h2><p>340 · {e.planned} / {items.length} · {e.available}</p>
@@ -85,7 +95,9 @@ function App() {
       <select aria-label={e.all} value={filter} onChange={ev=>setFilter(ev.target.value)}><option value="all">{e.all}</option>{levels.map(l=><option key={l}>{l}</option>)}</select>
       <div className="paths">{levels.map((level,i)=>{
         if(filter!=='all' && filter!==level) return null;
-        const items=lessons.filter(l=>l.course===course && l.level===level);
+        const items = activeLessons.filter(
+       l => l.course === course && l.level === level
+      );
         const full=level==='A1'?foundation.filter(l=>l.course===course):[];
         return <article className="tile" key={level}><span className="flag">{level}</span><h2>{topics[course][i]}</h2><p>{targets[i]} · {e.planned} / {items.length+full.length} · {e.available}</p>
         <div className="lessonlist">{full.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>)}{items.length ? items.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>):full.length?null:<p>{e.empty}</p>}</div></article>;
@@ -145,7 +157,7 @@ function App() {
             </section>
             <h2 className="sectiontitle">{t.explore}</h2>
             {paths()}
-            <section className="tile"><h2>{e.skills}</h2><p>{e.skillList}</p><p>3 · A1–C2 · 1'020 {e.planned} / {lessons.length+foundation.length} {e.available}</p></section>
+            <section className="tile"><h2>{e.skills}</h2><p>{e.skillList}</p><p>3 · A1–C2 · 1'020 {e.planned} / {availableLessons.length} {e.available}</p></section>
           </>
         )}
         {page === "courses" && (
@@ -159,7 +171,11 @@ function App() {
             <h1>{t.progress}</h1>
             <div className="stats">
               <article>
-                <strong>{done.length}/{lessons.length+foundation.length}</strong>
+                <strong>
+                {availableLessons.filter(
+                  l => done.includes(l.id)
+                ).length}/{availableLessons.length}
+              </strong>
                 {t.completed}
               </article>
               <article>
