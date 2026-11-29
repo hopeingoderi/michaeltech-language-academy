@@ -356,9 +356,202 @@ const work = {
     }
   ]
 };
+const introductions = {
+  "de": {
+    "title": "Heissen im Präsens",
+    "definition": "Mit heissen nennst du deinen Namen oder den Namen einer anderen Person.",
+    "headers": [
+      "Pronomen",
+      "Verb",
+      "Beispiel"
+    ],
+    "rows": [
+      [
+        "ich",
+        "heisse",
+        "Ich heisse Lea."
+      ],
+      [
+        "du",
+        "heisst",
+        "Du heisst Paul."
+      ],
+      [
+        "er/sie/es",
+        "heisst",
+        "Sie heisst Anna."
+      ],
+      [
+        "wir",
+        "heissen",
+        "Wir heissen Müller."
+      ],
+      [
+        "ihr",
+        "heisst",
+        "Ihr heisst Meier."
+      ],
+      [
+        "sie/Sie",
+        "heissen",
+        "Wie heissen Sie?"
+      ]
+    ],
+    "parts": [
+      "Ich",
+      "heisse",
+      "Lea."
+    ],
+    "roles": [
+      "Subjekt",
+      "Verb",
+      "Namensergänzung"
+    ],
+    "rule": "Im Aussagesatz steht das konjugierte Verb an zweiter Position. In der W-Frage steht das Fragewort zuerst: Wie heisst du? Sie ist die höfliche Anrede.",
+    "wrong": "Ich heisst Lea.",
+    "right": "Ich heisse Lea.",
+    "question": "Wie ___ du?",
+    "options": [
+      "heisse",
+      "heisst",
+      "heissen",
+      "heiss"
+    ],
+    "answer": "heisst",
+    "explanation": "Bei du lautet die Verbform heisst. Bei ich lautet sie heisse."
+  },
+  "en": {
+    "title": "To be called – present simple",
+    "definition": "Use be called to say what someone is called. My name is … is another natural way to introduce yourself.",
+    "headers": [
+      "Pronoun",
+      "Verb phrase",
+      "Example"
+    ],
+    "rows": [
+      [
+        "I",
+        "am called",
+        "I am called Lea."
+      ],
+      [
+        "you",
+        "are called",
+        "You are called Paul."
+      ],
+      [
+        "he/she/it",
+        "is called",
+        "She is called Anna."
+      ],
+      [
+        "we",
+        "are called",
+        "We are called the Tigers."
+      ],
+      [
+        "you",
+        "are called",
+        "You are called the Lions."
+      ],
+      [
+        "they",
+        "are called",
+        "They are called the Stars."
+      ]
+    ],
+    "parts": [
+      "I",
+      "am called",
+      "Lea."
+    ],
+    "roles": [
+      "Subject",
+      "Verb phrase",
+      "Name"
+    ],
+    "rule": "Change be to am, is or are according to the subject. Called stays the same. To ask a name, say: What is your name?",
+    "wrong": "I is called Lea.",
+    "right": "I am called Lea.",
+    "question": "She ___ called Anna.",
+    "options": [
+      "am",
+      "is",
+      "are",
+      "be"
+    ],
+    "answer": "is",
+    "explanation": "Use is with he, she or it. Use am with I."
+  },
+  "fr": {
+    "title": "S’appeler au présent",
+    "definition": "Le verbe pronominal s’appeler sert à donner son nom ou à demander le nom de quelqu’un.",
+    "headers": [
+      "Pronom",
+      "Forme verbale",
+      "Exemple"
+    ],
+    "rows": [
+      [
+        "je",
+        "m’appelle",
+        "Je m’appelle Léa."
+      ],
+      [
+        "tu",
+        "t’appelles",
+        "Tu t’appelles Paul."
+      ],
+      [
+        "il/elle/on",
+        "s’appelle",
+        "Elle s’appelle Anna."
+      ],
+      [
+        "nous",
+        "nous appelons",
+        "Nous nous appelons Martin."
+      ],
+      [
+        "vous",
+        "vous appelez",
+        "Vous vous appelez Dupont."
+      ],
+      [
+        "ils/elles",
+        "s’appellent",
+        "Ils s’appellent Martin."
+      ]
+    ],
+    "parts": [
+      "Je",
+      "m’appelle",
+      "Léa."
+    ],
+    "roles": [
+      "Sujet",
+      "Verbe pronominal",
+      "Nom"
+    ],
+    "rule": "Le pronom réfléchi change avec le sujet. Devant une voyelle, me, te et se deviennent m’, t’ et s’. On écrit deux l dans appelle, mais un seul dans appelons et appelez.",
+    "wrong": "Je s’appelle Léa.",
+    "right": "Je m’appelle Léa.",
+    "question": "Tu ___ Paul.",
+    "options": [
+      "m’appelle",
+      "t’appelles",
+      "s’appelle",
+      "vous appelez"
+    ],
+    "answer": "t’appelles",
+    "explanation": "Avec tu, on utilise le pronom réfléchi te, qui devient t’ devant appelle, et la terminaison -es."
+  }
+};
+
 type Topic = typeof health.de;
 const topics: Record<string, Topic[]> = {};
 for (const lang of ["de", "en", "fr"] as const) {
+ topics[`a1-${lang}-02`] = [{...introductions[lang], labels: health[lang].labels}];
  topics[`a1-${lang}-18`] = [health[lang]];
  topics[`a1-${lang}-23`] = work[lang].map(t => ({...t, labels: health[lang].labels}));
 }
