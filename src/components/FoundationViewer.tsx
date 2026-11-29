@@ -1,3 +1,5 @@
+import { taskContent } from "./didacticContent";
+import GrammarExcellence from "./GrammarExcellence";
 import MemoryEngine from "./learning/MemoryEngine";
 import { useState } from "react";
 import Flashcards from "./learning/Flashcards";
@@ -102,6 +104,8 @@ export default function FoundationViewer({
       fail: "Réessayez",
     },
   }[l.course];
+  const tasks = taskContent(l);
+  const [draft, setDraft] = useState("");
   function speak(s: string) {
     if (!("speechSynthesis" in window)) {
       setAudio(labels.audioError);
@@ -122,10 +126,12 @@ export default function FoundationViewer({
       <span className="level">A1 · {labels.lesson} {l.id.slice(-2)}</span>
       <h1>{l.title}</h1>
       <p className="lesson-intro">{l.theory}</p>
+      <section className="didactic-goals"><h2>{tasks.goalTitle}</h2><ul>{tasks.goals.map(g => <li key={g}>{g}</li>)}</ul></section>
       <h2>{labels.grammar}</h2>
       <div className="grammar-rules">
         {l.grammar.map((s, i) => <p key={i}>{s}</p>)}
       </div>
+      <GrammarExcellence key={l.id} lesson={l} />
       <h2>{labels.vocabulary}</h2>
       {l.vocabulary.map(([w, t]) => (
         <p key={w}>
@@ -159,11 +165,16 @@ export default function FoundationViewer({
       </button>
       <p>{l.reading}</p>
       <h2>{labels.speaking}</h2>
-      <p>{l.speaking}</p>
+      <p className="didactic-instruction">{tasks.speaking}</p>
+      <ol>{tasks.prompts.map(q => <li key={q}>{q}</li>)}</ol>
+      <details><summary>{tasks.example}</summary><p>{l.vocabulary.slice(0,3).map(v => v[0]).join(" ")}</p></details>
       <h2>{labels.writing}</h2>
-      <p>{l.writing}</p>
+      <p className="didactic-instruction">{tasks.writing}</p>
+      <textarea key={l.id} className="didactic-draft" rows={5} aria-label={labels.writing} placeholder={tasks.placeholder} value={draft} onChange={e => setDraft(e.target.value)} />
       <ExerciseEngine
+        key={l.id}
         questions={l.exercises}
+        course={l.course}
         id={l.id}
         onComplete={onComplete}
         labels={labels}

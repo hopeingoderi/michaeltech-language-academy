@@ -1,0 +1,21 @@
+import { useState } from 'react';
+import type { FoundationLesson } from '../courses/foundation';
+import './grammar-excellence.css';
+const data = {
+ de: { title:'haben im Präsens', definition:'Mit haben beschreibst du Besitz, Bedürfnisse und Beschwerden.', headers:['Pronomen','Verb','Beispiel'], rows:[['ich','habe','Ich habe Zeit.'],['du','hast','Du hast Hunger.'],['er/sie/es','hat','Sie hat Fieber.'],['wir','haben','Wir haben Ferien.'],['ihr','habt','Ihr habt Glück.'],['sie/Sie','haben','Sie haben einen Termin.']], parts:['Ich','habe','Hunger.'], roles:['Subjekt','Verb','Ergänzung'], rule:'Im Aussagesatz steht das konjugierte Verb an zweiter Satzgliedposition.', wrong:'Ich bin Hunger.', right:'Ich habe Hunger.', question:'Meine Tochter ___ Fieber.', options:['habe','hast','hat','haben'], answer:'hat', explanation:'Meine Tochter entspricht sie im Singular. Deshalb steht hat.', labels:['Definition','Konjugation','Satzbau verstehen','Typische Fehler vermeiden','Teste dein Wissen','Antwort überprüfen','Richtig!','Noch nicht richtig.','Wiederholen'] },
+ en: { title:'Have in the present simple', definition:'Use have for possession, needs and certain symptoms.', headers:['Pronoun','Verb','Example'], rows:[['I','have','I have a headache.'],['you','have','You have a cough.'],['he/she/it','has','She has a fever.'],['we','have','We have an appointment.'],['you','have','You have a cold.'],['they','have','They have a problem.']], parts:['She','has','a fever.'], roles:['Subject','Verb','Object'], rule:'In a simple affirmative sentence, the subject normally comes before the verb.', wrong:'She have a fever.', right:'She has a fever.', question:'My daughter ___ a fever.', options:['have','has','am','are'], answer:'has', explanation:'My daughter is third-person singular, so use has.', labels:['Definition','Conjugation','Sentence structure','Common mistake','Grammar practice','Check','Correct!','Not quite.','Retry'] },
+ fr: { title:'Avoir au présent', definition:'Le verbe avoir exprime la possession et certains états physiques.', headers:['Pronom','Verbe','Exemple'], rows:[['je','ai','J’ai de la fièvre.'],['tu','as','Tu as faim.'],['il/elle/on','a','Elle a mal.'],['nous','avons','Nous avons rendez-vous.'],['vous','avez','Vous avez soif.'],['ils/elles','ont','Ils ont froid.']], parts:['Elle','a','de la fièvre.'], roles:['Sujet','Verbe','Complément'], rule:'Dans une phrase affirmative simple, le sujet précède généralement le verbe. Je devient j’ devant ai.', wrong:'Je suis faim.', right:'J’ai faim.', question:'Ma fille ___ de la fièvre.', options:['ai','as','a','avons'], answer:'a', explanation:'Ma fille correspond à elle, à la troisième personne du singulier : a.', labels:['Définition','Conjugaison','Structure de la phrase','Erreur fréquente','Exercice de grammaire','Vérifier','Correct !','Pas tout à fait.','Réessayer'] }
+};
+export default function GrammarExcellence({lesson}:{lesson:FoundationLesson}) {
+ const [answer,setAnswer]=useState(''); const [checked,setChecked]=useState(false);
+ if (!/^a1-(de|en|fr)-18$/.test(lesson.id)) return null;
+ const d=data[lesson.course]; const l=d.labels;
+ return <section className="gx" aria-label={d.title}>
+ <h3>{d.title}</h3><h4>{l[0]}</h4><p>{d.definition}</p>
+ <h4>{l[1]}</h4><div className="gx-scroll"><table><thead><tr>{d.headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{d.rows.map(r=><tr key={r[0]+r[2]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
+ <h4>{l[2]}</h4><div className="gx-parts">{d.parts.map((p,i)=><div key={i}><small>{d.roles[i]}</small><strong>{p}</strong></div>)}</div><p>{d.rule}</p>
+ <h4>{l[3]}</h4><p className="gx-wrong">✗ {d.wrong}</p><p className="gx-right">✓ {d.right}</p>
+ <h4>{l[4]}</h4><fieldset><legend>{d.question}</legend>{d.options.map(o=><label key={o}><input type="radio" name={`grammar-${lesson.id}`} checked={answer===o} onChange={()=>{setAnswer(o);setChecked(false);}}/> {o}</label>)}</fieldset>
+ <button type="button" className="primary gx-check" disabled={!answer} onClick={()=>setChecked(true)}>{l[5]}</button>{checked&&<div role="status" className={answer===d.answer?"gx-feedback gx-right":"gx-feedback gx-wrong"}><p>{answer===d.answer?l[6]:l[7]} {d.explanation}</p><button type="button" className="secondary" onClick={()=>{setAnswer('');setChecked(false);}}>{l[8]}</button></div>}
+ </section>;
+}
