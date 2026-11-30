@@ -1,3 +1,4 @@
+
 import { taskContent } from "./didacticContent";
 import GrammarExcellence from "./GrammarExcellence";
 import MemoryEngine from "./learning/MemoryEngine";
@@ -124,13 +125,9 @@ export default function FoundationViewer({
   return (
     <article className="lesson premium-lesson" lang={l.course}>
       <span className="level">A1 · {labels.lesson} {l.id.slice(-2)}</span>
-      <h1>{l.title}</h1>
-      <p className="lesson-intro">{l.theory}</p>
-      <section className="didactic-goals"><h2>{tasks.goalTitle}</h2><ul>{tasks.goals.map(g => <li key={g}>{g}</li>)}</ul></section>
+      {Number(l.id.slice(-2)) > 8 && <h1>{l.title}</h1>}
+      {Number(l.id.slice(-2)) > 8 && <><p className="lesson-intro">{l.theory}</p><section className="didactic-goals"><h2>{tasks.goalTitle}</h2><ul>{tasks.goals.map(g => <li key={g}>{g}</li>)}</ul></section></>}
       <h2>{labels.grammar}</h2>
-      <div className="grammar-rules">
-        {l.grammar.map((s, i) => <p key={i}>{s}</p>)}
-      </div>
       <GrammarExcellence key={l.id} lesson={l} />
       <h2>{labels.vocabulary}</h2>
       {l.vocabulary.map(([w, t]) => (

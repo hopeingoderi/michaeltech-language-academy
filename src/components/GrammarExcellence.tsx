@@ -1,3 +1,6 @@
+import GrammarMastery5 from './GrammarMastery5';
+import { details42, roles42 } from './mastery42';
+import { mastery41 } from './mastery41';
 import { useState } from 'react';
 import type { FoundationLesson } from '../courses/foundation';
 import './grammar-excellence.css';
@@ -555,18 +558,657 @@ for (const lang of ["de", "en", "fr"] as const) {
  topics[`a1-${lang}-18`] = [health[lang]];
  topics[`a1-${lang}-23`] = work[lang].map(t => ({...t, labels: health[lang].labels}));
 }
-export default function GrammarExcellence({lesson}:{lesson:FoundationLesson}) {
- return <>{(topics[lesson.id] ?? []).map((d,i)=><GrammarTopic key={`${lesson.id}-${i}`} d={d} id={`${lesson.id}-${i}`} />)}</>;
+const newTopics: Record<string, Omit<Topic, "labels">[]> = {
+  "a1-de-03": [
+    {
+      "title": "Kommen und wohnen",
+      "definition": "Mit kommen aus nennst du deine Herkunft; mit wohnen in deinen Wohnort.",
+      "headers": [
+        "Pronomen",
+        "kommen",
+        "wohnen"
+      ],
+      "rows": [
+        [
+          "ich",
+          "komme",
+          "wohne"
+        ],
+        [
+          "du",
+          "kommst",
+          "wohnst"
+        ],
+        [
+          "er/sie/es",
+          "kommt",
+          "wohnt"
+        ],
+        [
+          "wir",
+          "kommen",
+          "wohnen"
+        ],
+        [
+          "ihr",
+          "kommt",
+          "wohnt"
+        ],
+        [
+          "sie/Sie",
+          "kommen",
+          "wohnen"
+        ]
+      ],
+      "parts": [
+        "Ich",
+        "wohne",
+        "in Bern."
+      ],
+      "roles": [
+        "Subjekt",
+        "Verb",
+        "Ort"
+      ],
+      "rule": "Bei Städten steht normalerweise kein Artikel: aus Bern, in Bern.",
+      "wrong": "Ich wohnen in Bern.",
+      "right": "Ich wohne in Bern.",
+      "question": "Wo ___ du?",
+      "options": [
+        "wohne",
+        "wohnst",
+        "wohnt"
+      ],
+      "answer": "wohnst",
+      "explanation": "Bei du endet wohnen auf -st."
+    }
+  ],
+  "a1-en-03": [
+    {
+      "title": "Origin and residence",
+      "definition": "Use be from for origin and live in for residence.",
+      "headers": [
+        "Subject",
+        "be from",
+        "live in"
+      ],
+      "rows": [
+        [
+          "I",
+          "am from",
+          "live in"
+        ],
+        [
+          "you",
+          "are from",
+          "live in"
+        ],
+        [
+          "he/she/it",
+          "is from",
+          "lives in"
+        ],
+        [
+          "we",
+          "are from",
+          "live in"
+        ],
+        [
+          "you",
+          "are from",
+          "live in"
+        ],
+        [
+          "they",
+          "are from",
+          "live in"
+        ]
+      ],
+      "parts": [
+        "She",
+        "lives",
+        "in Bern."
+      ],
+      "roles": [
+        "Subject",
+        "Verb",
+        "Place"
+      ],
+      "rule": "After does, use the base form live: Where does she live?",
+      "wrong": "She live in Bern.",
+      "right": "She lives in Bern.",
+      "question": "Where does she ___?",
+      "options": [
+        "live",
+        "lives",
+        "living"
+      ],
+      "answer": "live",
+      "explanation": "Does already marks third-person singular."
+    }
+  ],
+  "a1-fr-03": [
+    {
+      "title": "Habiter et venir",
+      "definition": "Habiter indique le lieu de résidence ; venir de indique l’origine.",
+      "headers": [
+        "Pronom",
+        "habiter",
+        "venir"
+      ],
+      "rows": [
+        [
+          "je",
+          "habite",
+          "viens"
+        ],
+        [
+          "tu",
+          "habites",
+          "viens"
+        ],
+        [
+          "il/elle/on",
+          "habite",
+          "vient"
+        ],
+        [
+          "nous",
+          "habitons",
+          "venons"
+        ],
+        [
+          "vous",
+          "habitez",
+          "venez"
+        ],
+        [
+          "ils/elles",
+          "habitent",
+          "viennent"
+        ]
+      ],
+      "parts": [
+        "J’",
+        "habite",
+        "à Berne."
+      ],
+      "roles": [
+        "Sujet",
+        "Verbe",
+        "Lieu"
+      ],
+      "rule": "Je devient j’ devant habite. Devant une ville, on utilise à pour le lieu et de pour l’origine.",
+      "wrong": "Je habite à Berne.",
+      "right": "J’habite à Berne.",
+      "question": "Nous ___ à Berne.",
+      "options": [
+        "habite",
+        "habitons",
+        "habitez"
+      ],
+      "answer": "habitons",
+      "explanation": "Avec nous, habiter se termine par -ons."
+    }
+  ],
+  "a1-de-05": [
+    {
+      "title": "Alter mit sein",
+      "definition": "Im Deutschen nennt man das Alter mit sein und Jahre alt.",
+      "headers": [
+        "Pronomen",
+        "Verb",
+        "Beispiel"
+      ],
+      "rows": [
+        [
+          "ich",
+          "bin",
+          "Ich bin 20 Jahre alt."
+        ],
+        [
+          "du",
+          "bist",
+          "Du bist 18 Jahre alt."
+        ],
+        [
+          "er/sie/es",
+          "ist",
+          "Er ist 30 Jahre alt."
+        ],
+        [
+          "wir",
+          "sind",
+          "Wir sind 25 Jahre alt."
+        ],
+        [
+          "ihr",
+          "seid",
+          "Ihr seid 19 Jahre alt."
+        ],
+        [
+          "sie/Sie",
+          "sind",
+          "Sie sind 40 Jahre alt."
+        ]
+      ],
+      "parts": [
+        "Ich",
+        "bin",
+        "20 Jahre alt."
+      ],
+      "roles": [
+        "Subjekt",
+        "Verb",
+        "Ergänzung"
+      ],
+      "rule": "Die Frage lautet: Wie alt bist du?",
+      "wrong": "Ich habe 20 Jahre.",
+      "right": "Ich bin 20 Jahre alt.",
+      "question": "Wie alt ___ du?",
+      "options": [
+        "bin",
+        "bist",
+        "ist"
+      ],
+      "answer": "bist",
+      "explanation": "Bei du steht bist."
+    }
+  ],
+  "a1-en-05": [
+    {
+      "title": "Age with be",
+      "definition": "Use be followed by a number to say how old someone is.",
+      "headers": [
+        "Pronoun",
+        "Verb",
+        "Example"
+      ],
+      "rows": [
+        [
+          "I",
+          "am",
+          "I am 20."
+        ],
+        [
+          "you",
+          "are",
+          "You are 18."
+        ],
+        [
+          "he/she/it",
+          "is",
+          "She is 30."
+        ],
+        [
+          "we",
+          "are",
+          "We are 25."
+        ],
+        [
+          "you",
+          "are",
+          "You are 19."
+        ],
+        [
+          "they",
+          "are",
+          "They are 40."
+        ]
+      ],
+      "parts": [
+        "I",
+        "am",
+        "20 years old."
+      ],
+      "roles": [
+        "Subject",
+        "Verb",
+        "Complement"
+      ],
+      "rule": "You can omit years old when the context is clear.",
+      "wrong": "I have 20 years.",
+      "right": "I am 20 years old.",
+      "question": "How old ___ you?",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": "are",
+      "explanation": "Use are with you."
+    }
+  ],
+  "a1-fr-05": [
+    {
+      "title": "L’âge avec avoir",
+      "definition": "En français, on utilise avoir pour indiquer son âge.",
+      "headers": [
+        "Pronom",
+        "Verbe",
+        "Exemple"
+      ],
+      "rows": [
+        [
+          "je",
+          "ai",
+          "J’ai 20 ans."
+        ],
+        [
+          "tu",
+          "as",
+          "Tu as 18 ans."
+        ],
+        [
+          "il/elle/on",
+          "a",
+          "Elle a 30 ans."
+        ],
+        [
+          "nous",
+          "avons",
+          "Nous avons 25 ans."
+        ],
+        [
+          "vous",
+          "avez",
+          "Vous avez 19 ans."
+        ],
+        [
+          "ils/elles",
+          "ont",
+          "Ils ont 40 ans."
+        ]
+      ],
+      "parts": [
+        "J’",
+        "ai",
+        "20 ans."
+      ],
+      "roles": [
+        "Sujet",
+        "Verbe",
+        "Complément"
+      ],
+      "rule": "On demande : Quel âge as-tu ?",
+      "wrong": "Je suis 20 ans.",
+      "right": "J’ai 20 ans.",
+      "question": "Tu ___ 18 ans.",
+      "options": [
+        "ai",
+        "as",
+        "a"
+      ],
+      "answer": "as",
+      "explanation": "Avec tu, on utilise as."
+    }
+  ],
+  "a1-de-06": [
+    {
+      "title": "Possessivartikel mein und meine",
+      "definition": "Possessivartikel zeigen Zugehörigkeit.",
+      "headers": [
+        "Genus",
+        "Form",
+        "Beispiel"
+      ],
+      "rows": [
+        [
+          "maskulin",
+          "mein",
+          "mein Vater"
+        ],
+        [
+          "feminin",
+          "meine",
+          "meine Mutter"
+        ],
+        [
+          "neutral",
+          "mein",
+          "mein Kind"
+        ],
+        [
+          "Plural",
+          "meine",
+          "meine Eltern"
+        ]
+      ],
+      "parts": [
+        "Das",
+        "ist",
+        "meine Schwester."
+      ],
+      "roles": [
+        "Subjekt",
+        "Verb",
+        "Ergänzung"
+      ],
+      "rule": "Diese Formen gelten im Nominativ.",
+      "wrong": "Das ist mein Mutter.",
+      "right": "Das ist meine Mutter.",
+      "question": "Das ist ___ Bruder.",
+      "options": [
+        "mein",
+        "meine",
+        "meinen"
+      ],
+      "answer": "mein",
+      "explanation": "Bruder ist maskulin; hier steht der Nominativ."
+    }
+  ],
+  "a1-en-06": [
+    {
+      "title": "Possessive determiners",
+      "definition": "Use possessive determiners before nouns to show relationships or possession.",
+      "headers": [
+        "Subject",
+        "Determiner",
+        "Example"
+      ],
+      "rows": [
+        [
+          "I",
+          "my",
+          "my mother"
+        ],
+        [
+          "you",
+          "your",
+          "your father"
+        ],
+        [
+          "he",
+          "his",
+          "his sister"
+        ],
+        [
+          "she",
+          "her",
+          "her brother"
+        ],
+        [
+          "we",
+          "our",
+          "our family"
+        ],
+        [
+          "they",
+          "their",
+          "their parents"
+        ]
+      ],
+      "parts": [
+        "This",
+        "is",
+        "my sister."
+      ],
+      "roles": [
+        "Subject",
+        "Verb",
+        "Complement"
+      ],
+      "rule": "Choose his or her according to the possessor, not the noun that follows.",
+      "wrong": "This is I sister.",
+      "right": "This is my sister.",
+      "question": "Anna has a brother. He is ___ brother.",
+      "options": [
+        "his",
+        "her",
+        "my"
+      ],
+      "answer": "her",
+      "explanation": "Anna is the possessor, so use her."
+    }
+  ],
+  "a1-fr-06": [
+    {
+      "title": "Les déterminants possessifs",
+      "definition": "Mon, ma et mes indiquent un lien ou une possession.",
+      "headers": [
+        "Genre/nombre",
+        "Forme",
+        "Exemple"
+      ],
+      "rows": [
+        [
+          "masculin",
+          "mon",
+          "mon père"
+        ],
+        [
+          "féminin",
+          "ma",
+          "ma mère"
+        ],
+        [
+          "pluriel",
+          "mes",
+          "mes parents"
+        ],
+        [
+          "féminin devant voyelle",
+          "mon",
+          "mon amie"
+        ]
+      ],
+      "parts": [
+        "C’",
+        "est",
+        "ma sœur."
+      ],
+      "roles": [
+        "Sujet",
+        "Verbe",
+        "Complément"
+      ],
+      "rule": "Devant un nom féminin commençant par une voyelle ou un h muet, on utilise mon.",
+      "wrong": "C’est mon mère.",
+      "right": "C’est ma mère.",
+      "question": "Voici ___ parents.",
+      "options": [
+        "mon",
+        "ma",
+        "mes"
+      ],
+      "answer": "mes",
+      "explanation": "Parents est au pluriel : mes."
+    }
+  ]
+};
+for (const [id, entries] of Object.entries(newTopics)) {
+ const lang = id.split("-")[1] as keyof typeof health;
+ topics[id] = entries.map(t => ({...t, labels: health[lang].labels}));
 }
-function GrammarTopic({d,id}:{d:Topic;id:string}) {
- const [answer,setAnswer]=useState(''); const [checked,setChecked]=useState(false);
- const l=d.labels;
- return <section className="gx" aria-label={d.title}>
- <h3>{d.title}</h3><h4>{l[0]}</h4><p>{d.definition}</p>
- <h4>{l[1]}</h4><div className="gx-scroll"><table><thead><tr>{d.headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{d.rows.map(r=><tr key={r[0]+r[2]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
- <h4>{l[2]}</h4><div className="gx-parts">{d.parts.map((p,i)=><div key={i}><small>{d.roles[i]}</small><strong>{p}</strong></div>)}</div><p>{d.rule}</p>
- <h4>{l[3]}</h4><p className="gx-wrong">✗ {d.wrong}</p><p className="gx-right">✓ {d.right}</p>
- <h4>{l[4]}</h4><fieldset><legend>{d.question}</legend>{d.options.map(o=><label key={o}><input type="radio" name={`grammar-${id}`} checked={answer===o} onChange={()=>{setAnswer(o);setChecked(false);}}/> {o}</label>)}</fieldset>
- <button type="button" className="primary gx-check" disabled={!answer} onClick={()=>setChecked(true)}>{l[5]}</button>{checked&&<div role="status" className={answer===d.answer?"gx-feedback gx-right":"gx-feedback gx-wrong"}><p>{answer===d.answer?l[6]:l[7]} {d.explanation}</p><button type="button" className="secondary" onClick={()=>{setAnswer('');setChecked(false);}}>{l[8]}</button></div>}
+export default function GrammarExcellence({lesson}:{lesson:FoundationLesson}) {
+ if (/^a1-(de|en|fr)-01$/.test(lesson.id)) return <GrammarMastery5 key={lesson.id} lesson={lesson}/>;
+ if (details42[lesson.id] || mastery41[lesson.id]) return <Unified42 key={lesson.id} lesson={lesson}/>;
+
+ return <MultilingualMasterclass key={lesson.id} lesson={lesson} />;
+}
+
+const masterLabels = {
+ de: ['Deine Lernziele','Regeln verstehen','Formen und Beispiele','Satzbau verstehen','Fehler verstehen','Anwenden im Alltag','Wissen überprüfen','Transfer und Selbstkontrolle','Grammatik','Erkläre die Regel mit eigenen Worten.','Bilde eigene Sätze nach den Beispielen.','Formenübersicht','Muster anzeigen','Richtig!','Lösung: ','Test auswerten','Erneut üben','beantwortet','richtig','Beispiel und Regel'],
+ en: ['Your learning goals','Understand the rules','Forms and examples','Understand sentence structure','Understand mistakes','Everyday practice','Check your knowledge','Apply and reflect','Grammar','Explain the rule in your own words.','Make your own sentences using the examples.','Forms at a glance','Show model','Correct!','Answer: ','Check answers','Try again','answered','correct','Example and rule'],
+ fr: ['Tes objectifs','Comprendre les règles','Formes et exemples','Comprendre la structure de la phrase','Comprendre les erreurs','Pratiquer au quotidien','Vérifier tes connaissances','Appliquer et réfléchir','Grammaire','Explique la règle avec tes propres mots.','Construis tes propres phrases à partir des exemples.','Tableau des formes','Afficher le modèle','Correct !','Réponse : ','Vérifier les réponses','Réessayer','réponses','correctes','Exemple et règle']
+};
+function MultilingualMasterclass({lesson}:{lesson:FoundationLesson}) {
+ const l=masterLabels[lesson.course];
+ const entries=topics[lesson.id] ?? [];
+ const quiz=[...entries.map(d=>({q:d.question,choices:d.options,answer:d.answer,why:d.explanation})),...lesson.exercises.filter(r=>r[1]!==r[2]).slice(0,8).map(([q,a,b],i)=>({q,choices:i%2?[b,a]:[a,b],answer:a,why:''}))];
+ const [answers,setAnswers]=useState<Record<number,string>>({});
+ const [checked,setChecked]=useState(false);
+ const score=quiz.filter((q,i)=>answers[i]===q.answer).length;
+ return <section className="gx4" aria-label={l[8]}>
+ <header className="gx4-hero"><small>GRAMMAR EXCELLENCE 4.0 · A1 / {lesson.id.slice(-2)}</small><h3>{lesson.title}</h3><p>{lesson.theory}</p><span>{l[8]}</span></header>
+ <h4>01 · {l[0]}</h4><ul><li>{l[9]}</li><li>{l[10]}</li>{entries.map(d=><li key={d.title}>{d.title}</li>)}</ul>
+ <h4>02 · {l[1]}</h4><div className="gx4-grid">{lesson.grammar.map((g,i)=><article key={i}><small>{l[19]} {i+1}</small><p>{g}</p></article>)}</div>
+ {entries.map((d,i)=><div key={i}><h4>03 · {d.title}</h4><p>{d.definition}</p><h5>{l[11]}</h5><div className="gx-scroll"><table><thead><tr>{d.headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{d.rows.map((r,j)=><tr key={j}>{r.map((c,k)=><td key={k}>{c}</td>)}</tr>)}</tbody></table></div><h4>04 · {l[3]}</h4><div className="gx4-sentence">{d.parts.map((p,j)=><div key={j}><small>{d.roles[j]}</small><strong>{p}</strong></div>)}</div><p>{d.rule}</p><h4>05 · {l[4]}</h4><article className="gx4-error"><p className="gx-wrong">✗ {d.wrong}</p><p className="gx-right">✓ {d.right}</p><p>{d.rule}</p></article></div>)}
+ <h4>06 · {l[5]}</h4><div className="gx4-grid">{lesson.dialogue.map((line,i)=><article key={i}>{line}</article>)}</div><p>{lesson.speaking}</p>
+ <h4>07 · {l[6]}</h4><p>{Object.keys(answers).length} / {quiz.length} {l[17]}</p><progress max={quiz.length||1} value={Object.keys(answers).length}/>{quiz.map((q,i)=><fieldset key={i}><legend>{i+1}. {q.q}</legend>{q.choices.map(c=><label key={c}><input type="radio" name={lesson.id+'-gx4-'+i} checked={answers[i]===c} disabled={checked} onChange={()=>setAnswers(a=>({...a,[i]:c}))}/> {c}</label>)}{checked&&<p className={answers[i]===q.answer?'gx-right':'gx-wrong'}>{answers[i]===q.answer?l[13]:l[14]+q.answer} {q.why}</p>}</fieldset>)}<button type="button" className="primary" disabled={!quiz.length||checked||Object.keys(answers).length!==quiz.length} onClick={()=>setChecked(true)}>{l[15]}</button>{checked&&<div role="status"><p><b>{score} / {quiz.length} {l[18]}</b></p><button type="button" className="secondary" onClick={()=>{setAnswers({});setChecked(false)}}>{l[16]}</button></div>}
+ <h4>08 · {l[7]}</h4><p>{lesson.writing}</p><details><summary>{l[12]}</summary>{lesson.grammar.map((g,i)=><p key={i}>{g}</p>)}</details>
+ </section>;
+}
+
+const originQuiz = [
+ {q:'Ich ___ aus Eritrea.', choices:['kommt','komme','kommen'], correct:1, why:'Ich verlangt die Endung -e: komm + e.'},
+ {q:'Woher ___ du?', choices:['kommst','komme','kommt'], correct:0, why:'Bei du lautet die Endung -st. Woher fragt nach der Herkunft.'},
+ {q:'Sie (eine Frau) wohnt ___ Schweiz.', choices:['in die','in der','aus der'], correct:1, why:'Wo? fragt nach einem Ort. In steht hier mit Dativ: in der Schweiz.'},
+ {q:'Er kommt ___ Schweiz.', choices:['aus der','in der','aus die'], correct:0, why:'Aus verlangt den Dativ. Die Schweiz wird zu der Schweiz.'},
+ {q:'Welcher Satz ist richtig?', choices:['Heute ich wohne in Bern.','Ich in Bern wohne.','Heute wohne ich in Bern.'], correct:2, why:'Das konjugierte Verb steht im Aussagesatz an zweiter Satzgliedposition.'},
+ {q:'Welche Frage passt zu «Ich wohne in Bern»?', choices:['Woher kommst du?','Wo wohnst du?','Wie heisst du?'], correct:1, why:'Wo fragt nach dem Wohnort, woher nach der Herkunft.'},
+ {q:'Woher kommen Sie?', choices:['Ich komme aus Deutschland.','Ich wohne in Deutschland.','Ich bin 30 Jahre alt.'], correct:0, why:'Die Frage verlangt eine Herkunftsangabe mit aus.'},
+ {q:'Wir ___ in Zürich.', choices:['wohnt','wohne','wohnen'], correct:2, why:'Wir verlangt die Endung -en.'}
+];
+function OriginMasterclass(){
+ const [answers,setAnswers]=useState<Record<number,number>>({});
+ const [checked,setChecked]=useState(false);
+ const score=originQuiz.filter((q,i)=>answers[i]===q.correct).length;
+ return <section className="gx4" aria-label="Grammatik Masterclass">
+ <header className="gx4-hero"><small>GRAMMAR EXCELLENCE 4.0 · A1 / 03</small><h3>Woher kommst du? Wo wohnst du?</h3><p>Herkunft und Wohnort verstehen, unterscheiden und selbstständig ausdrücken.</p><span>Grammatik · ca. 20 Minuten</span></header>
+ <h4>01 · Deine Lernziele</h4><ul><li>kommen und wohnen im Präsens konjugieren.</li><li>Wo und woher unterscheiden.</li><li>Städte und Länder mit aus und in korrekt verwenden.</li><li>Aussagesätze und W-Fragen bilden.</li></ul>
+ <h4>02 · Entdecke den Unterschied</h4><div className="gx4-grid"><article><small>HERKUNFT · WOHER?</small><strong>Ich komme aus Eritrea.</strong><p>Hier geht es darum, woher ich ursprünglich komme.</p></article><article><small>WOHNORT · WO?</small><strong>Ich wohne in Bern.</strong><p>Hier geht es darum, wo ich jetzt lebe.</p></article></div><p>Eine Person kann aus einem Land kommen und in einem anderen Land wohnen. Die beiden Aussagen widersprechen sich nicht.</p>
+ <h4>03 · So entstehen die Verbformen</h4><p>Entferne -en vom Infinitiv: kommen → komm-, wohnen → wohn-. Ergänze die Endung passend zum Subjekt.</p><div className="gx-scroll"><table><thead><tr><th>Person</th><th>Endung</th><th>kommen</th><th>wohnen</th></tr></thead><tbody>{[['ich','e','komm','wohn'],['du','st','komm','wohn'],['er/sie/es','t','komm','wohn'],['wir','en','komm','wohn'],['ihr','t','komm','wohn'],['sie/Sie','en','komm','wohn']].map(([person,end,k,w])=><tr key={person}><th scope="row">{person}</th><td>-{end}</td><td>{k}<b>{end}</b></td><td>{w}<b>{end}</b></td></tr>)}</tbody></table></div>
+ <h4>04 · Satzbau Schritt für Schritt</h4><p>Im Aussagesatz steht das konjugierte Verb an zweiter Satzgliedposition. In einer W-Frage steht das Fragewort zuerst.</p>{[['Ich','komme','aus Eritrea.'],['Heute','wohne','ich in Bern.'],['Woher','kommst','du?'],['Wo','wohnst','du?']].map((r,i)=><div className="gx4-sentence" key={i}>{r.map((v,j)=><div key={j}><small>{j===1?'Verb · Position 2':j===0?(i>1?'Fragewort':i===1?'Zeitangabe':'Subjekt'):'Rest des Satzes'}</small><strong>{v}</strong></div>)}</div>)}
+ <h4>05 · Städte und Länder</h4><p>Aus verlangt immer den Dativ. Bei in steht für einen festen Wohnort ebenfalls der Dativ. Viele Länder und Städte haben normalerweise keinen Artikel; die Schweiz und die Türkei haben einen.</p><div className="gx-scroll"><table><thead><tr><th>Ort</th><th>Herkunft</th><th>Wohnort</th></tr></thead><tbody>{[['Bern','aus Bern','in Bern'],['Eritrea','aus Eritrea','in Eritrea'],['Deutschland','aus Deutschland','in Deutschland'],['die Schweiz','aus der Schweiz','in der Schweiz'],['die Türkei','aus der Türkei','in der Türkei']].map(r=><tr key={r[0]}>{r.map(c=><td key={c}>{c}</td>)}</tr>)}</tbody></table></div>
+ <h4>06 · Fehler verstehen</h4>{[['Ich kommen aus Eritrea.','Ich komme aus Eritrea.','Der Infinitiv muss an ich angepasst werden.'],['Ich wohne in die Schweiz.','Ich wohne in der Schweiz.','Wo? verlangt hier den Dativ, nicht den Akkusativ.'],['Woher du kommst?','Woher kommst du?','In einer direkten W-Frage steht das Verb nach dem Fragewort.']].map(r=><article className="gx4-error" key={r[0]}><p className="gx-wrong">✗ {r[0]}</p><p className="gx-right">✓ {r[1]}</p><p>{r[2]}</p></article>)}
+ <h4>07 · Anwenden im Alltag</h4><p><b>A:</b> Guten Tag! Woher kommen Sie?<br/><b>B:</b> Ich komme aus Eritrea. Und Sie?<br/><b>A:</b> Ich komme aus der Schweiz. Wo wohnen Sie?<br/><b>B:</b> Ich wohne in Bern.</p><p>Sprich den Dialog laut. Ersetze die Orte durch eigene Angaben und wiederhole ihn mit du.</p><details><summary>Musterlösung mit du anzeigen</summary><p>Woher kommst du? – Ich komme aus Eritrea. Wo wohnst du? – Ich wohne in Bern.</p></details>
+ <h4>08 · Wissen überprüfen</h4><p>{Object.keys(answers).length} / {originQuiz.length} beantwortet</p><progress max={originQuiz.length} value={Object.keys(answers).length}/>{originQuiz.map((q,i)=><fieldset key={i}><legend>{i+1}. {q.q}</legend>{q.choices.map((c,j)=><label key={c}><input type="radio" name={'gx4-origin-'+i} checked={answers[i]===j} disabled={checked} onChange={()=>setAnswers(a=>({...a,[i]:j}))}/> {c}</label>)}{checked&&<p className={answers[i]===q.correct?'gx-right':'gx-wrong'}>{answers[i]===q.correct?'Richtig!':'Lösung: '+q.choices[q.correct]+'.'} {q.why}</p>}</fieldset>)}<button type="button" className="primary" disabled={checked||Object.keys(answers).length!==originQuiz.length} onClick={()=>setChecked(true)}>Test auswerten</button>{checked&&<div role="status"><p><b>{score} / {originQuiz.length} richtig</b> · {score>=7?'Sehr gut! Übe jetzt frei zu sprechen.':'Wiederhole die Regeln und versuche es erneut.'}</p><button type="button" className="secondary" onClick={()=>{setAnswers({});setChecked(false)}}>Erneut üben</button></div>}
+ <h4>09 · Transfer und Selbstkontrolle</h4><p>Schreibe vier Sätze über dich und eine andere Person: je eine Herkunfts- und Wohnortangabe. Stelle anschliessend zwei passende Fragen.</p><details><summary>Beispiel und Kontrollhilfe</summary><p>Ich komme aus Eritrea. Ich wohne in Bern. Lea kommt aus der Schweiz. Sie wohnt in Zürich. Woher kommt Lea? Wo wohnt sie?</p><p>Prüfe Verbendung, Verbposition und Präposition.</p></details>
+ </section>;
+}
+
+function Mastery41({lesson}:{lesson:FoundationLesson}) {
+ const d=mastery41[lesson.id], l=masterLabels[lesson.course];
+ const [answers,setAnswers]=useState<Record<number,number>>({}); const [checked,setChecked]=useState(false);
+ const score=d.quiz.filter((q,i)=>answers[i]===q[2]).length;
+ return <section className="gx4"><header className="gx4-hero"><small>GRAMMAR EXCELLENCE 4.1 · A1 / {lesson.id.slice(-2)}</small><h3>{lesson.title}</h3>{d.intro.map(t=><p key={t}>{t}</p>)}</header>
+ <h4>01 · {l[0]}</h4><ul>{d.goals.map(t=><li key={t}>{t}</li>)}</ul>
+ <h4>02 · {l[1]}</h4><div className="gx4-grid">{d.rules.map(([title,rule,example])=><article key={title}><strong>{title}</strong><p>{rule}</p><p><b>{example}</b></p></article>)}</div>
+ <h4>03 · {l[2]}</h4><div className="gx-scroll"><table><thead><tr>{d.headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{d.rows.map((r,i)=><tr key={i}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div>
+ <h4>04 · {l[3]}</h4>{d.sentences.map((r,i)=><div className="gx4-sentence" key={i}>{r.map((c,j)=><div key={j}><strong>{c}</strong></div>)}</div>)}
+ <h4>05 · {l[4]}</h4>{d.errors.map(([w,r,why])=><article className="gx4-error" key={w}><p className="gx-wrong">✗ {w}</p><p className="gx-right">✓ {r}</p><p>{why}</p></article>)}
+ <h4>06 · {l[5]}</h4>{lesson.dialogue.map((t,i)=><p key={i}>{t}</p>)}
+ <h4>07 · {l[6]}</h4>{d.quiz.map(([q,choices,correct,why],i)=><fieldset key={i}><legend>{q}</legend>{choices.map((c,j)=><label key={c}><input type="radio" name={lesson.id+'-41-'+i} checked={answers[i]===j} disabled={checked} onChange={()=>setAnswers(a=>({...a,[i]:j}))}/> {c}</label>)}{checked&&<p className={answers[i]===correct?'gx-right':'gx-wrong'}>{l[14]}{choices[correct]}. {why}</p>}</fieldset>)}<button type="button" className="primary" disabled={checked||Object.keys(answers).length!==d.quiz.length} onClick={()=>setChecked(true)}>{l[15]}</button>{checked&&<div role="status"><p>{score} / {d.quiz.length} {l[18]}</p><button type="button" className="secondary" onClick={()=>{setAnswers({});setChecked(false)}}>{l[16]}</button></div>}
+ <h4>08 · {l[7]}</h4><p>{d.transfer}</p><details><summary>{l[12]}</summary><p>{d.model}</p></details></section>;
+}
+
+function Unified42({lesson}:{lesson:FoundationLesson}) {
+ const old=mastery41[lesson.id], d=details42[lesson.id] ?? old;
+ const l=masterLabels[lesson.course];
+ const entries=topics[lesson.id] ?? [];
+ const sentences=details42[lesson.id]?.sentences ?? old.sentences.map((r,i)=>r.map((v,j)=>[roles42[lesson.id][i][j],v]));
+ const [answers,setAnswers]=useState<Record<number,number>>({});
+ const [checked,setChecked]=useState(false);
+ const separate=(value:string)=>value.split(/(?<=[.!?])\s+(?=[«“„A-ZÀ-ÖØ-Þ])/u).filter(Boolean);
+ const score=d.quiz.filter((q,i)=>answers[i]===q[2]).length;
+ const terms={de:['Subjekt: Wer oder was ist gemeint?','Verb: Es bezeichnet eine Handlung oder einen Zustand.','Objekt: Es ergänzt das Verb. Nicht jeder Satz hat ein Objekt.'],en:['Subject: Who or what the sentence is about.','Verb: Expresses an action or state.','Object: Completes certain verbs. Not every sentence has an object.'],fr:['Sujet : personne ou chose dont on parle.','Verbe : exprime une action ou un état.','Objet : complète certains verbes. Toutes les phrases n’ont pas de complément d’objet.']}[lesson.course];
+ return <section className="gx4 gx42"><header className="gx4-hero"><small>GRAMMAR EXCELLENCE 4.3 · A1 / {lesson.id.slice(-2)}</small><h1>{lesson.title}</h1>{d.intro.filter(t=>!d.goals.includes(t)).map((t,i)=><div className="gx43-lines" key={i}>{separate(t).map((line,j)=><p key={j}>{line}</p>)}</div>)}</header>
+ <h4>01 · {l[0]}</h4><ul>{d.goals.map(t=><li key={t}>{t}</li>)}</ul>
+ <h4>02 · {l[1]}</h4><div className="gx4-grid">{d.rules.map(([title,rule,example])=><article key={title}><strong>{title}</strong><div className="gx43-lines">{separate(rule).map((line,i)=><p key={i}>{line}</p>)}</div><p><b>{example}</b></p></article>)}</div>
+ <h4>03 · {l[2]}</h4>{old ? <div className="gx-scroll"><table><thead><tr>{old.headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{old.rows.map((r,i)=><tr key={i}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div> : entries.length ? entries.map(e=><div key={e.title}><h5>{e.title}</h5><div className="gx-scroll"><table><thead><tr>{e.headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{e.rows.map((r,i)=><tr key={i}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div></div>) : <div className="gx4-grid">{d.rules.map(([t,,example])=><article key={t}><strong>{t}</strong><p>{example}</p></article>)}</div>}
+ <h4>04 · {l[3]}</h4>{terms.map(t=><p key={t}>{t}</p>)}{sentences.map((r,i)=><div className="gx42-sentence" key={i}>{r.map(([role,value],j)=><div key={j} data-role={/verb/i.test(role)?'verb':/^(subjekt|subject|sujet)( inversé)?$/i.test(role)?'subject':'other'}><small>{role}</small><strong>{value}</strong></div>)}</div>)}
+ <h4>05 · {l[4]}</h4>{d.errors.map(([w,r,why])=><article className="gx4-error" key={w}><p className="gx-wrong">✗ {w}</p><p className="gx-right">✓ {r}</p><div className="gx43-lines">{separate(why).map((line,i)=><p key={i}>{line}</p>)}</div></article>)}
+ <h4>06 · {l[6]}</h4>{d.quiz.map(([q,choices,correct,why],i)=><fieldset key={i}><legend>{q}</legend>{choices.map((c,j)=><label key={j}><input type="radio" name={lesson.id+'-42-'+i} checked={answers[i]===j} disabled={checked} onChange={()=>setAnswers(a=>({...a,[i]:j}))}/> {c}</label>)}{checked&&<p className={answers[i]===correct?'gx-right':'gx-wrong'}>{answers[i]===correct?l[13]:l[14]+choices[correct]}. {why}</p>}</fieldset>)}<button type="button" className="primary" disabled={checked||Object.keys(answers).length!==d.quiz.length} onClick={()=>setChecked(true)}>{l[15]}</button>{checked&&<div role="status"><p>{score} / {d.quiz.length} {l[18]}</p><button type="button" className="secondary" onClick={()=>{setAnswers({});setChecked(false)}}>{l[16]}</button></div>}
  </section>;
 }

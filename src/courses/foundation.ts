@@ -971,11 +971,11 @@ export const foundation: FoundationLesson[] = [
     "id": "a1-de-03",
     "course": "de",
     "title": "Herkunft und Wohnort",
-    "theory": "Mit aus nennst du die Herkunft, mit in den Wohnort. Bei wohnen steht im Präsens nach ich die Endung -e, nach du -st und nach er/sie -t.",
+    "theory": "Herkunft und Wohnort sind nicht dasselbe. Mit kommen aus sagst du, woher du kommst. Mit wohnen in sagst du, wo du lebst. In der Grammatik-Masterclass lernst du die Verbendungen, die Satzstellung und die Ortsangaben Schritt für Schritt.",
     "grammar": [
-      "ich wohne, du wohnst, er wohnt; aus + Land",
-      "Ich komme aus Eritrea.",
-      "Ich wohne in Bern."
+      "kommen: ich komme, du kommst, er/sie/es kommt, wir kommen, ihr kommt, sie/Sie kommen.",
+      "wohnen: ich wohne, du wohnst, er/sie/es wohnt, wir wohnen, ihr wohnt, sie/Sie wohnen.",
+      "Woher? → aus Eritrea / aus der Schweiz. Wo? → in Bern / in der Schweiz."
     ],
     "vocabulary": [
       [
