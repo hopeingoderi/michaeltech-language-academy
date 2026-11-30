@@ -1,3 +1,4 @@
+import SentenceBuilder6 from "./SentenceBuilder6";
 
 import { taskContent } from "./didacticContent";
 import GrammarExcellence from "./GrammarExcellence";
@@ -129,6 +130,7 @@ export default function FoundationViewer({
       {Number(l.id.slice(-2)) > 8 && <><p className="lesson-intro">{l.theory}</p><section className="didactic-goals"><h2>{tasks.goalTitle}</h2><ul>{tasks.goals.map(g => <li key={g}>{g}</li>)}</ul></section></>}
       <h2>{labels.grammar}</h2>
       <GrammarExcellence key={l.id} lesson={l} />
+      <SentenceBuilder6 key={l.id} course={l.course} speak={speak} />
       <h2>{labels.vocabulary}</h2>
       {l.vocabulary.map(([w, t]) => (
         <p key={w}>
