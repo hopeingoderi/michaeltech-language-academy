@@ -1,3 +1,4 @@
+import VocabularyMastery7 from "./VocabularyMastery7";
 import SentenceBuilder6 from "./SentenceBuilder6";
 
 import { taskContent } from "./didacticContent";
@@ -132,14 +133,7 @@ export default function FoundationViewer({
       <GrammarExcellence key={l.id} lesson={l} />
       <SentenceBuilder6 key={l.id} course={l.course} speak={speak} />
       <h2>{labels.vocabulary}</h2>
-      {l.vocabulary.map(([w, t]) => (
-        <p key={w}>
-          <button className="secondary" aria-label={`${labels.audio}: ${w}`} onClick={() => speak(w)}>
-            ▶
-          </button>{" "}
-          <strong>{w}</strong> — {t}
-        </p>
-      ))}
+      <VocabularyMastery7 key={l.id} lesson={l} speak={speak} />
       <Flashcards words={l.vocabulary} speak={speak} labels={labels} />
 
       <MemoryEngine

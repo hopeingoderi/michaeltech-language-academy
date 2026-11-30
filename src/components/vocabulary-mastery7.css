@@ -1,0 +1,175 @@
+.vm7 {
+    border: 1px solid #d7dce5;
+    border-radius: 16px;
+    padding: clamp(12px, 3vw, 24px);
+    margin: 16px 0 24px;
+    display: grid;
+    gap: 14px;
+    color: #17243a;
+    background: #fff;
+    min-width: 0
+}
+
+.vm7-head {
+    background: #162339;
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px
+}
+
+.vm7-head small {
+    color: #e0bf80;
+    font-weight: 700;
+    letter-spacing: .06em
+}
+
+.vm7 .vm7-head h3 {
+    color: #fff;
+    margin: 0
+}
+
+.vm7-actions,
+.vm7-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center
+}
+
+.vm7-meta {
+    justify-content: space-between;
+    font-size: .9rem
+}
+
+.vm7 progress {
+    width: 100%;
+    accent-color: #a78039;
+    height: 10px
+}
+
+.vm7-word {
+    border: 1px solid #d7dce5;
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+    overflow-wrap: anywhere
+}
+
+.vm7 .vm7-word h3 {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    margin: 0;
+    color: #17243a
+}
+
+.vm7 button {
+    white-space: normal;
+    min-height: 42px;
+    max-width: 100%;
+    border: 1px solid #b6c1d0;
+    border-radius: 9px;
+    padding: 9px 14px;
+    background: #f5f7fa;
+    color: #17243a;
+    cursor: pointer
+}
+
+.vm7 button[aria-pressed=true] {
+    background: #162339;
+    color: #fff;
+    border-color: #162339
+}
+
+.vm7 button:disabled {
+    opacity: .55;
+    cursor: default
+}
+
+.vm7 button:focus-visible {
+    outline: 3px solid #a78039;
+    outline-offset: 2px
+}
+
+.vm7-options {
+    display: grid;
+    gap: 8px
+}
+
+.vm7-translation,
+.vm7-context {
+    background: #f1f4f8;
+    border-radius: 8px;
+    padding: 12px
+}
+
+.vm7-good {
+    color: #166534;
+    font-weight: 700
+}
+
+.vm7-wrong {
+    color: #9f2929;
+    font-weight: 700
+}
+
+.vm7 details li {
+    margin: 8px 0
+}
+
+.vm7 summary {
+    cursor: pointer;
+    font-weight: 600
+}
+
+/* Vocabulary Mastery 7.0 - Button Style Fix */
+
+.vm7 button {
+    background: #ffffff;
+    color: #162339;
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.vm7 button:hover:not(:disabled) {
+    background: #faf3e5;
+    color: #162339;
+    border-color: #c5a36a;
+}
+
+.vm7 button:active:not(:disabled),
+.vm7 button[aria-pressed="true"] {
+    background: #f5e9ce;
+    color: #162339;
+    border-color: #c5a36a;
+}
+
+.vm7 button:focus-visible {
+    outline: 3px solid #c5a36a;
+    outline-offset: 2px;
+}
+
+.vm7 button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+/* Vocabulary Mastery 7.1 – contextual learning */
+.vm7 .vm71-context {display:grid;gap:12px;margin-top:8px;min-width:0;color:#17243a}
+.vm7 .vm71-context h4 {color:#17243a;margin:8px 0;font-size:1.1rem}
+.vm7 .vm71-example {border:1px solid #d7dce5;border-left:4px solid #c5a36a;border-radius:10px;padding:14px;background:#fff;min-width:0}
+.vm7 .vm71-example-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#79551c;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.vm7 .vm71-example p,.vm7 .vm71-bubble p {color:#17243a;font-size:1.05rem;line-height:1.65;margin:8px 0;overflow-wrap:anywhere}
+.vm7 .vm71-context mark {background:#f5e9ce;color:#17243a;border-radius:4px;padding:0 .15em;font-weight:700}
+.vm7 .vm71-dialogue {background:#f1f5f9;border-radius:12px;padding:14px;display:grid;gap:12px}
+.vm7 .vm71-turn {display:flex;align-items:flex-start;gap:10px}
+.vm7 .vm71-avatar {flex:0 0 34px;height:34px;display:grid;place-items:center;background:#dfeafc;color:#2459a6;border-radius:50%;font-weight:700}
+.vm7 .vm71-bubble {flex:1;min-width:0;background:#fff;border:1px solid #d7dce5;border-radius:12px;padding:12px}
+.vm7 .vm71-turn:nth-of-type(even) .vm71-bubble {background:#e7f3eb}
+.vm7 .vm71-bubble small {color:#475569;font-weight:700}
+.vm7 .vm71-context button {width:auto;min-height:42px;font-size:.85rem}
+.vm7 summary {color:#79551c}
+@media(max-width:600px){.vm7 .vm71-dialogue{padding:10px}.vm7 .vm71-example{padding:10px}.vm7 .vm71-turn{gap:6px}}
