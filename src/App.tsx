@@ -1,3 +1,5 @@
+import { makeUtterance } from "./audio/voiceEngine";
+import AudioSettings from "./audio/AudioSettings";
 import React, { useState, useEffect } from "react";
 import { copy, lessons, type Lang } from "./content";
 import "./style.css";
@@ -78,10 +80,12 @@ function App() {
       setAudio(true);
       return;
     }
-    const u = new SpeechSynthesisUtterance(lesson.phrase);
-    u.lang = lesson.course === "de" ? "de-DE" : lesson.course === "en" ? "en-GB" : "fr-FR";
-    u.rate = 0.85;
-    u.onerror = () => setAudio(true);
+    const audioCourse =
+      lesson.course === "fr" ? "fr" :
+      lesson.course === "en" ? "en" : "de";
+
+    const u = makeUtterance(lesson.phrase, audioCourse);
+    u.onerror = e => { if(e.error !== "canceled" && e.error !== "interrupted") setAudio(true); };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
@@ -131,15 +135,7 @@ function App() {
             </button>
           ))}
         </nav>
-        <select
-          aria-label="Language / Sprache / Langue"
-          value={lang}
-          onChange={(e) => setLang(e.target.value as Lang)}
-        >
-          <option value="de">DE</option>
-          <option value="fr">FR</option>
-          <option value="en">EN</option>
-        </select>
+        <AudioSettings lang={lang} onLanguageChange={setLang} />
         <button className="secondary" aria-label={e.theme} onClick={()=>setDark(!dark)}>{dark?"☀":"☾"}</button>
       </header>
       <main>

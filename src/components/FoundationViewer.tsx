@@ -1,3 +1,5 @@
+import { makeUtterance } from "../audio/voiceEngine";
+import ListeningMastery9 from "./ListeningMastery9";
 import VocabularyMastery8 from "./VocabularyMastery8";
 import SentenceBuilder6 from "./SentenceBuilder6";
 
@@ -115,9 +117,7 @@ export default function FoundationViewer({
       return;
     }
     setAudio("");
-    const u = new SpeechSynthesisUtterance(s);
-    u.lang = { de: "de-DE", en: "en-GB", fr: "fr-FR" }[l.course];
-    u.rate = 0.8;
+    const u = makeUtterance(s, l.course);
     u.onerror = (event) => {
       if (event.error !== "canceled" && event.error !== "interrupted") setAudio(labels.audioError);
     };
@@ -157,6 +157,7 @@ export default function FoundationViewer({
         ▶ {labels.audio}
       </button>
       <p>{l.reading}</p>
+      <ListeningMastery9 key={l.id} lesson={l} />
       <h2>{labels.speaking}</h2>
       <p className="didactic-instruction">{tasks.speaking}</p>
       <ol>{tasks.prompts.map(q => <li key={q}>{q}</li>)}</ol>
