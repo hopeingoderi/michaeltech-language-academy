@@ -1,4 +1,4 @@
-import VocabularyMastery7 from "./VocabularyMastery7";
+import VocabularyMastery8 from "./VocabularyMastery8";
 import SentenceBuilder6 from "./SentenceBuilder6";
 
 import { taskContent } from "./didacticContent";
@@ -133,7 +133,7 @@ export default function FoundationViewer({
       <GrammarExcellence key={l.id} lesson={l} />
       <SentenceBuilder6 key={l.id} course={l.course} speak={speak} />
       <h2>{labels.vocabulary}</h2>
-      <VocabularyMastery7 key={l.id} lesson={l} speak={speak} />
+      <VocabularyMastery8 key={l.id} lesson={l} speak={speak} />
       <Flashcards words={l.vocabulary} speak={speak} labels={labels} />
 
       <MemoryEngine
