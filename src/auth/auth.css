@@ -152,3 +152,24 @@
     font-size: 28px;
   }
 }
+/* Platform V11.1 */
+.auth-card { max-width: 490px; }
+.auth-card label, .auth-profile label { display: grid; gap: 6px; text-align: left; font-size: 14px; font-weight: 600; color: #dce5f2; min-width: 0; }
+.auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth-card .auth-toggle { align-self: flex-end; padding: 0 4px 5px; }
+.auth-card .auth-message, .auth-userbar .auth-message { color: #d9f6e5; border: 1px solid #40745d; background: #17352e; line-height: 1.55; }
+.auth-card .auth-error, .auth-userbar .auth-error { color: #ffd9d9; border-color: #a45b63; background: #422630; }
+.auth-userbar { justify-content: space-between; gap: 12px; padding: 12px 20px; }
+.auth-identity { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 180px; }
+.auth-identity > div { min-width: 0; }
+.auth-identity strong { display: block; color: #fff; overflow-wrap: anywhere; }
+.auth-identity small { display: block; color: #e4c478; font-size: 12px; }
+.auth-avatar { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: #e4c478; color: #101827; font-weight: 800; }
+.auth-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.auth-outline { background: #17263b; border: 1px solid #65758b; border-radius: 10px; color: #fff; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+.auth-outline:disabled, .auth-link:disabled { opacity: .55; cursor: wait; }
+.auth-profile { flex: 1 0 100%; display: grid; gap: 12px; max-width: 480px; margin-right: auto; }
+.auth-profile input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #65758b; border-radius: 10px; background: #111d30; color: #fff; font-size: 16px; }
+.auth-userbar .auth-message { flex-basis: 100%; margin: 0; }
+.auth-card button:focus-visible, .auth-userbar button:focus-visible, .auth-profile input:focus-visible { outline: 2px solid #e4c478; outline-offset: 3px; }
+@media(max-width:480px) { .auth-name-grid { grid-template-columns: 1fr; } .auth-userbar { padding: 10px 12px; } .auth-actions { width: 100%; } .auth-actions button { flex: 1; } }
