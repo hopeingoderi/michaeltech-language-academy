@@ -1,4 +1,10 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-createRoot(document.getElementById("root")!).render(<App />);
+import AuthGate from "./auth/AuthGate";
+
+createRoot(document.getElementById("root")!).render(
+  <AuthGate>
+    <App />
+  </AuthGate>
+);
