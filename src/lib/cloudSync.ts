@@ -14,8 +14,9 @@ export async function getCurrentUserId(): Promise<string> {
   return data.user.id;
 }
 
-export async function loadLessonProgress(): Promise<string[]> {
+export async function loadLessonProgress(expectedUserId?: string): Promise<string[]> {
   const userId = await getCurrentUserId();
+  if (expectedUserId && userId !== expectedUserId) throw new Error("Account changed");
 
   const { data, error } = await supabase
     .from('lesson_progress')
@@ -30,9 +31,11 @@ export async function loadLessonProgress(): Promise<string[]> {
 }
 
 export async function saveLessonProgress(
-  lessonId: string
+  lessonId: string,
+  expectedUserId?: string
 ): Promise<void> {
   const userId = await getCurrentUserId();
+  if (expectedUserId && userId !== expectedUserId) throw new Error("Account changed");
 
   const { error } = await supabase
     .from('lesson_progress')
@@ -50,4 +53,11 @@ export async function saveLessonProgress(
   if (error) {
     throw error;
   }
+}
+
+export async function resetLessonProgress(expectedUserId: string): Promise<void> {
+  const userId = await getCurrentUserId();
+  if (userId !== expectedUserId) throw new Error('Account changed');
+  const { error } = await supabase.from('lesson_progress').delete().eq('user_id', userId);
+  if (error) throw error;
 }
