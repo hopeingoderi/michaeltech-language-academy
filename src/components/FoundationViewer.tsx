@@ -12,10 +12,12 @@ import ExerciseEngine from "./learning/ExerciseEngine";
 import type { FoundationLesson } from "../courses/foundation";
 export default function FoundationViewer({
   lesson: l,
+  userId,
   onBack,
   onComplete,
 }: {
   lesson: FoundationLesson;
+  userId: string;
   onBack: () => void;
   onComplete: () => void;
 }) {
@@ -167,6 +169,7 @@ export default function FoundationViewer({
       <textarea key={l.id} className="didactic-draft" rows={5} aria-label={labels.writing} placeholder={tasks.placeholder} value={draft} onChange={e => setDraft(e.target.value)} />
       <ExerciseEngine
         key={l.id}
+        userId={userId}
         questions={l.exercises}
         course={l.course}
         id={l.id}

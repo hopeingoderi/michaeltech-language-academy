@@ -248,7 +248,7 @@ function App() {
           </>
         )}
         {page === 'test' && <article className="lesson"><h1>{e.test}</h1><p>{e.testNote}</p><div className="tabs">{languages.map(c=><button key={c} aria-pressed={course===c} onClick={()=>{setCourse(c);setAnswers({});}}>{names[lang][c]}</button>)}</div>{lessons.filter(l=>l.course===course).map(l=><section key={l.id}><h3>{l.question}</h3>{l.options.map((o,i)=><button className={'option '+(answers[l.id]===i?'chosen':'')} key={o} onClick={()=>setAnswers(old=>({...old,[l.id]:i}))}>{o}</button>)}</section>)}<p role="status">{e.result}: {lessons.filter(l=>l.course===course && answers[l.id]===l.correct).length}/{lessons.filter(l=>l.course===course).length}</p><button className="secondary" onClick={()=>setAnswers({})}>{t.reset}</button></article>}
-        {fullLesson && (syncState === "ready" || syncState === "saving") && <FoundationViewer key={fullLesson.id} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>}
+        {fullLesson && owner.current && (syncState === "ready" || syncState === "saving") && <FoundationViewer key={`${owner.current}:${fullLesson.id}`} userId={owner.current} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>}
         {lesson && (syncState === "ready" || syncState === "saving") && (
           <article className="lesson">
             <span className="level">
