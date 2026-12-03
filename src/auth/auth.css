@@ -173,3 +173,54 @@
 .auth-userbar .auth-message { flex-basis: 100%; margin: 0; }
 .auth-card button:focus-visible, .auth-userbar button:focus-visible, .auth-profile input:focus-visible { outline: 2px solid #e4c478; outline-offset: 3px; }
 @media(max-width:480px) { .auth-name-grid { grid-template-columns: 1fr; } .auth-userbar { padding: 10px 12px; } .auth-actions { width: 100%; } .auth-actions button { flex: 1; } }
+
+/* Platform V11.2 — isolated account UI */
+.auth-userbar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 14px clamp(12px,3vw,32px); }
+.auth-userbar .auth-message { grid-column: 1 / -1; }
+.auth-actions { display: flex; align-items: center; gap: 10px; }
+.auth-userbar .auth-outline, .auth-profile-dialog .auth-outline { min-height: 44px; white-space: nowrap; font-weight: 600; transition: background .15s; }
+.auth-outline:hover:not(:disabled) { background: #293d57; border-color: #e4c478; }
+.auth-profile-dialog { box-sizing: border-box; width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; margin: auto; padding: 0; border: 1px solid #c9a55c; border-radius: 22px; background: #111d30; color: #fff; box-shadow: 0 24px 80px #0008; }
+.auth-profile-dialog::backdrop { background: rgba(5,12,24,.75); }
+.auth-profile-dialog .auth-profile { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: clamp(18px,4vw,30px); gap: 18px; }
+.auth-profile-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.auth-profile-heading h2 { margin: 0; color: #e4c478; font-size: 24px; }
+.auth-profile-heading p { margin: 6px 0 0; color: #b9c6d8; font-size: 14px; }
+.auth-close { flex: 0 0 44px; height: 44px; border: 1px solid #65758b; border-radius: 12px; background: #17263b; color: white; font-size: 26px; cursor: pointer; }
+.auth-profile input[readonly] { background: #1c2c43; color: #c5d0df; }
+.auth-verification { margin: 0; font-size: 13px; color: #f0d58d; overflow-wrap: anywhere; }
+.auth-verification.is-confirmed { color: #9ee6ba; }
+.auth-profile-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; }
+.auth-profile-actions button { min-height: 46px; }
+.auth-profile-dialog .auth-message { margin: 0; color: #d9f6e5; background: #17352e; border: 1px solid #40745d; }
+.auth-profile-dialog .auth-error { color: #ffd9d9; background: #422630; border-color: #a45b63; }
+.auth-profile-dialog button:focus-visible { outline: 2px solid #e4c478; outline-offset: 3px; }
+.auth-card .auth-link { min-height: 44px; }
+@media(max-width:600px) { .auth-userbar { grid-template-columns: minmax(0,1fr); } .auth-actions { width: 100%; } .auth-actions button { flex: 1; } }
+@media(max-width:380px) { .auth-profile-actions { grid-template-columns: 1fr; } }
+
+/* Platform V11.3 — account menu and responsive drawer */
+.mt-account { position:relative; min-width:0; color:var(--text); }
+.mt-account-trigger { display:flex; align-items:center; gap:9px; min-height:44px; max-width:100%; padding:5px 9px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--text); }
+.mt-account-trigger:hover { border-color:var(--accent); background:var(--soft); }
+.mt-account-trigger .auth-avatar { flex:0 0 32px; height:32px; font-size:12px; }
+.mt-greeting { max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; font-weight:700; }
+.mt-account-menu { position:absolute; z-index:100; right:0; top:calc(100% + 8px); width:min(280px,calc(100vw - 32px)); padding:12px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:14px; box-shadow:0 12px 35px #0004; }
+.mt-account-menu strong,.mt-account-menu small { display:block; padding:2px 8px; overflow-wrap:anywhere; }
+.mt-account-menu small { color:var(--muted); margin-bottom:10px; }
+.mt-account-menu button { display:flex; justify-content:space-between; width:100%; min-height:44px; align-items:center; text-align:left; background:transparent; color:var(--text); border:0; border-radius:8px; padding:8px; }
+.mt-account-menu button:hover { background:var(--soft); }
+.mt-account-menu .mt-logout { color:var(--bad-ink); border-top:1px solid var(--border); }
+.auth-profile-dialog { position:fixed; inset:0 0 0 auto; margin:0; width:min(460px,100%); max-width:100%; height:100%; height:100dvh; max-height:100%; border-radius:20px 0 0 20px; border-width:0 0 0 1px; overscroll-behavior:contain; }
+.auth-profile-dialog .auth-name-grid { grid-template-columns:1fr; }
+.mt-profile-identity { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid #35445c; overflow-wrap:anywhere; }
+.mt-account-notice { max-width:1200px; margin:12px auto; padding:0 16px; }
+.mt-account-notice .auth-message { color:var(--good-ink); background:var(--good-bg); }
+.mt-account-notice .auth-error { color:var(--bad-ink); background:var(--bad-bg); }
+@media(max-width:600px) { .auth-profile-dialog { width:100%; border:0; border-radius:0; } .mt-greeting { max-width:100px; } }
+
+/* V11.4 */
+.mt-account-menu { width:min(340px,calc(100vw - 32px)); max-height: min(70vh, 560px); overflow-y:auto; }
+.mt-account-menu small { border-bottom:1px solid var(--border); padding-bottom:10px; }
+.mt-account-menu button { gap:12px; }
+.auth-card > .auth-link { display:block; margin:0 auto; }

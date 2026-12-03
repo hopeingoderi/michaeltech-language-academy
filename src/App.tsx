@@ -1,3 +1,4 @@
+import { AccountControl } from "./auth/AuthGate";
 import { makeUtterance } from "./audio/voiceEngine";
 import AudioSettings from "./audio/AudioSettings";
 import React, { useState, useEffect } from "react";
@@ -117,7 +118,7 @@ function App() {
   }
   return (
     <>
-      <header>
+      <header className="mt-main-header">
         <button className="brand" onClick={() => go("home")}>
           <b className="monogram">M</b>
           <span>
@@ -135,8 +136,11 @@ function App() {
             </button>
           ))}
         </nav>
+        <div className="mt-header-tools">
         <AudioSettings lang={lang} onLanguageChange={setLang} />
         <button className="secondary" aria-label={e.theme} onClick={()=>setDark(!dark)}>{dark?"☀":"☾"}</button>
+        <AccountControl language={lang} onLanguageChange={setLang} dark={dark} onThemeChange={()=>setDark(v=>!v)} onLearning={()=>go("dashboard")} />
+        </div>
       </header>
       <main>
         {page === "home" && (
