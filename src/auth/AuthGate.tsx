@@ -39,16 +39,19 @@ function registrationReady(first: string, last: string, email: string, password:
     && password.length >= MIN_NEW_PASSWORD_LENGTH && password === confirm);
 }
 
+// Reuse the same globe in the public welcome and the signed-in header.
+export function BrandGlobe() {
+  return <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+    <circle cx="24" cy="24" r="20"/>
+    <ellipse cx="24" cy="24" rx="9" ry="20"/>
+    <path d="M4 24h40M8 12.5c9 5 23 5 32 0M8 35.5c9-5 23-5 32 0"/>
+  </svg>;
+}
+
 function WelcomeBrand() {
   return (
     <div className="mt-welcome-brand">
-      <span className="mt-welcome-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-          <circle cx="24" cy="24" r="20"/>
-          <ellipse cx="24" cy="24" rx="9" ry="20"/>
-          <path d="M4 24h40M8 12.5c9 5 23 5 32 0M8 35.5c9-5 23-5 32 0"/>
-        </svg>
-      </span>
+      <span className="mt-welcome-mark" aria-hidden="true"><BrandGlobe /></span>
       <div className="mt-welcome-wordmark">
         <span className="mt-welcome-name">MichaelTech</span>
         <p className="mt-welcome-academy">LANGUAGE ACADEMY</p>
@@ -207,10 +210,17 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     const given = nameValue(session.user.user_metadata?.first_name);
     const family = nameValue(session.user.user_metadata?.last_name);
     const initials = (Array.from(given)[0] || '') + (Array.from(family)[0] || '');
-    const account = (options: AccountOptions) => <div className="mt-account" ref={menuRef}>
-      <button ref={settingsRef} type="button" className="mt-account-trigger" aria-label="Kontoeinstellungen" aria-expanded={menuOpen} aria-controls="mt-account-menu" onClick={()=>{setSection("main");setMenuOpen(v=>!v);}}>
+    const account = (options: AccountOptions) => {
+      const language = options.language === 'en' || options.language === 'fr' ? options.language : 'de';
+      const accountText = ({
+        de: { hello: 'Hallo', welcome: 'Willkommen!', settings: 'Kontoeinstellungen', storage: 'Der Lektionsfortschritt wird im Konto gespeichert. Einstufungsergebnisse bleiben vorerst auf diesem Gerät.' },
+        en: { hello: 'Hello', welcome: 'Welcome!', settings: 'Account settings', storage: 'Lesson progress is saved to your account. Placement results are currently stored on this device.' },
+        fr: { hello: 'Bonjour', welcome: 'Bienvenue !', settings: 'Paramètres du compte', storage: 'La progression des leçons est enregistrée dans votre compte. Les résultats du test restent pour le moment sur cet appareil.' },
+      })[language];
+      return <div className="mt-account" ref={menuRef}>
+      <button ref={settingsRef} type="button" className="mt-account-trigger" aria-label={accountText.settings} aria-expanded={menuOpen} aria-controls="mt-account-menu" onClick={()=>{setSection("main");setMenuOpen(v=>!v);}}>
         <span className="auth-avatar" aria-hidden="true">{initials.toUpperCase() || 'M'}</span>
-        <span className="mt-greeting">{given ? `Hallo, ${given}!` : 'Willkommen!'}</span>
+        <span className="mt-greeting">{given ? `${accountText.hello}, ${given}${language === 'fr' ? ' !' : '!'}` : accountText.welcome}</span>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m9 3-.6 2.3-2 .9-2.1-.9-2 3.4L4 10.4v2.3l-1.7 1.7 2 3.4 2.1-.9 2 .9L9 21h4l.6-2.3 2-.9 2.1.9 2-3.4-1.7-1.7v-2.3l1.7-1.7-2-3.4-2.1.9-2-.9L13 3Z"/></svg>
       </button>
       {menuOpen && <div className="mt-account-menu" id="mt-account-menu">
@@ -227,9 +237,10 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         <button type="button" className="mt-logout" disabled={busy} onClick={logout}>Abmelden <span aria-hidden="true">↪</span></button></>}
         {section === "language" && ([['de','Deutsch'],['en','English'],['fr','Français']] as const).map(([code,label])=><button key={code} type="button" onClick={()=>options.onLanguageChange(code)}>{label}<span>{options.language===code?'✓':''}</span></button>)}
         {section === "theme" && <button type="button" onClick={options.onThemeChange}>{options.dark?'Helles Design aktivieren':'Dunkles Design aktivieren'}</button>}
-        {section === "security" && <><small>{session.user.email}</small><small>{session.user.email_confirmed_at?'E-Mail bestätigt':'E-Mail nicht bestätigt'}</small><small>Der Lernfortschritt wird derzeit lokal im Browser gespeichert.</small><button type="button" disabled={busy} onClick={async()=>{setBusy(true);setNotice(null);try {const {error}=await supabase.auth.resetPasswordForEmail(session.user.email || '',{redirectTo:redirect});if(error)throw error;setNotice({text:'Link zum Ändern des Passworts angefordert. Prüfe dein Postfach.'});}catch(error){setNotice({text:errorText(error),error:true});}finally{setBusy(false);setMenuOpen(false);}}}>Passwort-Link per E-Mail senden</button></>}
+        {section === "security" && <><small>{session.user.email}</small><small>{session.user.email_confirmed_at?'E-Mail bestätigt':'E-Mail nicht bestätigt'}</small><small>{accountText.storage}</small><button type="button" disabled={busy} onClick={async()=>{setBusy(true);setNotice(null);try {const {error}=await supabase.auth.resetPasswordForEmail(session.user.email || '',{redirectTo:redirect});if(error)throw error;setNotice({text:'Link zum Ändern des Passworts angefordert. Prüfe dein Postfach.'});}catch(error){setNotice({text:errorText(error),error:true});}finally{setBusy(false);setMenuOpen(false);}}}>Passwort-Link per E-Mail senden</button></>}
       </div>}
     </div>;
+    };
     return <AccountContext.Provider value={account}>
       <dialog ref={profileDialog} className="auth-profile-dialog" aria-labelledby="auth-profile-title"
         onCancel={e => { e.preventDefault(); if (!busy) { setEditing(false); setNotice(null); } }}>
