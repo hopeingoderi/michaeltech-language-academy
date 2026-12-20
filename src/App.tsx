@@ -11,6 +11,8 @@ import { foundation } from './courses/foundation';
 import { foundation2 } from './courses/foundation2';
 import { foundation3 } from "./courses/foundation3";
 import FoundationViewer from './components/FoundationViewer';
+import PlacementTest from './components/placement/PlacementTest';
+import type { Level } from './components/placement/placementBank';
 
 const allFoundation = [
   ...foundation,
@@ -96,7 +98,6 @@ function App() {
   const [goal, setGoal] = useState(() => read('mt-goal', 90));
   const [course, setCourse] = useState<Course>('de');
   const [filter, setFilter] = useState('all');
-  const [answers, setAnswers] = useState<Record<string, number>>({});
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; save('mt-dark', dark); }, [dark]);
   useEffect(() => save('mt-goal', goal), [goal]);
   const fullLesson = allFoundation.find(l=>l.id===page);
@@ -127,6 +128,14 @@ function App() {
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
+  function hasPlacementLevel(c: Course, level: Level) {
+    return level === 'A1' ? allFoundation.some(l => l.course === c) : activeLessons.some(l => l.course === c && l.level === level);
+  }
+  function openRecommendedCourse(c: Course, level: Level) {
+    setCourse(c);
+    setFilter(hasPlacementLevel(c, level) ? level : 'all');
+    go('courses');
+  }
   function paths() {
     return <div className="paths">{languages.map(c => {
       const items = availableLessons.filter(
@@ -137,6 +146,7 @@ function App() {
         <h2>{names[lang][c]}</h2><p>340 · {e.planned} / {items.length} · {e.available}</p>
         <progress max={items.length} value={items.filter(l => done.includes(l.id)).length}/>
         <button className="primary" onClick={() => {setCourse(c); setFilter('all'); go('courses');}}>{t.start} →</button>
+        <button className="secondary" onClick={() => {setCourse(c); go('test');}}>{e.test}</button>
       </article>;
     })}</div>;
   }
@@ -247,7 +257,14 @@ function App() {
             </button>
           </>
         )}
-        {page === 'test' && <article className="lesson"><h1>{e.test}</h1><p>{e.testNote}</p><div className="tabs">{languages.map(c=><button key={c} aria-pressed={course===c} onClick={()=>{setCourse(c);setAnswers({});}}>{names[lang][c]}</button>)}</div>{lessons.filter(l=>l.course===course).map(l=><section key={l.id}><h3>{l.question}</h3>{l.options.map((o,i)=><button className={'option '+(answers[l.id]===i?'chosen':'')} key={o} onClick={()=>setAnswers(old=>({...old,[l.id]:i}))}>{o}</button>)}</section>)}<p role="status">{e.result}: {lessons.filter(l=>l.course===course && answers[l.id]===l.correct).length}/{lessons.filter(l=>l.course===course).length}</p><button className="secondary" onClick={()=>setAnswers({})}>{t.reset}</button></article>}
+        {page === 'test' && <PlacementTest
+          uiLanguage={lang}
+          initialCourse={course}
+          userId={owner.current}
+          hasLevel={hasPlacementLevel}
+          onOpenCourse={openRecommendedCourse}
+          onExit={() => go('home')}
+        />}
         {fullLesson && owner.current && (syncState === "ready" || syncState === "saving") && <FoundationViewer key={`${owner.current}:${fullLesson.id}`} userId={owner.current} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>}
         {lesson && (syncState === "ready" || syncState === "saving") && (
           <article className="lesson">

@@ -1,0 +1,160 @@
+// Original MichaelTech pilot items. CEFR-informed difficulty targets, not calibrated exam items.
+export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+export type Level = typeof LEVELS[number];
+export type PlacementCourse = 'de' | 'en' | 'fr';
+export type Skill = 'grammar' | 'vocabulary' | 'reading';
+export type Question = readonly [skill: Skill, prompt: string, options: readonly [string,string,string,string], correct: 0|1|2|3];
+type Bank = Readonly<Record<PlacementCourse, Readonly<Record<Level, readonly Question[]>>>>;
+
+export const bank: Bank = {
+ de: {
+  A1: [
+   ['grammar','Ich ___ Michael.',['bist','bin','ist','sind'],1],
+   ['grammar','Das ist ___ Apfel.',['eine','einen','ein','einem'],2],
+   ['vocabulary','Was passt? Es regnet und ich brauche einen ___.',['Regenschirm','Schlüssel','Löffel','Stuhl'],0],
+   ['vocabulary','Wie antwortest du auf „Danke!“?',['Guten Morgen!','Bis morgen!','Wie viel?','Gern geschehen!'],3],
+   ['reading','„Die Bäckerei öffnet um 7 Uhr und schliesst um 18 Uhr.“ Wann kann man Brot kaufen?',['Um 20 Uhr','Um 10 Uhr','Um 6 Uhr','Um 19 Uhr'],1],
+   ['reading','„Lina hat zwei Kinder. Sie wohnt in Bern.“ Wo wohnt Lina?',['In Zürich','In Basel','In Bern','In Genf'],2],
+  ],
+  A2: [
+   ['grammar','Gestern ___ ich mit dem Zug nach Basel gefahren.',['habe','werde','war','bin'],3],
+   ['grammar','Kannst du mir sagen, wann der Kurs ___?',['beginnt','beginnen','beginne','beginnst'],0],
+   ['vocabulary','Sie möchten einen Arzttermin ändern. Was sagen Sie?',['Ich möchte bezahlen.','Ich möchte den Termin verschieben.','Ich möchte die Tür öffnen.','Ich möchte das Formular drucken.'],1],
+   ['vocabulary','Der Bus fällt aus. Was bedeutet das?',['Er ist pünktlich.','Er fährt schneller.','Er fährt heute nicht.','Er hat mehr Plätze.'],2],
+   ['reading','„Am Freitag bleibt das Büro geschlossen. Ihre Anfragen beantworten wir am Montag.“ Wann werden Anfragen beantwortet?',['Am Freitag','Am Samstag','Am Sonntag','Am Montag'],3],
+   ['reading','„Bitte bringen Sie einen Ausweis und ein Foto mit. Die Gebühr können Sie vor Ort bezahlen.“ Was müssen Sie mitbringen?',['Ausweis und Foto','Nur Bargeld','Nur ein Foto','Ein Zugsbillett'],0],
+  ],
+  B1: [
+   ['grammar','Obwohl er wenig Zeit hatte, ___ er mir geholfen.',['er hat','hat','hatte er','er hatte'],1],
+   ['grammar','Sie interessiert sich ___ eine Ausbildung im Gesundheitswesen.',['an','mit','für','über'],2],
+   ['vocabulary','Der Mitarbeiter übernimmt die Verantwortung. Das bedeutet, dass er ___.',['für das Ergebnis einsteht','die Arbeit abbricht','seine Stelle kündigt','die Aufgabe ignoriert'],0],
+   ['vocabulary','Was bedeutet „eine Entscheidung treffen“?',['Etwas zufällig entdecken','Jemanden besuchen','Etwas wiederholen','Sich für etwas entscheiden'],3],
+   ['reading','„Weil im Zentrum gebaut wird, fahren die Busse bis Ende Mai über eine andere Strasse. Die Haltestellen bleiben dieselben.“ Was ändert sich?',['Die Preise','Die Fahrstrecke','Alle Haltestellen','Die Busnummern'],1],
+   ['reading','„Nora wollte den Kurs abbrechen. Nach einem Gespräch mit ihrer Lehrerin beschloss sie jedoch, weiterzumachen.“ Was geschah nach dem Gespräch?',['Sie wechselte die Lehrerin.','Sie beendete den Kurs.','Sie blieb im Kurs.','Sie begann einen neuen Beruf.'],2],
+  ],
+  B2: [
+   ['grammar','Hätte ich von der Änderung gewusst, ___ ich früher losgefahren.',['wäre','hätte','werde','bin'],0],
+   ['grammar','Die Vorschläge, ___ Umsetzung viel Zeit erfordert, wurden zurückgestellt.',['denen','deren','dessen','die'],1],
+   ['vocabulary','Die Firma möchte den Aufwand möglichst gering halten. Was passt am besten?',['Ihn vergrössern','Ihn ignorieren','Ihn verbergen','Ihn begrenzen'],3],
+   ['vocabulary','„Die beiden Aussagen widersprechen einander.“ Das heisst, sie ___.',['ergänzen sich','betreffen dasselbe Thema','sind nicht miteinander vereinbar','wurden gemeinsam formuliert'],2],
+   ['reading','„Das neue Modell spart Geld, setzt aber voraus, dass die Mitarbeitenden zunächst geschult werden. Ohne diese Investition dürfte die erhoffte Einsparung ausbleiben.“ Welche Aussage trifft zu?',['Die Schulung gefährdet jede Einsparung.','Die Einsparung hängt von einer Vorbereitung ab.','Das Modell spart sofort Geld.','Die Schulung ist wirkungslos.'],1],
+   ['reading','„Der Vorstand begrüsste den Vorschlag grundsätzlich, lehnte jedoch die vorgesehene Frist ab. Eine überarbeitete Version soll erneut beraten werden.“ Wie steht der Vorstand zum Vorschlag?',['Er ist offen dafür, verlangt aber Änderungen.','Er lehnt das Vorhaben vollständig ab.','Er hat ihn unverändert angenommen.','Er hält eine weitere Beratung für unnötig.'],0],
+  ],
+  C1: [
+   ['grammar','Die Sprecherin erklärte, die Massnahmen ___ erst nach Abschluss der Prüfung in Kraft. (Indirekte Rede)',['traten','treten werden','träten','sind getreten'],2],
+   ['grammar','Je genauer die Daten ausgewertet werden, ___ lässt sich der Erfolg beurteilen.',['umso zuverlässiger','desto zuverlässige','umso zuverlässig','je zuverlässiger'],0],
+   ['vocabulary','„Die Zahlen sind mit Vorsicht zu geniessen.“ Welche Bedeutung ist gemeint?',['Die Zahlen sind besonders erfreulich.','Die Zahlen sollten unkritisch übernommen werden.','Die Zahlen müssen geheim bleiben.','Die Zahlen sind nur eingeschränkt aussagekräftig.'],3],
+   ['vocabulary','„Die Kritik verfehlt ihren Gegenstand.“ Was wird damit ausgesagt?',['Die Kritik ist besonders scharf.','Die Kritik setzt am falschen Punkt an.','Die Kritik ist nicht öffentlich.','Die Kritik wurde spät geäussert.'],1],
+   ['reading','„Der Bericht bestreitet den Nutzen digitaler Werkzeuge nicht. Er warnt vielmehr davor, messbare Aktivität vorschnell mit tatsächlichem Lernerfolg gleichzusetzen.“ Was ist die zentrale Unterscheidung?',['Digitales Lernen versus Lernen ohne Geräte','Messbare Aktivität versus erworbene Kompetenz','Schnelligkeit versus technische Sicherheit','Lernzeit versus Kosten'],1],
+   ['reading','„Die Autorin plädiert nicht für die Abschaffung von Leistungszielen, sondern für deren Einbettung in einen breiteren Bildungsauftrag, der auch schwer messbare Fähigkeiten einschliesst.“ Welche Position vertritt sie?',['Leistungsziele sollten ergänzt werden.','Leistungsziele sind grundsätzlich abzuschaffen.','Nur leicht messbare Fähigkeiten zählen.','Bildung sollte keine Ziele verfolgen.'],0],
+  ],
+  C2: [
+   ['grammar','Welche Formulierung bewahrt die Bedeutung? „Dass der Einwand berechtigt sein mag, entbindet uns nicht von der Prüfung seiner Folgen.“',['Weil der Einwand berechtigt ist, erübrigt sich die Prüfung.','Der Einwand ist unberechtigt, deshalb prüfen wir nichts.','Nur unberechtigte Einwände haben Folgen.','Selbst wenn der Einwand berechtigt ist, müssen wir seine Folgen prüfen.'],3],
+   ['grammar','Welche Fassung macht klar, dass der Verfasser den vermeintlichen Fortschritt bezweifelt?',['Der Fortschritt wurde gestern angekündigt.','Der sogenannte Fortschritt entpuppt sich bei näherem Hinsehen als Rückschritt.','Der Fortschritt ist nachweislich eingetreten.','Der Fortschritt wurde von mehreren Stellen bestätigt.'],1],
+   ['vocabulary','„Die Fragestellung greift zu kurz.“ Welche Nuance trifft am ehesten zu?',['Sie ist sprachlich zu knapp.','Sie ist vollständig falsch.','Sie erfasst die entscheidenden Zusammenhänge nicht hinreichend.','Sie wurde verfrüht veröffentlicht.'],2],
+   ['vocabulary','„Der Vorschlag mag auf dem Papier einleuchten.“ Was impliziert diese Formulierung im passenden kritischen Kontext?',['Theoretisch plausibel, praktisch möglicherweise problematisch.','Er wurde bereits vollständig umgesetzt.','Er ist unter keinen Umständen nachvollziehbar.','Er wurde aus einem Buch abgeschrieben.'],0],
+   ['reading','„Wer das Schweigen der Betroffenen als Zustimmung deutet, übersieht, dass Zustimmung eine Wahl voraussetzt. Wo Widerspruch mit unverhältnismässigen Nachteilen verbunden ist, verliert Schweigen seine vermeintliche Eindeutigkeit.“ Worin liegt der Kern der Argumentation?',['Schweigen ist immer Ablehnung.','Widerspruch beweist Zustimmung.','Zustimmung ist nur schriftlich möglich.','Die Deutung von Schweigen hängt von der tatsächlichen Freiheit zum Widerspruch ab.'],3],
+   ['reading','„Die vermeintliche Neutralität des Verfahrens beruht darauf, dass es alle nach denselben Kriterien beurteilt. Gerade darin kann jedoch eine Ungleichheit liegen, wenn die Kriterien Voraussetzungen privilegieren, die ungleich verteilt sind.“ Was wird problematisiert?',['Die blosse Anzahl der Bewertungskriterien','Der Unterschied zwischen formal gleicher Behandlung und tatsächlicher Chancengleichheit','Die grundsätzliche Unmöglichkeit jeder Bewertung','Die mangelnde Einheitlichkeit des Verfahrens'],1],
+  ],
+ },
+ en: {
+  A1: [
+   ['grammar','She ___ a teacher.',['are','be','is','am'],2],
+   ['grammar','I have ___ orange.',['an','a','some','the two'],0],
+   ['vocabulary','Which word means the opposite of hot?',['Tall','Cold','Fast','New'],1],
+   ['vocabulary','You meet someone in the morning. What do you say?',['Good night','Goodbye','Thank you for the meal','Good morning'],3],
+   ['reading','“The shop is open from 9 am to 5 pm.” When can you go shopping?',['At 7 am','At 6 pm','At noon','At midnight'],2],
+   ['reading','“Tom has one sister and two brothers.” How many brothers does Tom have?',['Two','One','Three','None'],0],
+  ],
+  A2: [
+   ['grammar','We ___ to the museum yesterday.',['go','went','going','will go'],1],
+   ['grammar','There ___ any milk left in the fridge.',['aren’t','don’t','weren’t many','isn’t'],3],
+   ['vocabulary','Your train is delayed. What does this mean?',['It will arrive late.','It is free.','It is leaving early.','It is full.'],0],
+   ['vocabulary','You want to change an appointment. What do you ask?',['Can I borrow a pen?','Can I pay now?','Can we arrange another time?','Can I open the window?'],2],
+   ['reading','“Please return the library books by Friday. You may renew them online.” What can you do online?',['Buy food','Extend the borrowing period','Close the library','Print a passport'],1],
+   ['reading','“The pool is closed on Monday mornings for cleaning. It opens again at 1 pm.” When can you swim on Monday?',['At 8 am','At 10 am','At noon','At 2 pm'],3],
+  ],
+  B1: [
+   ['grammar','If it rains tomorrow, we ___ the trip.',['cancelled','would have cancelled','will cancel','had cancelled'],2],
+   ['grammar','I have lived here ___ 2021.',['since','for','during','until'],0],
+   ['vocabulary','To “make an effort” means to ___.',['avoid a problem','try hard','spend money carelessly','give up immediately'],1],
+   ['vocabulary','The plan is “affordable”. What does that mean?',['It is difficult to explain.','It is impossible.','It is very old.','It costs a manageable amount.'],3],
+   ['reading','“The office has moved to another building, but the phone number and opening hours remain unchanged.” What is different?',['The opening hours','The phone number','The address','The staff'],2],
+   ['reading','“Maya missed the last bus, so her neighbour offered to drive her home.” Why did the neighbour help?',['Maya had no bus to catch.','Maya had bought a new car.','The neighbour was moving house.','The bus arrived early.'],0],
+  ],
+  B2: [
+   ['grammar','If I had known about the strike, I ___ a different route.',['take','would have taken','will take','had take'],1],
+   ['grammar','The report, ___ findings were widely discussed, was published in May.',['who','which','what','whose'],3],
+   ['vocabulary','A proposal described as “feasible” is ___.',['possible to carry out','already completed','unrelated to the problem','necessarily expensive'],0],
+   ['vocabulary','The company “scaled back” its expansion plans. What did it do?',['Cancelled all existing work','Doubled the budget','Reduced the scope of its plans','Published the original plan'],2],
+   ['reading','“The scheme could reduce costs over time, provided that the initial training is properly funded.” What condition is essential?',['Costs must rise every year.','Training must receive adequate funding.','The scheme must be abandoned.','Training must be avoided.'],1],
+   ['reading','“The committee accepted the principle behind the proposal but requested more evidence before giving final approval.” What is its position?',['It is cautiously supportive.','It rejected every aspect.','It approved the proposal without conditions.','It opposed collecting evidence.'],0],
+  ],
+  C1: [
+   ['grammar','Not until the results had been checked ___ the team release them.',['the team did','had the team','did','was'],2],
+   ['grammar','The chair recommended that the decision ___ until further evidence was available.',['be postponed','is postponing','has postponed','will postpone'],0],
+   ['vocabulary','“The evidence is inconclusive.” What does this indicate?',['It was deliberately concealed.','It proves the claim beyond doubt.','It is completely irrelevant.','It does not establish a definite conclusion.'],3],
+   ['vocabulary','To “qualify a claim” in an academic argument is to ___.',['repeat it more loudly','state its limitations or conditions','withdraw all evidence','prove it mathematically'],1],
+   ['reading','“The author acknowledges the convenience of automated feedback, yet questions whether speed and frequency alone amount to pedagogical effectiveness.” What is the author challenging?',['Whether feedback can be automated','Whether greater feedback activity necessarily means better learning','Whether computers can process language','Whether convenience matters at all'],1],
+   ['reading','“The reform does not eliminate professional discretion; rather, it requires decisions to be justified in terms that can be scrutinised by others.” What does the reform emphasise?',['Accountable judgement','Strictly automatic decision-making','Unlimited personal freedom','The abolition of oversight'],0],
+  ],
+  C2: [
+   ['grammar','“That the measure is well-intentioned does not absolve us of examining its consequences.” Which reformulation preserves the meaning?',['Good intentions make consequences irrelevant.','The measure cannot have consequences.','Only poorly intended measures require review.','Even a well-intentioned measure must have its consequences examined.'],3],
+   ['grammar','Which wording conveys scepticism about the claimed success?',['The programme was launched last year.','The programme’s much-vaunted success looks less impressive on closer inspection.','Independent figures confirm the programme’s success.','The programme achieved all its stated aims.'],1],
+   ['vocabulary','“The argument begs the very question it purports to answer.” What is the criticism?',['It asks too many unrelated questions.','It is unusually brief.','It assumes the point it is supposed to establish.','It is expressed too politely.'],2],
+   ['vocabulary','“The compromise is hardly an unqualified triumph.” What is implied?',['Any success is subject to important reservations.','The compromise is a complete triumph.','No one agreed to the compromise.','The compromise is certain to fail immediately.'],0],
+   ['reading','“Interpreting silence as assent presupposes that dissent is a genuine option. Where expressing disagreement entails serious penalties, silence ceases to be a reliable indicator of agreement.” What is the key condition?',['Agreement must be written down.','All silence is opposition.','Penalties make agreement certain.','People must be genuinely free to disagree.'],3],
+   ['reading','“A procedure may treat everyone identically yet favour those who already possess the resources its criteria reward. Its formal impartiality does not settle the question of substantive fairness.” What distinction is drawn?',['Efficiency and speed','Identical treatment and equitable opportunity','Public and private procedures','Complex and simple rules'],1],
+  ],
+ },
+ fr: {
+  A1: [
+   ['grammar','Je ___ étudiant.',['est','suis','es','sommes'],1],
+   ['grammar','C’est ___ maison.',['un','des','une','du'],2],
+   ['vocabulary','Quel mot est le contraire de « grand » ?',['Petit','Chaud','Lent','Nouveau'],0],
+   ['vocabulary','On vous dit « Merci ». Que répondez-vous ?',['À demain !','Bonne nuit !','Bonjour !','De rien !'],3],
+   ['reading','« La pharmacie ouvre à 8 h et ferme à 19 h. » Quand peut-on y aller ?',['À 7 h','À 10 h','À 20 h','À 22 h'],1],
+   ['reading','« Léa habite à Lausanne avec son frère. » Où habite Léa ?',['À Genève','À Paris','À Lausanne','À Lyon'],2],
+  ],
+  A2: [
+   ['grammar','Hier, nous ___ au marché.',['allons','allions demain','aller','sommes allés'],3],
+   ['grammar','Je voudrais ___ eau, s’il vous plaît.',['de l’','du','des','un'],0],
+   ['vocabulary','« Le train a du retard. » Cela veut dire que le train ___.',['est gratuit','arrivera plus tard','partira plus tôt','est annulé'],1],
+   ['vocabulary','Vous souhaitez changer un rendez-vous. Que dites-vous ?',['Je voudrais une facture.','Je voudrais sortir.','Puis-je déplacer le rendez-vous ?','Puis-je ouvrir la fenêtre ?'],2],
+   ['reading','« Le guichet est fermé le mardi matin. Il rouvre à 13 h. » Quand peut-on y aller mardi ?',['À 9 h','À 10 h','À midi','À 14 h'],3],
+   ['reading','« Apportez une pièce d’identité et une photo. Vous pourrez payer sur place. » Que faut-il apporter ?',['Une pièce d’identité et une photo','Uniquement de l’argent','Un billet de train','Un ordinateur'],0],
+  ],
+  B1: [
+   ['grammar','Je travaille ici ___ trois ans.',['pendant demain','depuis','jusqu’à','avant-hier'],1],
+   ['grammar','Si tu viens demain, nous ___ ensemble.',['mangions hier','manger','mangerons','avions mangé'],2],
+   ['vocabulary','« Faire un effort », c’est ___.',['essayer sérieusement','abandonner immédiatement','se reposer tout le temps','éviter toute difficulté'],0],
+   ['vocabulary','Un logement « abordable » est un logement ___.',['sans fenêtre','très éloigné','toujours gratuit','dont le prix reste raisonnable'],3],
+   ['reading','« En raison des travaux, le bus emprunte une autre rue jusqu’à la fin du mois, mais les arrêts ne changent pas. » Qu’est-ce qui change ?',['Le prix','Le trajet','Les arrêts','Le numéro du bus'],1],
+   ['reading','« Sofia voulait quitter la formation. Après avoir parlé à son professeur, elle a décidé de continuer. » Quelle décision a-t-elle prise ?',['Elle a changé de professeur.','Elle a arrêté la formation.','Elle a poursuivi la formation.','Elle a déménagé.'],2],
+  ],
+  B2: [
+   ['grammar','Si j’avais été prévenu, je ___ plus tôt.',['serais parti','partirai','partirais demain','suis parti hier'],0],
+   ['grammar','Le projet ___ nous parlons nécessite des moyens supplémentaires.',['que','dont','qui','où'],1],
+   ['vocabulary','« Réduire les dépenses » signifie ___.',['augmenter les prix','cacher les factures','renoncer à tout achat','limiter les sommes dépensées'],3],
+   ['vocabulary','Deux affirmations « incompatibles » ___.',['se complètent','sont identiques','ne peuvent pas être admises ensemble','sont nécessairement fausses toutes les deux'],2],
+   ['reading','« L’entreprise espère économiser de l’argent grâce au nouveau système, à condition de financer d’abord la formation du personnel. » De quoi dépend l’économie prévue ?',['De la suppression de toute formation','Du financement préalable de la formation','De l’augmentation permanente des dépenses','Du refus du nouveau système'],1],
+   ['reading','« Le conseil soutient l’idée, mais estime que le délai proposé est irréaliste. Il attend une version révisée. » Quelle est sa position ?',['Il accepte le principe, sous réserve de modifications.','Il refuse tout examen supplémentaire.','Il approuve le texte sans changement.','Il rejette entièrement l’idée.'],0],
+  ],
+  C1: [
+   ['grammar','Il est essentiel que chacun ___ les conséquences de cette décision.',['comprendra','comprend','comprenne','comprenait'],2],
+   ['grammar','Sans cette intervention, le projet n’aurait jamais ___.',['abouti','aboutir','aboutisse','aboutissait'],0],
+   ['vocabulary','« Ces résultats sont à nuancer. » Cela signifie que ___.',['ils sont entièrement faux','ils ne doivent jamais être cités','ils sont indiscutables','ils doivent être interprétés avec certaines réserves'],3],
+   ['vocabulary','« Le raisonnement élude la difficulté principale. » Que lui reproche-t-on ?',['D’être trop détaillé','D’éviter le problème central','D’être inaccessible au public','D’avoir été publié tardivement'],1],
+   ['reading','« L’autrice ne conteste pas l’utilité des indicateurs. Elle critique plutôt la tendance à confondre le volume d’activité mesurable avec la qualité réelle de l’apprentissage. » Quelle distinction fait-elle ?',['Enseignement public et privé','Activité quantifiable et compétence acquise','Durée du cours et prix du matériel','Rapidité et sécurité informatique'],1],
+   ['reading','« La réforme ne supprime pas la liberté de jugement des professionnels : elle leur demande d’expliciter les raisons de leurs choix afin qu’ils puissent être discutés. » Quel principe est privilégié ?',['Un jugement professionnel justifiable','Une prise de décision entièrement automatique','Une liberté sans responsabilité','L’absence de contrôle'],0],
+  ],
+  C2: [
+   ['grammar','Quelle reformulation conserve le sens : « Que l’objection soit fondée ne nous dispense pas d’en examiner la portée. » ?',['L’objection étant fondée, tout examen est superflu.','Seules les objections infondées doivent être étudiées.','L’objection ne peut avoir aucune portée.','Même si l’objection est fondée, il faut examiner ses implications.'],3],
+   ['grammar','Quelle formulation exprime une réserve implicite à propos d’un progrès annoncé ?',['Le progrès a été annoncé lundi.','Ce progrès tant vanté paraît bien relatif à y regarder de plus près.','Le progrès a été confirmé par une étude indépendante.','Toutes les étapes du progrès ont été documentées.'],1],
+   ['vocabulary','« La question est mal posée. » Dans un débat argumentatif, quel reproche est généralement exprimé ?',['La question est trop courte.','La question a été posée trop tard.','La manière de formuler le problème empêche de bien saisir ses enjeux.','L’interlocuteur parle trop doucement.'],2],
+   ['vocabulary','« Le succès est pour le moins mitigé. » Quelle nuance est exprimée ?',['Les résultats positifs s’accompagnent de réserves importantes.','Le succès est total et incontestable.','Le projet n’a jamais commencé.','Les résultats ne sont pas encore connus.'],0],
+   ['reading','« Assimiler le silence à un assentiment revient à présupposer que la contestation est possible. Lorsque s’opposer entraîne des conséquences disproportionnées, le silence ne saurait constituer un signe fiable d’accord. » Quelle condition est centrale ?',['Un accord écrit est toujours nécessaire.','Le silence signifie toujours un refus.','La sanction garantit l’accord.','La possibilité réelle de contester sans préjudice excessif.'],3],
+   ['reading','« Une procédure peut traiter tous les candidats de façon identique tout en favorisant ceux qui possèdent déjà les ressources valorisées par ses critères. L’impartialité formelle ne suffit donc pas à établir l’équité. » Quelle distinction est mise en évidence ?',['La rapidité et le coût','L’égalité des règles et l’équité des chances','Les règles publiques et privées','Les critères nombreux et les critères rares'],1],
+  ],
+ },
+};
