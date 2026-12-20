@@ -1,6 +1,8 @@
+import { getCurrentUserId, loadLessonProgress, saveLessonProgress, resetLessonProgress } from "./lib/cloudSync";
+import { AccountControl } from "./auth/AuthGate";
 import { makeUtterance } from "./audio/voiceEngine";
 import AudioSettings from "./audio/AudioSettings";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { copy, lessons, type Lang } from "./content";
 import "./style.css";
 import { languages, levels, targets, names, topics, type Course } from './courses/catalog';
@@ -43,14 +45,49 @@ function App() {
     return l === "fr" || l === "en" ? l : "de";
   });
   const [page, setPage] = useState("home");
-  const [done, setDone] = useState<string[]>(() => {
-    const d = read<unknown>("mt-done", []);
-    return Array.isArray(d)
-      ? d.filter(
-          (x) => typeof x === "string" && [...lessons, ...allFoundation].some((l) => l.id === x),
-        )
-      : [];
-  });
+  const [done, setDone] = useState<string[]>([]);
+  const [syncState, setSyncState] = useState<'loading' | 'ready' | 'saving' | 'error'>('loading');
+  const [reload, setReload] = useState(0);
+  const owner = useRef<string | null>(null);
+  const busySync = useRef(false);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    let cancelled = false;
+    owner.current = null;
+    setSyncState('loading');
+    setDone([]);
+    void (async () => {
+      try {
+        const id = await getCurrentUserId();
+        const ids = await loadLessonProgress(id);
+        if (cancelled) return;
+        owner.current = id;
+        setDone(ids);
+        setSyncState('ready');
+      } catch {
+        if (!cancelled) setSyncState('error');
+      }
+    })();
+    return () => { cancelled = true; mounted.current = false; owner.current = null; };
+  }, [reload]);
+  async function changeProgress(lessonId?: string) {
+    const id = owner.current;
+    if (!id || busySync.current || syncState !== 'ready') return;
+    busySync.current = true;
+    setSyncState('saving');
+    try {
+      if (lessonId === undefined) await resetLessonProgress(id);
+      else await saveLessonProgress(lessonId, id);
+      const ids = await loadLessonProgress(id);
+      if (mounted.current && owner.current === id) {
+        setDone(ids);
+        setSyncState('ready');
+      }
+    } catch {
+      if (mounted.current && owner.current === id) setSyncState('error');
+    } finally { busySync.current = false; }
+  }
   const [selected, setSelected] = useState<number | null>(null);
   const [audio, setAudio] = useState(false);
   const t = copy[lang];
@@ -68,8 +105,9 @@ function App() {
     document.documentElement.lang = lang;
     save("mt-lang", lang);
   }, [lang]);
-  useEffect(() => save("mt-done", done), [done]);
+
   function go(p: string) {
+    if (busySync.current) return;
     setPage(p);
     setSelected(null);
     setAudio(false);
@@ -117,7 +155,7 @@ function App() {
   }
   return (
     <>
-      <header>
+      <header className="mt-main-header">
         <button className="brand" onClick={() => go("home")}>
           <b className="monogram">M</b>
           <span>
@@ -135,10 +173,16 @@ function App() {
             </button>
           ))}
         </nav>
+        <div className="mt-header-tools">
         <AudioSettings lang={lang} onLanguageChange={setLang} />
         <button className="secondary" aria-label={e.theme} onClick={()=>setDark(!dark)}>{dark?"☀":"☾"}</button>
+        <AccountControl language={lang} onLanguageChange={setLang} dark={dark} onThemeChange={()=>setDark(v=>!v)} onLearning={()=>go("dashboard")} />
+        </div>
       </header>
       <main>
+        <p role="status" aria-live="polite">{({de:{loading:'Cloud: Lernfortschritt wird geladen…',ready:'Cloud: verbunden',saving:'Cloud: wird gespeichert…',error:'Cloud: Synchronisation fehlgeschlagen. Bitte erneut laden und falls nötig die Lektion wiederholen.'},en:{loading:'Cloud: loading progress…',ready:'Cloud: connected',saving:'Cloud: saving…',error:'Cloud: sync failed. Reload and repeat the lesson if needed.'},fr:{loading:'Cloud : chargement…',ready:'Cloud : connecté',saving:'Cloud : enregistrement…',error:'Cloud : échec de synchronisation. Rechargez et répétez la leçon si nécessaire.'}})[lang][syncState]}</p>
+        {syncState === 'error' && <button className="secondary" onClick={()=>{setReload(v=>v+1);go('courses');}}>{({de:'Erneut laden',en:'Reload',fr:'Recharger'})[lang]}</button>}
+
         {page === "home" && (
           <>
             <section className="hero">
@@ -196,7 +240,7 @@ function App() {
             <button
               className="secondary"
               onClick={() => {
-                if (window.confirm(t.confirm)) setDone([]);
+                if (syncState === "ready" && window.confirm(t.confirm)) void changeProgress();
               }}
             >
               {t.reset}
@@ -204,8 +248,8 @@ function App() {
           </>
         )}
         {page === 'test' && <article className="lesson"><h1>{e.test}</h1><p>{e.testNote}</p><div className="tabs">{languages.map(c=><button key={c} aria-pressed={course===c} onClick={()=>{setCourse(c);setAnswers({});}}>{names[lang][c]}</button>)}</div>{lessons.filter(l=>l.course===course).map(l=><section key={l.id}><h3>{l.question}</h3>{l.options.map((o,i)=><button className={'option '+(answers[l.id]===i?'chosen':'')} key={o} onClick={()=>setAnswers(old=>({...old,[l.id]:i}))}>{o}</button>)}</section>)}<p role="status">{e.result}: {lessons.filter(l=>l.course===course && answers[l.id]===l.correct).length}/{lessons.filter(l=>l.course===course).length}</p><button className="secondary" onClick={()=>setAnswers({})}>{t.reset}</button></article>}
-        {fullLesson && <FoundationViewer key={fullLesson.id} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>setDone(old=>old.includes(fullLesson.id)?old:[...old,fullLesson.id])}/>}
-        {lesson && (
+        {fullLesson && owner.current && (syncState === "ready" || syncState === "saving") && <FoundationViewer key={`${owner.current}:${fullLesson.id}`} userId={owner.current} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>}
+        {lesson && (syncState === "ready" || syncState === "saving") && (
           <article className="lesson">
             <span className="level">
               {lesson.level} · {t.lesson}
@@ -231,13 +275,11 @@ function App() {
                       : "bad"
                     : "")
                 }
-                disabled={selected === lesson.correct}
+                disabled={selected === lesson.correct || syncState !== "ready"}
                 onClick={() => {
                   setSelected(i);
                   if (i === lesson.correct)
-                    setDone((old) =>
-                      old.includes(lesson.id) ? old : [...old, lesson.id],
-                    );
+                    void changeProgress(lesson.id);
                 }}
               >
                 {o}

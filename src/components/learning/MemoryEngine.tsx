@@ -1,12 +1,10 @@
-
-import { useEffect, useState } from 'react';
-import { loadMemory, saveMemory } from './memoryStore';
-import {
-  scheduleReview,
-  type Rating
-} from './reviewScheduler';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { type MemoryData } from './memoryStore';
+import { readMemorySnapshot, recordMemoryReview, synchronizeMemory } from './memorySync';
+import type { Rating } from './reviewScheduler';
 
 interface Props {
+  userId: string;
   words: readonly (readonly [string, string])[];
   course: 'de' | 'en' | 'fr';
   speak: (text: string) => void;
@@ -42,7 +40,12 @@ const labels = {
     checked: 'Zuletzt geprüft',
     noDue: 'Aktuell sind keine neuen Vokabeln fällig.',
     found: 'Fällige Vokabeln verfügbar',
-    audio: 'Anhören'
+    audio: 'Anhören',
+    syncLoading: 'Vokabelstand wird geladen …',
+    syncWorking: 'Vokabelstand wird synchronisiert …',
+    syncReady: 'Vokabelstand synchronisiert',
+    syncPending: 'Lokal gespeichert – Cloud-Synchronisierung ausstehend',
+    syncError: 'Cloud-Abgleich nicht verfügbar – erneutes Prüfen möglich'
   },
 
   en: {
@@ -70,7 +73,12 @@ const labels = {
     checked: 'Last checked',
     noDue: 'No new words are due right now.',
     found: 'Words available for review',
-    audio: 'Listen'
+    audio: 'Listen',
+    syncLoading: 'Loading vocabulary progress …',
+    syncWorking: 'Syncing vocabulary progress …',
+    syncReady: 'Vocabulary progress synced',
+    syncPending: 'Saved locally – cloud sync pending',
+    syncError: 'Cloud sync unavailable – check again to retry'
   },
 
   fr: {
@@ -98,20 +106,77 @@ const labels = {
     checked: 'Dernière vérification',
     noDue: 'Aucun nouveau mot à réviser pour le moment.',
     found: 'Mots disponibles pour la révision',
-    audio: 'Écouter'
+    audio: 'Écouter',
+    syncLoading: 'Chargement de la progression …',
+    syncWorking: 'Synchronisation de la progression …',
+    syncReady: 'Progression synchronisée',
+    syncPending: 'Enregistré localement – synchronisation en attente',
+    syncError: 'Synchronisation indisponible – réessayez'
   }
 };
 
 export default function MemoryEngine({
+  userId,
   words,
   course,
   speak
 }: Props) {
 
-  const [memory, setMemory] = useState(loadMemory);
+  const [memory, setMemory] = useState<MemoryData>(() => {
+    try { return readMemorySnapshot(userId).records; }
+    catch { return Object.create(null); }
+  });
+  const [syncState, setSyncState] = useState<
+    'loading' | 'working' | 'ready' | 'pending' | 'error'
+  >('loading');
+  const generation = useRef(0);
+  const request = useRef(0);
+  const ratingLock = useRef(false);
+  const [now, setNow] = useState(Date.now);
+
+  const syncNow = useCallback(async () => {
+    const live = generation.current;
+    const sequence = ++request.current;
+    const isCurrent = () =>
+      generation.current === live && request.current === sequence;
+    let completed = false;
+    setSyncState(state => state === 'loading' ? 'loading' : 'working');
+    try {
+      await synchronizeMemory(userId);
+      completed = true;
+    } catch {
+      // The persisted queue is retained for manual or automatic retry.
+    }
+    if (!isCurrent()) return;
+    try {
+      const snapshot = readMemorySnapshot(userId);
+      setMemory(snapshot.records);
+      setNow(Date.now());
+      setSyncState(Object.keys(snapshot.pending).length
+        ? 'pending'
+        : completed ? 'ready' : 'error');
+      return snapshot.records;
+    } catch {
+      setSyncState('error');
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    generation.current += 1;
+    void syncNow();
+    const retry = () => { void syncNow(); };
+    const timer = window.setInterval(retry, 60000);
+    window.addEventListener('online', retry);
+    window.addEventListener('focus', retry);
+    return () => {
+      generation.current += 1;
+      window.clearInterval(timer);
+      window.removeEventListener('online', retry);
+      window.removeEventListener('focus', retry);
+    };
+  }, [syncNow]);
   const [flipped, setFlipped] = useState(false);
   const [error, setError] = useState('');
-  const [now, setNow] = useState(Date.now);
 
   const [lastChecked, setLastChecked] =
     useState<number | null>(null);
@@ -121,6 +186,13 @@ export default function MemoryEngine({
   const [practiceIndex, setPracticeIndex] = useState(0);
 
   const t = labels[course];
+  const syncMessage = {
+    loading: t.syncLoading,
+    working: t.syncWorking,
+    ready: t.syncReady,
+    pending: t.syncPending,
+    error: t.syncError
+  }[syncState];
 
   const locale = {
     de: 'de-CH',
@@ -128,7 +200,7 @@ export default function MemoryEngine({
     fr: 'fr-CH'
   }[course];
 
-  // Preserve existing storage keys.
+  // Preserve existing card identifiers across devices.
   function cardKey(word: readonly [string, string]) {
     return JSON.stringify([course, ...word]);
   }
@@ -178,52 +250,40 @@ export default function MemoryEngine({
     setFlipped(false);
   }, [currentKey, practiceMode]);
 
-  function refresh() {
+  async function refresh() {
+    const live = generation.current;
+    const latestMemory = await syncNow();
+    if (!latestMemory || generation.current !== live) return;
     const timestamp = Date.now();
-    const latestMemory = loadMemory();
-
     const count = words.filter(word => {
       const record = latestMemory[cardKey(word)];
-
       return !record || record.nextReview <= timestamp;
     }).length;
-
-    setMemory(latestMemory);
     setNow(timestamp);
     setLastChecked(timestamp);
     setFlipped(false);
-
-    setMessage(
-      count === 0
-        ? t.noDue
-        : `${t.found}: ${count}`
-    );
+    setMessage(count === 0 ? t.noDue : `${t.found}: ${count}`);
   }
 
   function rate(rating: Rating) {
-    if (!current || !flipped || practiceMode) return;
-
-    const key = cardKey(current);
-    const latestMemory = loadMemory();
-
-    const updated = {
-      ...latestMemory,
-      [key]: scheduleReview(
-        latestMemory[key],
-        rating
-      )
-    };
-
-    if (!saveMemory(updated)) {
+    if (!current || !flipped || practiceMode ||
+        syncState === 'loading' || ratingLock.current) return;
+    ratingLock.current = true;
+    try {
+      const snapshot = recordMemoryReview(userId, cardKey(current), rating);
+      setMemory(snapshot.records);
+      setFlipped(false);
+      setError('');
+      setMessage('');
+      setNow(Date.now());
+      setSyncState('pending');
+      void syncNow();
+    } catch {
       setError(t.error);
-      return;
+    } finally {
+      // Prevent duplicate clicks before React commits the next card.
+      window.setTimeout(() => { ratingLock.current = false; }, 0);
     }
-
-    setMemory(updated);
-    setFlipped(false);
-    setError('');
-    setMessage('');
-    setNow(Date.now());
   }
 
   function startPractice() {
@@ -261,6 +321,7 @@ export default function MemoryEngine({
     <section className="lesson">
 
       <h2>{t.title}</h2>
+      <p role="status" style={{ fontSize: '0.875rem' }}>{syncMessage}</p>
 
       <div style={{
         display: 'flex',
@@ -320,7 +381,7 @@ export default function MemoryEngine({
         </>
       )}
 
-      {current ? (
+      {syncState === 'loading' && !practiceMode ? null : current ? (
         <>
           <h2>{current[0]}</h2>
 
@@ -371,6 +432,7 @@ export default function MemoryEngine({
                       type="button"
                       key={rating}
                       className="secondary"
+                      disabled={syncState === 'loading'}
                       onClick={() => rate(rating)}
                     >
                       {t[rating]}
@@ -418,7 +480,8 @@ export default function MemoryEngine({
             <button
               type="button"
               className="secondary"
-              onClick={refresh}
+              disabled={syncState === 'loading' || syncState === 'working'}
+              onClick={() => void refresh()}
             >
               ↻ {t.refresh}
             </button>
