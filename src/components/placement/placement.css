@@ -72,3 +72,30 @@ html[data-theme="dark"] .mt-placement {
   .mt-placement .mt-placement-actions > button { width: 100%; }
   .mt-placement .mt-placement-levels { gap: 4px; font-size: 13px; }
 }
+
+/* V13.2: account-specific learning recommendations. */
+.mt-placement-sync { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-block:10px 16px; color:#526071; font-size:13px; }
+.mt-placement-sync[data-state="ready"] { color:#17683b; }
+.mt-placement-sync[data-state="error"] { color:#9b4b16; }
+html[data-theme="dark"] .mt-placement-sync { color:#bbc7d8; }
+html[data-theme="dark"] .mt-placement-sync[data-state="ready"] { color:#a2e4bd; }
+html[data-theme="dark"] .mt-placement-sync[data-state="error"] { color:#f5ca93; }
+.mt-path-recommendation { display:grid; gap:6px; margin:16px 0; padding:12px; background:#f3f5f8; border:1px solid #d7dfe8; border-radius:10px; color:#526071; font-size:13px; min-height:76px; align-content:center; }
+.mt-path-recommendation > div { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.mt-path-recommendation strong { font-size:25px; color:#8a6427; line-height:1.1; }
+.mt-path-recommendation small { line-height:1.45; font-size:12px; }
+html[data-theme="dark"] .mt-path-recommendation { background:#101a28; border-color:#415168; color:#bbc7d8; }
+html[data-theme="dark"] .mt-path-recommendation strong { color:#eed197; }
+.mt-path-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; }
+.mt-path-actions > button { margin:0; white-space:normal; min-width:0; max-width:100%; }
+.mt-placement-advisory { font-size:13px; opacity:.85; }
+
+/* V13.2.1 resumable assessment */
+.mt-placement .mt-placement-draft { display:grid; gap:5px; padding:14px; border:1px solid var(--mt-p-border); border-radius:12px; background:var(--mt-p-surface); color:var(--mt-p-text); }
+.mt-placement .mt-placement-draft small { color:var(--mt-p-muted); }
+.mt-placement .mt-placement-draft-error { color:#a23c21; font-size:14px; }
+html[data-theme="dark"] .mt-placement .mt-placement-draft-error { color:#f5ca93; }
+.mt-placement .mt-placement-discard { font-weight:500; }
+.mt-path-draft { font-weight:650; border-top:1px solid #d7dfe8; padding-top:6px; }
+html[data-theme="dark"] .mt-path-draft { border-color:#415168; }
+.mt-placement button.mt-placement-finish { border-color:var(--mt-p-gold); color:var(--mt-p-gold); }

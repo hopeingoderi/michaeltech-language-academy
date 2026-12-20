@@ -1,5 +1,5 @@
 import { getCurrentUserId, loadLessonProgress, saveLessonProgress, resetLessonProgress } from "./lib/cloudSync";
-import { AccountControl, BrandGlobe } from "./auth/AuthGate";
+import { AccountControl, BrandGlobe, useAccountId } from "./auth/AuthGate";
 import { makeUtterance } from "./audio/voiceEngine";
 import AudioSettings from "./audio/AudioSettings";
 import React, { useState, useEffect, useRef } from "react";
@@ -12,8 +12,11 @@ import { foundation } from './courses/foundation';
 import { foundation2 } from './courses/foundation2';
 import { foundation3 } from "./courses/foundation3";
 import FoundationViewer from './components/FoundationViewer';
+import { loadDraft } from './components/placement/placementDraft';
 import PlacementTest from './components/placement/PlacementTest';
 import type { Level } from './components/placement/placementBank';
+import { usePlacementProfile } from './components/placement/usePlacementProfile';
+import { PlacementRecommendation, PlacementSyncNotice, recommendationsCopy } from './components/placement/PlacementRecommendations';
 
 const allFoundation = [
   ...foundation,
@@ -47,6 +50,9 @@ function App() {
     const l = read<Lang>("mt-lang", "de");
     return l === "fr" || l === "en" ? l : "de";
   });
+  const accountId = useAccountId();
+  const placement = usePlacementProfile(accountId);
+  const pc = recommendationsCopy[lang];
   const [page, setPage] = useState("home");
   const [done, setDone] = useState<string[]>([]);
   const [syncState, setSyncState] = useState<'loading' | 'ready' | 'saving' | 'error'>('loading');
@@ -163,12 +169,22 @@ function App() {
       const items = availableLessons.filter(
          l => l.course === c
      );
-      return <article className="tile" key={c}>
+      const result = placement.latest[c];
+      const draft = loadDraft(accountId,c);
+      const recommendedAvailable = result && hasPlacementLevel(c, result.recommended);
+      return <article className="tile mt-learning-path" key={c}>
         <span className="flag">{c.toUpperCase()}</span><span className="level">A1 – C2</span>
         <h2>{names[lang][c]}</h2><p>340 · {e.planned} / {items.length} · {e.available}</p>
         <progress max={items.length} value={items.filter(l => done.includes(l.id)).length}/>
-        <button className="primary" onClick={() => {setCourse(c); setFilter('all'); go('courses');}}>{t.start} →</button>
-        <button className="secondary" onClick={() => {setCourse(c); go('test');}}>{e.test}</button>
+        <PlacementRecommendation language={lang} profile={placement} result={result} draft={draft} available={level => hasPlacementLevel(c,level)}/>
+        <div className="mt-path-actions">
+          <button className="primary" onClick={() => {
+            if (result && recommendedAvailable) openRecommendedCourse(c,result.recommended);
+            else {setCourse(c);setFilter('all');go('courses');}
+          }}>{recommendedAvailable ? pc.open : result ? pc.browse : t.start} →</button>
+          {recommendedAvailable && <button className="secondary" onClick={()=>{setCourse(c);setFilter('all');go('courses');}}>{pc.browse}</button>}
+          <button className="secondary" onClick={() => {setCourse(c); go('test');}}>{draft ? (draft.kind === 'active' ? pc.resume : pc.viewResult) : result ? pc.retake : pc.test}</button>
+        </div>
       </article>;
     })}</div>;
   }
@@ -235,7 +251,7 @@ function App() {
                 <button className="primary" onClick={() => go("courses")}>
                   {t.start} →
                 </button>
-                <button className="secondary" onClick={()=>go("test")}>{e.test}</button>
+                <button className="secondary" onClick={()=>go("test")}>{pc.test}</button>
               </div>
               <aside>
                 <span>DE / EN / FR</span>
@@ -246,6 +262,7 @@ function App() {
               </aside>
             </section>
             <h2 className="sectiontitle">{t.explore}</h2>
+            <PlacementSyncNotice language={lang} profile={placement} onRetry={placement.retry}/>
             {paths()}
             <section className="tile"><h2>{e.skills}</h2><p>{e.skillList}</p><p>3 · A1–C2 · 1'020 {e.planned} / {availableLessons.length} {e.available}</p></section>
           </>
@@ -278,7 +295,11 @@ function App() {
               </article>
             </div>
             <article className="tile"><h2>{e.plan}</h2><label>{e.goal} <input type="number" min="15" max="240" step="15" value={goal} onChange={ev=>{const n=Number(ev.target.value);if(n>=15&&n<=240)setGoal(n);}}/></label><p>{e.planText}</p><h3>{e.skills}</h3><p>{e.skillList}</p></article>
+            <h2 className="sectiontitle">{pc.title}</h2>
+            <p>{pc.intro}</p>
+            <PlacementSyncNotice language={lang} profile={placement} onRetry={placement.retry}/>
             {paths()}
+            <p className="mt-placement-advisory">{pc.advisory}</p>
             <button
               className="secondary"
               onClick={() => {
@@ -292,7 +313,10 @@ function App() {
         {page === 'test' && <PlacementTest
           uiLanguage={lang}
           initialCourse={course}
-          userId={owner.current}
+          accountId={accountId}
+          profile={placement}
+          onComplete={placement.submit}
+          onRetry={placement.retry}
           hasLevel={hasPlacementLevel}
           onOpenCourse={openRecommendedCourse}
           onExit={() => go('home')}

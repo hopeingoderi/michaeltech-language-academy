@@ -12,6 +12,7 @@ export type PlacementResult = {
   scores: StageScore[];
   recommended: Level;
   highestPassed: Level | null;
+  completion: 'automatic' | 'early';
 };
 
 function shuffle<T>(values: readonly T[]): T[] {
@@ -44,12 +45,31 @@ export function finishPlacement(course: PlacementCourse, scores: StageScore[], n
   if (passed(last) && scores.length < LEVELS.length) return null;
   return {
     version: PLACEMENT_VERSION,
+    completion: 'automatic',
     course,
     completedAt: now.toISOString(),
     scores: scores.map(s => ({ ...s })),
     recommended: last.level,
     highestPassed: passed(last) ? last.level : scores.length > 1 ? scores[scores.length - 2].level : null,
   };
+}
+
+// Voluntary completion: only fully assessed, passed stages count.
+// The current, unfinished stage is neither passed nor failed.
+export function finishEarlyPlacement(course: PlacementCourse, scores: StageScore[], now = new Date()): PlacementResult | null {
+  if (scores.length < 1 || scores.length >= LEVELS.length) return null;
+  if (scores.some((score,i) => !score || score.level !== LEVELS[i] || !Number.isInteger(score.correct)
+    || score.correct < PASS_THRESHOLD || score.correct > QUESTIONS_PER_STAGE)) return null;
+  return {
+    version: PLACEMENT_VERSION, completion:'early', course, completedAt:now.toISOString(),
+    scores:scores.map(s=>({...s})), highestPassed:LEVELS[scores.length-1], recommended:LEVELS[scores.length]
+  };
+}
+
+// Older records have no completion field. The score sequence determines the
+// completion type unambiguously, so no new database column is necessary.
+export function restorePlacement(course: PlacementCourse, scores: StageScore[], now: Date): PlacementResult | null {
+  return finishPlacement(course,scores,now) ?? finishEarlyPlacement(course,scores,now);
 }
 
 function key(userId: string, course: PlacementCourse) {
@@ -75,6 +95,6 @@ export function loadPlacement(userId: string | null, course: PlacementCourse): P
     if (item.version !== PLACEMENT_VERSION || item.course !== course || !Array.isArray(item.scores)
       || typeof item.completedAt !== 'string' || !Number.isFinite(Date.parse(item.completedAt))) return null;
     // Recompute the recommendation rather than trusting stored derived values.
-    return finishPlacement(course, item.scores, new Date(item.completedAt));
+    return restorePlacement(course, item.scores, new Date(item.completedAt));
   } catch { return null; }
 }
