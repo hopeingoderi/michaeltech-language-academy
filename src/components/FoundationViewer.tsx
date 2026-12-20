@@ -139,7 +139,8 @@ export default function FoundationViewer({
       <Flashcards words={l.vocabulary} speak={speak} labels={labels} />
 
       <MemoryEngine
-        key={l.id}
+        key={`${userId}:${l.id}`}
+        userId={userId}
         words={l.vocabulary}
         course={l.course}
         speak={speak}
