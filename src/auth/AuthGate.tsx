@@ -5,6 +5,8 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 
 type AccountOptions = { language: string; onLanguageChange: (value: 'de' | 'en' | 'fr') => void; dark: boolean; onThemeChange: () => void; onLearning: () => void };
+const AccountIdContext = React.createContext<string | null>(null);
+export function useAccountId() { return React.useContext(AccountIdContext); }
 const AccountContext = React.createContext<((options: AccountOptions) => React.ReactNode) | null>(null);
 export function AccountControl(options: AccountOptions) { return <>{React.useContext(AccountContext)?.(options)}</>; }
 
@@ -213,9 +215,9 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     const account = (options: AccountOptions) => {
       const language = options.language === 'en' || options.language === 'fr' ? options.language : 'de';
       const accountText = ({
-        de: { hello: 'Hallo', welcome: 'Willkommen!', settings: 'Kontoeinstellungen', storage: 'Der Lektionsfortschritt wird im Konto gespeichert. Einstufungsergebnisse bleiben vorerst auf diesem Gerät.' },
-        en: { hello: 'Hello', welcome: 'Welcome!', settings: 'Account settings', storage: 'Lesson progress is saved to your account. Placement results are currently stored on this device.' },
-        fr: { hello: 'Bonjour', welcome: 'Bienvenue !', settings: 'Paramètres du compte', storage: 'La progression des leçons est enregistrée dans votre compte. Les résultats du test restent pour le moment sur cet appareil.' },
+        de: { hello: 'Hallo', welcome: 'Willkommen!', settings: 'Kontoeinstellungen', storage: 'Lektionsfortschritt und Einstufungsergebnisse werden mit deinem Konto synchronisiert. Nicht synchronisierte Tests können vorübergehend auf diesem Gerät gespeichert sein.' },
+        en: { hello: 'Hello', welcome: 'Welcome!', settings: 'Account settings', storage: 'Lesson progress and placement results sync with your account. Tests awaiting synchronization may be stored on this device temporarily.' },
+        fr: { hello: 'Bonjour', welcome: 'Bienvenue !', settings: 'Paramètres du compte', storage: 'La progression des leçons et les résultats des tests sont synchronisés avec votre compte. Les tests en attente de synchronisation peuvent être enregistrés temporairement sur cet appareil.' },
       })[language];
       return <div className="mt-account" ref={menuRef}>
       <button ref={settingsRef} type="button" className="mt-account-trigger" aria-label={accountText.settings} aria-expanded={menuOpen} aria-controls="mt-account-menu" onClick={()=>{setSection("main");setMenuOpen(v=>!v);}}>
@@ -264,7 +266,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         </form>
       </dialog>
       {!editing && notice && <div className="mt-account-notice">{message}</div>}
-      <React.Fragment key={session.user.id}>{children}</React.Fragment>
+      <AccountIdContext.Provider key={session.user.id} value={session.user.id}>{children}</AccountIdContext.Provider>
     </AccountContext.Provider>;
   }
   const needsPassword = mode === 'login' || mode === 'register' || mode === 'reset';
