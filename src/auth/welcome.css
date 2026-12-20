@@ -1,0 +1,579 @@
+/* V13.0 — Public authentication welcome. No styles affect the signed-in app. */
+.auth-page.mt-welcome-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 72px);
+  background: radial-gradient(ellipse at 10% 15%, #22344a 0, #111e30 42%, #0b1320 100%);
+  color: #edf2f8;
+}
+
+.mt-welcome-page .mt-welcome-shell {
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+}
+
+.mt-welcome-page .mt-welcome-shell.mt-welcome-compact {
+  max-width: 360px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mt-welcome-page .mt-welcome-intro {
+  min-width: 0;
+  padding-block: 16px;
+  text-align: left;
+}
+
+.mt-welcome-page .mt-welcome-brand {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 48px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.mt-welcome-page .mt-welcome-mark {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f6e0a1, #c8a052);
+  color: #122034;
+  font-size: 32px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.mt-welcome-page .mt-welcome-name {
+  margin: 0;
+  color: #ecd092;
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.16;
+}
+
+.mt-welcome-page .mt-welcome-academy {
+  margin: 5px 0 0;
+  color: #e3e9f2;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.17em;
+  font-weight: 650;
+}
+
+.mt-welcome-page .mt-welcome-intro h1 {
+  margin: 0;
+  max-width: 13ch;
+  color: #f7f9fc;
+  font-size: clamp(32px, 4.3vw, 61px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 760;
+  overflow-wrap: anywhere;
+}
+
+.mt-welcome-page .mt-welcome-lead {
+  margin: 22px 0 0;
+  max-width: 42ch;
+  color: #c5d1e0;
+  font-size: clamp(16px, 1.65vw, 19px);
+  line-height: 1.65;
+}
+
+.mt-welcome-page .mt-welcome-languages {
+  margin: 27px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: #ecd092;
+  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.mt-welcome-page .mt-welcome-benefits {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 24px 0 0;
+  list-style: none;
+  border-top: 1px solid #3a4a5d;
+  color: #e3e9f2;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mt-welcome-page .mt-welcome-benefits li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+}
+
+.mt-welcome-page .mt-welcome-benefits li::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 5px;
+  border-left: 2px solid #e5c478;
+  border-bottom: 2px solid #e5c478;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+.mt-welcome-page .mt-welcome-shell .auth-card {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid #8e7750;
+  border-radius: 24px;
+  background: #131e2e;
+  box-shadow: 0 18px 55px #07101c55;
+  color: #eaf0f7;
+  text-align: center;
+}
+
+.mt-welcome-page .auth-card .mt-welcome-form-title {
+  margin: 0;
+  color: #f7f9fc;
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.mt-welcome-page .mt-welcome-compact .auth-card .mt-welcome-form-title {
+  margin-top: 28px;
+}
+
+.mt-welcome-page .auth-card .mt-welcome-form-note {
+  color: #bac7d9;
+  font-size: 15px;
+  margin: 8px 0 24px;
+  line-height: 1.5;
+}
+
+.mt-welcome-page .auth-card form {
+  display: grid;
+  gap: 13px;
+  margin-block: 22px 10px;
+}
+
+.mt-welcome-page .auth-card form label {
+  display: grid;
+  gap: 7px;
+  text-align: left;
+  color: #e1e9f5;
+  font-size: 14px;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.mt-welcome-page .auth-card form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid #48566a;
+  border-radius: 11px;
+  padding: 12px 13px;
+  background: #0c1624;
+  color: #f4f7fc;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+.mt-welcome-page .auth-card .auth-primary {
+  min-height: 48px;
+  width: 100%;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f6dfa0, #c69d50);
+  color: #172030;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.mt-welcome-page .auth-card .auth-link {
+  min-height: 44px;
+  color: #ecd092;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.mt-welcome-page .auth-card .auth-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.mt-welcome-page .auth-card .auth-link:focus-visible,
+.mt-welcome-page .auth-card .auth-primary:focus-visible,
+.mt-welcome-page .auth-card input:focus-visible {
+  outline: 2px solid #f1d595;
+  outline-offset: 3px;
+}
+
+.mt-welcome-page .auth-card > p:not(.auth-message):not(.mt-welcome-form-note) {
+  color: #bac7d9;
+  margin: 18px 0 0;
+}
+
+.mt-welcome-page .auth-card .auth-message {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .auth-page.mt-welcome-page {
+    padding: 24px 16px 32px;
+  }
+
+  .mt-welcome-page .mt-welcome-shell {
+    max-width: 360px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .mt-welcome-page .mt-welcome-intro {
+    padding: 0 4px;
+  }
+
+  .mt-welcome-page .mt-welcome-brand {
+    margin-bottom: 24px;
+  }
+
+  .mt-welcome-page .mt-welcome-mark {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    font-size: 26px;
+  }
+
+  .mt-welcome-page .mt-welcome-intro h1 {
+    font-size: clamp(28px, 7vw, 38px);
+    max-width: 18ch;
+  }
+
+  .mt-welcome-page .mt-welcome-lead {
+    font-size: 15px;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .mt-welcome-page .mt-welcome-languages {
+    font-size: 14px;
+    margin-top: 14px;
+  }
+
+  /* Keep the primary login and registration controls easy to reach on phones. */
+  .mt-welcome-page .mt-welcome-benefits {
+    display: none;
+  }
+
+  .mt-welcome-page .auth-card .mt-welcome-form-note {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mt-welcome-page .mt-welcome-shell .auth-card {
+    padding: 20px;
+    border-radius: 19px;
+  }
+
+  .mt-welcome-page .auth-card .auth-name-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* V13.0.3 — language globe, compact authentication and clear form states. */
+.mt-welcome-page .mt-welcome-brand {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.mt-welcome-page .mt-welcome-wordmark {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  text-align: left;
+}
+
+.mt-welcome-page .mt-welcome-brand .mt-welcome-mark {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: transparent;
+  color: #e9ca82;
+}
+
+.mt-welcome-page .mt-welcome-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mt-welcome-page .mt-welcome-wordmark .mt-welcome-name {
+  font-size: clamp(24px, 2.6vw, 31px);
+  font-weight: 780;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.mt-welcome-page .mt-welcome-brand .mt-welcome-academy {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.mt-welcome-page .mt-welcome-compact .mt-welcome-brand {
+  justify-content: center;
+  margin: 0 auto 26px;
+}
+
+/* Keep all form content aligned to the same compact card width. */
+.mt-welcome-page .auth-card .auth-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mt-welcome-page .auth-card .mt-registration-hint {
+  color: #bac7d9;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  margin: 0;
+}
+
+.mt-welcome-page .auth-card .auth-primary:disabled {
+  background: #344052;
+  color: #c3cdd9;
+  opacity: 1;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (max-width: 380px) {
+  .mt-welcome-page .auth-card .auth-name-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mt-welcome-page .mt-welcome-compact .auth-card .mt-welcome-form-title {
+  margin-top: 0;
+}
+
+.mt-welcome-page .auth-card .mt-auth-switch {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #39475a;
+  text-align: center;
+}
+
+.mt-welcome-page .auth-card .mt-auth-switch p {
+  margin: 0;
+  color: #bac7d9;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mt-welcome-page .auth-card .mt-auth-switch-button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #a78b55;
+  border-radius: 11px;
+  background: transparent;
+  color: #ecd092;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.mt-welcome-page .auth-card .mt-auth-switch-button:hover:not(:disabled) {
+  background: #e5c47813;
+}
+
+.mt-welcome-page .auth-card .mt-auth-switch-button:focus-visible,
+.mt-welcome-page .auth-card .mt-password-visibility:focus-visible {
+  outline: 2px solid #f1d595;
+  outline-offset: 2px;
+}
+
+.mt-welcome-page .auth-card .mt-auth-switch-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.mt-welcome-page .auth-card .mt-password-field {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.mt-welcome-page .auth-card .mt-password-control {
+  position: relative;
+  min-width: 0;
+}
+
+.mt-welcome-page .auth-card .mt-password-control input {
+  padding-right: 56px;
+}
+
+.mt-welcome-page .auth-card .mt-password-visibility {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #c5d1e0;
+  cursor: pointer;
+}
+
+.mt-welcome-page .auth-card .mt-password-visibility:hover {
+  background: #ffffff10;
+  color: #f1d595;
+}
+
+.mt-welcome-page .auth-card .mt-password-rules {
+  border: 1px solid #39475a;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #111b2a;
+  color: #c2cfdf;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.mt-welcome-page .auth-card .mt-password-rules p {
+  margin: 0;
+  color: #e3e9f2;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mt-welcome-page .auth-card .mt-password-rules ul {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.mt-welcome-page .auth-card .mt-password-rules li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 5px;
+}
+
+.mt-welcome-page .auth-card .mt-password-rules .is-met {
+  color: #90dfad;
+}
+
+.mt-welcome-page .auth-card .mt-password-rules .mt-password-tip {
+  color: #b4c2d5;
+  font-weight: 400;
+}
+
+.mt-welcome-page .mt-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .mt-welcome-page .mt-welcome-brand {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .mt-welcome-page .mt-welcome-brand .mt-welcome-mark {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .mt-welcome-page .auth-card .mt-auth-switch {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+
+/* V13.1 — one type family and a calmer, balanced welcome hierarchy. */
+.auth-page.mt-welcome-page {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.auth-page.mt-welcome-page :is(h1, h2, h3, p, span, li, label, input, button, small, strong) {
+  font-family: inherit;
+}
+.mt-welcome-page .mt-welcome-intro h1 {
+  font-size: clamp(33px, 3.6vw, 51px);
+  max-width: 18ch;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.mt-welcome-page .mt-welcome-intro .mt-welcome-lead {
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.65;
+  max-width: 43ch;
+}
+.mt-welcome-page .mt-welcome-wordmark .mt-welcome-name {
+  font-weight: 750;
+}
+@media (max-width: 960px) {
+  .mt-welcome-page .mt-welcome-intro h1 {
+    font-size: clamp(28px, 7vw, 38px);
+    max-width: 18ch;
+  }
+}

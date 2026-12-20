@@ -1,4 +1,5 @@
 import './auth.css';
+import './welcome.css';
 import React, { useEffect, useState, useRef } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
@@ -24,6 +25,77 @@ function errorText(error: unknown): string {
     default: return 'Die Anfrage konnte nicht abgeschlossen werden. Bitte versuche es erneut.';
   }
 }
+const MIN_NEW_PASSWORD_LENGTH = 8;
+
+function registrationEmailValid(email: string): boolean {
+  // Match the single-address HTML email syntax, with a public-style dotted domain.
+  return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(email.trim());
+}
+
+function registrationReady(first: string, last: string, email: string, password: string, confirm: string): boolean {
+  return Boolean(first.trim() && last.trim()
+    && first.length <= 80 && last.length <= 80
+    && registrationEmailValid(email)
+    && password.length >= MIN_NEW_PASSWORD_LENGTH && password === confirm);
+}
+
+function WelcomeBrand() {
+  return (
+    <div className="mt-welcome-brand">
+      <span className="mt-welcome-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+          <circle cx="24" cy="24" r="20"/>
+          <ellipse cx="24" cy="24" rx="9" ry="20"/>
+          <path d="M4 24h40M8 12.5c9 5 23 5 32 0M8 35.5c9-5 23-5 32 0"/>
+        </svg>
+      </span>
+      <div className="mt-welcome-wordmark">
+        <span className="mt-welcome-name">MichaelTech</span>
+        <p className="mt-welcome-academy">LANGUAGE ACADEMY</p>
+      </div>
+    </div>
+  );
+}
+
+type PasswordFieldProps = {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  autoComplete: 'current-password' | 'new-password';
+  minLength?: number;
+  describedBy?: string;
+  markRequired?: boolean;
+};
+
+function PasswordField({id, label, value, onChange, autoComplete, minLength, describedBy, markRequired}: PasswordFieldProps) {
+  const [visible, setVisible] = useState(false);
+  const visibilityLabel = visible ? `${label} verbergen` : `${label} anzeigen`;
+  return (
+    <div className="mt-password-field">
+      <label htmlFor={id}>{label}{markRequired ? " *" : ""}</label>
+      <div className="mt-password-control">
+        <input id={id} name={id} type={visible ? 'text' : 'password'} value={value}
+          autoComplete={autoComplete} autoCapitalize="none" spellCheck={false}
+          minLength={minLength} aria-describedby={describedBy}
+          onChange={e => onChange(e.target.value)} required />
+        <button type="button" className="mt-password-visibility" aria-label={visibilityLabel}
+          title={visibilityLabel} onClick={() => setVisible(v => !v)}>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            {visible ? <>
+              <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A11 11 0 0 1 12 5c5.5 0 9 7 9 7a15 15 0 0 1-2 2.9M6.1 6.1C4.2 7.5 2.8 9.5 2 12c0 0 3.5 7 10 7a10 10 0 0 0 4.2-.9"/>
+            </> : <>
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </>}
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,7 +120,6 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape);
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, [menuOpen]);
-  const [showPassword, setShowPassword] = useState(false);
   const profileDialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = profileDialog.current;
@@ -67,17 +138,23 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     return () => { active = false; subscription.unsubscribe(); };
   }, []);
   function changeMode(next: Mode) {
-    setMode(next); setCanResend(false); setNotice(null); setPassword(''); setConfirm(''); setShowPassword(false);
+    setMode(next); setCanResend(false); setNotice(null); setPassword(''); setConfirm('');
   }
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
     setCanResend(false); setNotice(null);
+    if ((mode === 'register' || mode === 'reset') && password.length < MIN_NEW_PASSWORD_LENGTH) {
+      setNotice({text:`Das Passwort muss mindestens ${MIN_NEW_PASSWORD_LENGTH} Zeichen enthalten.`, error:true}); return;
+    }
     if ((mode === 'register' || mode === 'reset') && password !== confirm) {
       setNotice({text:'Die Passwörter stimmen nicht überein.', error:true}); return;
     }
-    if (mode === 'register' && (!first.trim() || !last.trim())) {
-      setNotice({text:'Bitte gib Vor- und Nachname ein.', error:true}); return;
+    if (mode === 'register' && (!first.trim() || !last.trim() || first.length > 80 || last.length > 80)) {
+      setNotice({text:'Bitte gib Vor- und Nachname ein (jeweils höchstens 80 Zeichen).', error:true}); return;
+    }
+    if (mode === 'register' && !registrationEmailValid(email)) {
+      setNotice({text:'Bitte gib eine gültige E-Mail-Adresse ein.', error:true}); return;
     }
     setBusy(true);
     try {
@@ -180,21 +257,70 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     </AccountContext.Provider>;
   }
   const needsPassword = mode === 'login' || mode === 'register' || mode === 'reset';
-  return <div className="auth-page"><div className="auth-card">
-    <div className="auth-logo">M</div><h1>MichaelTech</h1><h2>LANGUAGE ACADEMY</h2><p>PROJECT MASTERY 2029</p>
-    <h3>{{login:'Willkommen zurück',register:'Konto erstellen',forgot:'Passwort vergessen',reset:'Neues Passwort',resend:'E-Mail erneut anfordern'}[mode]}</h3>
+  const showWelcome = mode === 'login' || mode === 'register';
+  const FormHeading = showWelcome ? 'h2' : 'h1';
+  const settingPassword = mode === 'register' || mode === 'reset';
+  const lengthMet = password.length >= MIN_NEW_PASSWORD_LENGTH;
+  const matchMet = password.length > 0 && password === confirm;
+  const registerBlocked = mode === 'register' && !registrationReady(first, last, email, password, confirm);
+  return <div className="auth-page mt-welcome-page" lang="de">
+    <div className={`mt-welcome-shell${showWelcome ? '' : ' mt-welcome-compact'}`}>
+      {showWelcome && (
+        <section className="mt-welcome-intro" aria-labelledby="mt-welcome-title">
+          <WelcomeBrand />
+          <h1 id="mt-welcome-title">Dein Weg zu neuen Möglichkeiten.</h1>
+          <p className="mt-welcome-lead">Lerne Sprachen in deinem eigenen Tempo und erreiche Schritt für Schritt deine persönlichen Ziele.</p>
+          <p className="mt-welcome-languages"><span lang="de">Deutsch</span><span aria-hidden="true">·</span><span lang="en">English</span><span aria-hidden="true">·</span><span lang="fr">Français</span></p>
+          <ul className="mt-welcome-benefits">
+            <li>Persönlicher Einstufungstest</li>
+            <li>Dein persönlicher Lernfortschritt</li>
+            <li>Intelligenter Vokabeltrainer</li>
+            <li>Auf verschiedenen Geräten weiterlernen</li>
+          </ul>
+        </section>
+      )}
+      <div className="auth-card">
+        {!showWelcome && <WelcomeBrand />}
+        <FormHeading className="mt-welcome-form-title">{{login:'Willkommen zurück',register:'Konto erstellen',forgot:'Passwort vergessen',reset:'Neues Passwort',resend:'E-Mail erneut anfordern'}[mode]}</FormHeading>
+        {showWelcome && <p className="mt-welcome-form-note">{mode === 'login' ? 'Setze deine Sprachreise fort.' : 'Beginne deine persönliche Sprachreise.'}</p>}
     <form onSubmit={handleSubmit}>
-      {mode === 'register' && <div className="auth-name-grid"><label>Vorname<input autoComplete="given-name" value={first} onChange={e=>setFirst(e.target.value)} required maxLength={80}/></label><label>Nachname<input autoComplete="family-name" value={last} onChange={e=>setLast(e.target.value)} required maxLength={80}/></label></div>}
-      {mode !== 'reset' && <label>E-Mail-Adresse<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label>}
-      {needsPassword && <label>Passwort<input type={showPassword?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'} minLength={mode==='login'?undefined:8} value={password} onChange={e=>setPassword(e.target.value)} required/></label>}
-      {(mode==='register'||mode==='reset') && <label>Passwort bestätigen<input type={showPassword?'text':'password'} autoComplete="new-password" minLength={8} value={confirm} onChange={e=>setConfirm(e.target.value)} required/></label>}
-      {needsPassword && <button type="button" className="auth-link auth-toggle" onClick={()=>setShowPassword(!showPassword)}>{showPassword?'Passwort verbergen':'Passwort anzeigen'}</button>}
-      <button type="submit" className="auth-primary" disabled={busy}>{busy?'Bitte warten...':{login:'Anmelden',register:'Konto erstellen',forgot:'Link senden',reset:'Passwort speichern',resend:'Bestätigung anfordern'}[mode]}</button>
+      {mode === 'register' && <div className="auth-name-grid"><label>Vorname *<input name="given-name" autoComplete="given-name" value={first} onChange={e=>setFirst(e.target.value)} required maxLength={80}/></label><label>Nachname *<input name="family-name" autoComplete="family-name" value={last} onChange={e=>setLast(e.target.value)} required maxLength={80}/></label></div>}
+      {mode !== 'reset' && <label>{mode === 'register' ? 'E-Mail-Adresse *' : 'E-Mail-Adresse'}<input name="email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label>}
+      {needsPassword && <PasswordField key={`${mode}-password`} id="auth-password" label="Passwort"
+        value={password} onChange={setPassword} autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+        minLength={settingPassword ? MIN_NEW_PASSWORD_LENGTH : undefined}
+        describedBy={settingPassword ? 'mt-password-rules' : undefined} markRequired={mode === 'register'} />}
+      {settingPassword && <PasswordField key={`${mode}-confirmation`} id="auth-confirm-password" label="Passwort bestätigen"
+        value={confirm} onChange={setConfirm} autoComplete="new-password"
+        minLength={MIN_NEW_PASSWORD_LENGTH} describedBy="mt-password-rules" markRequired={mode === 'register'} />}
+      {settingPassword && (
+        <div id="mt-password-rules" className="mt-password-rules">
+          <p>Passwortanforderungen</p>
+          <ul>
+            <li className={lengthMet ? 'is-met' : ''}><span aria-hidden="true">{lengthMet ? '✓' : '○'}</span>Mindestens {MIN_NEW_PASSWORD_LENGTH} Zeichen<span className="mt-visually-hidden">{lengthMet ? ' – erfüllt' : ' – noch nicht erfüllt'}</span></li>
+            <li className={matchMet ? 'is-met' : ''}><span aria-hidden="true">{matchMet ? '✓' : '○'}</span>Beide Passwörter stimmen überein<span className="mt-visually-hidden">{matchMet ? ' – erfüllt' : ' – noch nicht erfüllt'}</span></li>
+          </ul>
+          <p className="mt-password-tip">Verwende ein Passwort, das du nur für dieses Konto nutzt.</p>
+        </div>
+      )}
+      {mode === 'register' && <p id="mt-registration-hint" className="mt-registration-hint">* Pflichtfelder{registerBlocked ? ' – bitte vollständig und korrekt ausfüllen.' : ''}</p>}
+      <button type="submit" className="auth-primary" disabled={busy || registerBlocked}
+        aria-describedby={mode === 'register' ? 'mt-registration-hint' : undefined}>{busy?'Bitte warten...':{login:'Anmelden',register:'Konto erstellen',forgot:'Link senden',reset:'Passwort speichern',resend:'Bestätigung anfordern'}[mode]}</button>
     </form>
     {message}
-    {mode==='login' && <><button className="auth-link" disabled={busy} onClick={()=>changeMode('forgot')}>Passwort vergessen?</button><p>Noch kein Konto?</p><button className="auth-link" disabled={busy} onClick={()=>changeMode('register')}>Jetzt registrieren</button></>}
+    {mode==='login' && <button type="button" className="auth-link" disabled={busy} onClick={()=>changeMode('forgot')}>Passwort vergessen?</button>}
     {mode==='login' && canResend && <button className="auth-link" disabled={busy} onClick={()=>changeMode('resend')}>Bestätigungs-E-Mail erneut anfordern</button>}
-    {mode==='register' && <button className="auth-link" disabled={busy} onClick={()=>changeMode('forgot')}>Bereits registriert? Passwort vergessen?</button>}
-    {mode!=='login' && mode!=='reset' && <button className="auth-link" disabled={busy} onClick={()=>changeMode('login')}>Zurück zur Anmeldung</button>}
-  </div></div>;
+    {showWelcome && (
+      <div className="mt-auth-switch">
+        <p>{mode === 'login' ? 'Neu bei MichaelTech?' : 'Bereits ein Konto?'}</p>
+        <button type="button" className="mt-auth-switch-button" disabled={busy}
+          onClick={() => changeMode(mode === 'login' ? 'register' : 'login')}>
+          {mode === 'login' ? 'Jetzt registrieren' : 'Jetzt anmelden'}
+        </button>
+      </div>
+    )}
+    {(mode==='forgot' || mode==='resend') && <button type="button" className="auth-link" disabled={busy} onClick={()=>changeMode('login')}>Zurück zur Anmeldung</button>}
+      </div>
+    </div>
+  </div>;
 }
