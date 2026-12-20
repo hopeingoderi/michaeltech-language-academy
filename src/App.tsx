@@ -1,10 +1,11 @@
 import { getCurrentUserId, loadLessonProgress, saveLessonProgress, resetLessonProgress } from "./lib/cloudSync";
-import { AccountControl } from "./auth/AuthGate";
+import { AccountControl, BrandGlobe } from "./auth/AuthGate";
 import { makeUtterance } from "./audio/voiceEngine";
 import AudioSettings from "./audio/AudioSettings";
 import React, { useState, useEffect, useRef } from "react";
 import { copy, lessons, type Lang } from "./content";
 import "./style.css";
+import "./platformShell.css";
 import { languages, levels, targets, names, topics, type Course } from './courses/catalog';
 import { extra } from './components/extra';
 import { foundation } from './courses/foundation';
@@ -94,6 +95,27 @@ function App() {
   const [audio, setAudio] = useState(false);
   const t = copy[lang];
   const e = extra[lang];
+  // This indicator follows only the existing lesson-progress synchronization state.
+  const syncCopy = ({
+    de: {
+      loading: ['Lädt…', 'Lektionsfortschritt wird geladen…'],
+      ready: ['Synchronisiert', 'Lektionsfortschritt synchronisiert'],
+      saving: ['Speichert…', 'Lektionsfortschritt wird gespeichert…'],
+      error: ['Sync-Fehler', 'Lektionsfortschritt konnte nicht synchronisiert werden. Bitte erneut laden und falls nötig die Lektion wiederholen.'],
+    },
+    en: {
+      loading: ['Loading…', 'Loading lesson progress…'],
+      ready: ['Synced', 'Lesson progress synced'],
+      saving: ['Saving…', 'Saving lesson progress…'],
+      error: ['Sync error', 'Lesson progress sync failed. Reload and repeat the lesson if needed.'],
+    },
+    fr: {
+      loading: ['Chargement…', 'Chargement de la progression des leçons…'],
+      ready: ['Synchronisé', 'Progression des leçons synchronisée'],
+      saving: ['Enregistrement…', 'Enregistrement de la progression des leçons…'],
+      error: ['Erreur sync', 'Échec de synchronisation des leçons. Rechargez et répétez la leçon si nécessaire.'],
+    },
+  })[lang][syncState];
   const [dark, setDark] = useState(() => read('mt-dark', false));
   const [goal, setGoal] = useState(() => read('mt-goal', 90));
   const [course, setCourse] = useState<Course>('de');
@@ -166,9 +188,9 @@ function App() {
   return (
     <>
       <header className="mt-main-header">
-        <button className="brand" onClick={() => go("home")}>
-          <b className="monogram">M</b>
-          <span>
+        <button type="button" className="brand mt-header-brand" onClick={() => go("home")}>
+          <span className="mt-header-globe" aria-hidden="true"><BrandGlobe /></span>
+          <span className="mt-header-wordmark">
             MichaelTech<small>LANGUAGE ACADEMY</small>
           </span>
         </button>
@@ -184,14 +206,24 @@ function App() {
           ))}
         </nav>
         <div className="mt-header-tools">
+        <div className="mt-cloud-status" data-state={syncState} role="status" aria-live="polite" title={syncCopy[1]}>
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 18a5 5 0 1 1 .8-9.94 6 6 0 0 1 11.37 2.17A4 4 0 0 1 19 18H7Z"/>
+          </svg>
+          <span className="mt-cloud-symbol" aria-hidden="true">{syncState === 'ready' ? '✓' : syncState === 'error' ? '!' : '…'}</span>
+          <span className="mt-cloud-short" aria-hidden="true">{syncCopy[0]}</span>
+          <span className="mt-shell-sr">{syncCopy[1]}</span>
+        </div>
         <AudioSettings lang={lang} onLanguageChange={setLang} />
         <button className="secondary" aria-label={e.theme} onClick={()=>setDark(!dark)}>{dark?"☀":"☾"}</button>
         <AccountControl language={lang} onLanguageChange={setLang} dark={dark} onThemeChange={()=>setDark(v=>!v)} onLearning={()=>go("dashboard")} />
         </div>
       </header>
       <main>
-        <p role="status" aria-live="polite">{({de:{loading:'Cloud: Lernfortschritt wird geladen…',ready:'Cloud: verbunden',saving:'Cloud: wird gespeichert…',error:'Cloud: Synchronisation fehlgeschlagen. Bitte erneut laden und falls nötig die Lektion wiederholen.'},en:{loading:'Cloud: loading progress…',ready:'Cloud: connected',saving:'Cloud: saving…',error:'Cloud: sync failed. Reload and repeat the lesson if needed.'},fr:{loading:'Cloud : chargement…',ready:'Cloud : connecté',saving:'Cloud : enregistrement…',error:'Cloud : échec de synchronisation. Rechargez et répétez la leçon si nécessaire.'}})[lang][syncState]}</p>
-        {syncState === 'error' && <button className="secondary" onClick={()=>{setReload(v=>v+1);go('courses');}}>{({de:'Erneut laden',en:'Reload',fr:'Recharger'})[lang]}</button>}
+        {syncState === 'error' && <div className="mt-cloud-error">
+          <p>{syncCopy[1]}</p>
+          <button type="button" className="secondary" onClick={()=>{setReload(v=>v+1);go('courses');}}>{({de:'Erneut laden',en:'Reload',fr:'Recharger'})[lang]}</button>
+        </div>}
 
         {page === "home" && (
           <>
@@ -315,7 +347,7 @@ function App() {
           </article>
         )}
       </main>
-      <footer>© 2026 MichaelTech Language Academy · {t.demo}</footer>
+      <footer className="mt-platform-footer">© 2026 MichaelTech Language Academy</footer>
     </>
   );
 }
