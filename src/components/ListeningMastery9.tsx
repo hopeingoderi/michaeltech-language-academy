@@ -11,7 +11,7 @@ const labels = {
 } as const;
 const clean = (s:string) => s.replace(/^\s*[AB]:\s*/i,'').trim();
 const normalize = (s:string) => s.normalize('NFC').toLocaleLowerCase().replace(/[.!?,;:«»“”]/g,'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
-export default function ListeningMastery9({lesson:l}:{lesson:FoundationLesson}) {
+export default function ListeningMastery9({lesson:l,level='A1'}:{lesson:FoundationLesson;level?:'A1'|'B1'|'B2'|'C1'|'C2'}) {
  const t=labels[l.course];
  const [source,setSource]=useState(0), [tab,setTab]=useState(0), [rate,setRate]=useState<number|undefined>(undefined), [index,setIndex]=useState(0), [reveal,setReveal]=useState(false), [choice,setChoice]=useState(''), [draft,setDraft]=useState(''), [checked,setChecked]=useState(false), [dictChecked,setDictChecked]=useState(false), [solution,setSolution]=useState(false), [error,setError]=useState(false), [scores,setScores]=useState<Record<string,boolean>>({});
  const extra=[...(deepScenarios[l.id]||[]),...(scenarios[l.id]||[]).filter(x=>!(deepScenarios[l.id]||[]).some(y=>y.title===x.title))];
@@ -31,7 +31,7 @@ export default function ListeningMastery9({lesson:l}:{lesson:FoundationLesson}) 
  function play(s:string, full=false, speaker?:number){if(!('speechSynthesis' in window)){setError(true);return;}if(playing){stop();return;}stop();setError(false);setPlaying(true);const parts=full?raw:[s];const synth=window.speechSynthesis;parts.forEach((part,i)=>{const second=speaker===undefined?/^\s*B:/i.test(part):/^\s*B:/i.test(raw[speaker]||'');const u=makeUtterance(clean(part),l.course,rate,second?voiceB:voiceA);u.onend=()=>{if(i===parts.length-1)setPlaying(false);};u.onerror=e=>{setPlaying(false);if(e.error!=='canceled'&&e.error!=='interrupted')setError(true);};synth.speak(u);});}
  function reset(i:number){stop();setIndex(i);setChoice('');setDraft('');setChecked(false);setDictChecked(false);setSolution(false);setReveal(false);}
  const key=`${source}-${index}`;
- return <section className="lm9" aria-label={t[0]}><header><small>LISTENING MASTERY 9.2 · A1</small><h2>{t[0]}</h2></header><p className="lm9-topic">{l.title}</p>
+ return <section className="lm9" aria-label={t[0]}><header><small>LISTENING MASTERY 9.2 · {level}</small><h2>{t[0]}</h2></header><p className="lm9-topic">{l.title}</p>
  <label className="lm9-field">{ui[0]}<select value={source} onChange={e=>{setSource(Number(e.target.value));setTab(0);reset(0);}}>{[t[5],t[6],...extra.map(x=>x.title)].map((name,i)=><option key={i} value={i}>{name}</option>)}</select></label>
  <div className="lm9-steps"><span>{tab+1} / 4 · {t[tab+1]}</span><progress max={4} value={tab+1}/></div>
  {tab!==3&&<div className="lm9-player"><button className="lm9-play" onClick={()=>play('',true)}>{playing?'■ '+t[8]:'▶ '+t[7]}</button><span>{rate??audioSettings().rate}×</span><details><summary>{ui[1]}</summary><label className="lm9-field">{t[25]}<select value={rate??audioSettings().rate} onChange={e=>{stop();setRate(Number(e.target.value));}}>{[.75,.9,1,1.25].map(r=><option key={r} value={r}>{r}×</option>)}</select></label>{[[ui[2],voiceA,setVoiceA],[ui[3],voiceB,setVoiceB]].map(([name,value,setter])=><label className="lm9-field" key={String(name)}>{String(name)}<select value={String(value)||preferred?.voiceURI||''} onChange={e=>{stop();(setter as (v:string)=>void)(e.target.value);}}><option value="">{ui[4]}</option>{available.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}</select></label>)}</details></div>}{error&&<p role="alert">{t[18]}</p>}

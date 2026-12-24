@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react';
+import { makeUtterance } from '../audio/voiceEngine';
+import type { FoundationLesson } from '../courses/foundation';
+import type { AdvancedLesson } from '../courses/advanced/types';
+import ListeningMastery9 from './ListeningMastery9';
+import MemoryEngine from './learning/MemoryEngine';
+import Flashcards from './learning/Flashcards';
+import ExerciseEngine from './learning/ExerciseEngine';
+import './advanced-lesson.css';
+
+const copy = {
+  de: {goals:'Lernziele',grammar:'Grammatik und Sprachgebrauch',vocabulary:'Wortschatz im Kontext',dialogue:'Dialog',reading:'Leseverstehen',speaking:'Sprechen',writing:'Schreiben',model:'Mustertext und Selbstkontrolle',draft:'Schreibe deinen Entwurf …',practice:'Sprechen und Schreiben sind Selbstlernaufgaben. Der Entwurf wird nicht gespeichert oder automatisch bewertet.',passInfo:'Die Lektion gilt mit mindestens 80 % der bewerteten Übungen als bestanden.',audioError:'Audio nicht verfügbar',back:'Zurück zu den Kursen',cards:'Karteikarten',flip:'Umdrehen',next:'Weiter',prev:'Zurück',audio:'Anhören',exercises:'Übungen',check:'Prüfen',retry:'Wiederholen',correct:'Richtig',wrong:'Noch nicht richtig',solution:'Lösung',type:'Antwort eingeben',result:'Ergebnis',best:'Bestleistung',pass:'Bestanden',fail:'Bitte wiederholen'},
+  en: {goals:'Learning objectives',grammar:'Grammar and language use',vocabulary:'Vocabulary in context',dialogue:'Dialogue',reading:'Reading comprehension',speaking:'Speaking',writing:'Writing',model:'Model response and self-assessment',draft:'Write your draft …',practice:'Speaking and writing are self-study tasks. Your draft is not saved or automatically assessed.',passInfo:'Complete the lesson by scoring at least 80% on the graded exercises.',audioError:'Audio unavailable',back:'Back to courses',cards:'Flashcards',flip:'Flip card',next:'Next',prev:'Previous',audio:'Listen',exercises:'Exercises',check:'Check',retry:'Retry',correct:'Correct',wrong:'Not quite',solution:'Solution',type:'Enter answer',result:'Result',best:'Best score',pass:'Passed',fail:'Please retry'},
+  fr: {goals:'Objectifs d’apprentissage',grammar:'Grammaire et usages',vocabulary:'Vocabulaire en contexte',dialogue:'Dialogue',reading:'Compréhension écrite',speaking:'Expression orale',writing:'Expression écrite',model:'Texte modèle et autoévaluation',draft:'Rédige ton brouillon …',practice:'Les activités orales et écrites sont en autoformation. Le brouillon n’est ni enregistré ni évalué automatiquement.',passInfo:'Pour valider la leçon, obtiens au moins 80 % aux exercices notés.',audioError:'Audio indisponible',back:'Retour aux cours',cards:'Cartes mémoire',flip:'Retourner',next:'Suivant',prev:'Précédent',audio:'Écouter',exercises:'Exercices',check:'Vérifier',retry:'Réessayer',correct:'Correct',wrong:'Pas tout à fait',solution:'Solution',type:'Saisir la réponse',result:'Résultat',best:'Meilleur score',pass:'Réussi',fail:'Réessayez'}
+};
+
+export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete}:{lesson:AdvancedLesson;userId:string;onBack:()=>void;onComplete:()=>void}) {
+  const t=copy[l.course];
+  const [draft,setDraft]=useState('');
+  const [audioError,setAudioError]=useState(false);
+  const [reviewed,setReviewed]=useState<Record<number,boolean>>({});
+  // The listening workshop consumes the same lesson text, not A1 fallback exercises.
+  const listeningLesson:FoundationLesson={...l,exercises:l.exercises.map(([prompt,correct,distractor]):[string,string,string]=>[prompt,correct,distractor])};
+  useEffect(()=>()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();},[]);
+  function speak(s:string) {
+    setAudioError(false);
+    if(!('speechSynthesis' in window)){setAudioError(true);return;}
+    window.speechSynthesis.cancel();
+    const utterance=makeUtterance(s,l.course);
+    utterance.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')setAudioError(true);};
+    window.speechSynthesis.speak(utterance);
+  }
+  return <article className="lesson premium-lesson mt-advanced" lang={l.course}>
+    <button className="secondary" onClick={onBack}>{t.back}</button>
+    <header className="mt-advanced-head">
+      <span className="level">{l.level}</span><h1>{l.title}</h1><p>{l.theory}</p>
+    </header>
+    <section><h2>{t.goals}</h2><ul>{l.objectives.map(s=><li key={s}>{s}</li>)}</ul></section>
+    <section><h2>{t.grammar}</h2><ul className="mt-advanced-notes">{l.grammar.map(s=><li key={s}>{s}</li>)}</ul></section>
+    <section><h2>{t.vocabulary}</h2>
+      <dl className="mt-advanced-words">{l.vocabulary.map(([word,meaning])=><div key={word}><dt>{word} <button className="secondary" aria-label={t.audio+': '+word} onClick={()=>speak(word)}>▶</button></dt><dd>{meaning}</dd></div>)}</dl>
+      <Flashcards words={l.vocabulary} speak={speak} labels={t}/>
+      <MemoryEngine key={userId+':'+l.id} userId={userId} words={l.vocabulary} course={l.course} speak={speak}/>
+    </section>
+    <section><h2>{t.dialogue}</h2><div className="mt-advanced-dialogue">{l.dialogue.map((s,i)=><p key={i}>{s}</p>)}</div><button className="secondary" onClick={()=>speak(l.dialogue.map(s=>s.replace(/^[AB]:\s*/, '')).join(' '))}>▶ {t.audio}</button></section>
+    <section><h2>{t.reading}</h2><p className="mt-advanced-reading">{l.reading}</p><button className="secondary" onClick={()=>speak(l.reading)}>▶ {t.audio}</button></section>
+    {audioError&&<p role="alert">{t.audioError}</p>}
+    <ListeningMastery9 key={l.id} lesson={listeningLesson} level={l.level}/>
+    <section><h2>{t.speaking}</h2><p>{l.speaking}</p></section>
+    <section><h2>{t.writing}</h2><p>{l.writing}</p><textarea className="didactic-draft" rows={7} aria-label={t.writing} placeholder={t.draft} value={draft} onChange={e=>setDraft(e.target.value)}/>
+      <p className="mt-advanced-caption">{t.practice}</p>
+      <details><summary>{t.model}</summary><p>{l.modelResponse}</p><ul className="mt-advanced-checklist">{l.checklist.map((s,i)=><li key={s}><label><input type="checkbox" checked={!!reviewed[i]} onChange={e=>setReviewed(p=>({...p,[i]:e.target.checked}))}/>{s}</label></li>)}</ul></details>
+    </section>
+    <p className="didactic-instruction">{t.passInfo}</p>
+    <ExerciseEngine key={l.id} userId={userId} questions={l.exercises} course={l.course} id={l.id} onComplete={onComplete} labels={t} shuffleChoices/>
+    <button className="secondary" onClick={onBack}>{t.back}</button>
+  </article>;
+}

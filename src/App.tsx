@@ -12,6 +12,8 @@ import { foundation } from './courses/foundation';
 import { foundation2 } from './courses/foundation2';
 import { foundation3 } from "./courses/foundation3";
 import FoundationViewer from './components/FoundationViewer';
+import AdvancedLessonViewer from './components/AdvancedLessonViewer';
+import { advancedLessons } from './courses/advanced';
 import { loadDraft } from './components/placement/placementDraft';
 import PlacementTest from './components/placement/PlacementTest';
 import type { Level } from './components/placement/placementBank';
@@ -29,7 +31,8 @@ const activeLessons = lessons.filter(
 
 const availableLessons = [
   ...activeLessons,
-  ...allFoundation
+  ...allFoundation,
+  ...advancedLessons
 ];
 function read<T>(key: string, fallback: T): T {
   try {
@@ -128,6 +131,7 @@ function App() {
   const [filter, setFilter] = useState('all');
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; save('mt-dark', dark); }, [dark]);
   useEffect(() => save('mt-goal', goal), [goal]);
+  const advancedLesson = advancedLessons.find(l=>l.id===page);
   const fullLesson = allFoundation.find(l=>l.id===page);
   const lesson = lessons.find((l) => l.id === page);
   useEffect(() => {
@@ -157,7 +161,7 @@ function App() {
     speechSynthesis.speak(u);
   }
   function hasPlacementLevel(c: Course, level: Level) {
-    return level === 'A1' ? allFoundation.some(l => l.course === c) : activeLessons.some(l => l.course === c && l.level === level);
+    return level === 'A1' ? allFoundation.some(l => l.course === c) : (activeLessons.some(l => l.course === c && l.level === level) || advancedLessons.some(l => l.course === c && l.level === level));
   }
   function openRecommendedCourse(c: Course, level: Level) {
     setCourse(c);
@@ -196,7 +200,7 @@ function App() {
         const items = activeLessons.filter(
        l => l.course === course && l.level === level
       );
-        const full=level==='A1'?allFoundation.filter(l=>l.course===course):[];
+        const full=level==='A1'?allFoundation.filter(l=>l.course===course):advancedLessons.filter(l=>l.course===course&&l.level===level);
         return <article className="tile" key={level}><span className="flag">{level}</span><h2>{topics[course][i]}</h2><p>{targets[i]} · {e.planned} / {items.length+full.length} · {e.available}</p>
         <div className="lessonlist">{full.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>)}{items.length ? items.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>):full.length?null:<p>{e.empty}</p>}</div></article>;
       })}</div></>;
@@ -321,6 +325,7 @@ function App() {
           onOpenCourse={openRecommendedCourse}
           onExit={() => go('home')}
         />}
+        {advancedLesson && owner.current && (syncState === "ready" || syncState === "saving") && <AdvancedLessonViewer key={`${owner.current}:${advancedLesson.id}`} userId={owner.current} lesson={advancedLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(advancedLesson.id)}/>}
         {fullLesson && owner.current && (syncState === "ready" || syncState === "saving") && <FoundationViewer key={`${owner.current}:${fullLesson.id}`} userId={owner.current} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>}
         {lesson && (syncState === "ready" || syncState === "saving") && (
           <article className="lesson">

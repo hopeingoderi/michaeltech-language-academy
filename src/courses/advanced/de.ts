@@ -1,0 +1,588 @@
+import type { AdvancedLesson } from './types';
+
+export const germanAdvanced: AdvancedLesson[] = [
+  {
+    "id": "advanced-b1-de-01",
+    "course": "de",
+    "level": "B1",
+    "title": "Einen Termin verschieben und eine Lösung finden",
+    "objectives": [
+      "Eine Terminänderung begründen und eine Alternative vorschlagen.",
+      "Vergangenheit, Nebensätze und höfliche Bitten passend verwenden.",
+      "Aus einer Nachricht konkrete Vereinbarungen und offene Fragen entnehmen."
+    ],
+    "grammar": [
+      "Weil und da leiten Gründe ein: „Ich kann nicht kommen, weil meine Kollegin krank geworden ist.“ Das finite Verb steht am Ende.",
+      "Trotzdem verbindet zwei Hauptsätze: „Ich habe wenig Zeit. Trotzdem kann ich kurz teilnehmen.“ Nach trotzdem folgt das finite Verb.",
+      "Eine höfliche Anfrage mit Konjunktiv II: „Könnten wir den Termin auf Donnerstag verschieben?“",
+      "Vergangene Ereignisse: „Ich habe die Nachricht gestern erhalten.“ Bei Bewegung oder Zustandswechsel häufig sein: „Meine Kollegin ist krank geworden.“"
+    ],
+    "vocabulary": [
+      [
+        "etwas verschieben",
+        "einen vereinbarten Zeitpunkt auf einen anderen Zeitpunkt verlegen"
+      ],
+      [
+        "die Rückmeldung",
+        "eine Antwort oder Information zu einer vorherigen Anfrage"
+      ],
+      [
+        "verhindert sein",
+        "aus einem bestimmten Grund nicht teilnehmen können"
+      ],
+      [
+        "rechtzeitig",
+        "so früh, dass noch genügend Zeit bleibt"
+      ],
+      [
+        "eine Zusage",
+        "eine verbindliche positive Antwort"
+      ],
+      [
+        "eine Vertretung",
+        "eine Person, die Aufgaben für eine andere Person übernimmt"
+      ]
+    ],
+    "dialogue": [
+      "A: Guten Morgen. Ich bin leider am Mittwoch verhindert, weil ich kurzfristig eine Vertretung übernehmen muss.",
+      "B: Danke für Ihre Rückmeldung. Wäre Donnerstag um zehn Uhr möglich?",
+      "A: Ja, das passt. Könnten Sie mir die Unterlagen vorher schicken?",
+      "B: Natürlich. Ich sende sie am Dienstag und bestätige den neuen Termin schriftlich."
+    ],
+    "checklist": [
+      "Ich habe den Anlass und den Grund klar genannt.",
+      "Meine Vorschläge sind konkret und höflich.",
+      "Ich habe um eine Rückmeldung gebeten und die E-Mail angemessen abgeschlossen."
+    ],
+    "exercises": [
+      [
+        "Wähle die korrekte Begründung.",
+        "Ich komme später, weil ich arbeiten muss.",
+        "Ich komme später, weil ich muss arbeiten.",
+        "Ich komme später, weil muss ich arbeiten.",
+        "Ich komme später, weil arbeiten ich muss."
+      ],
+      [
+        "Ergänze: „Ich bin müde. Trotzdem …“",
+        "gehe ich zur Sitzung.",
+        "ich gehe zur Sitzung.",
+        "zur Sitzung ich gehe.",
+        "ich zur Sitzung gehe."
+      ],
+      [
+        "Welche Bitte ist am höflichsten?",
+        "Könnten wir den Termin verschieben?",
+        "Du musst den Termin verschieben.",
+        "Verschieben Sie sofort den Termin!",
+        "Der Termin ist verschoben."
+      ],
+      [
+        "Welche Perfektform ist richtig?",
+        "Meine Kollegin ist krank geworden.",
+        "Meine Kollegin hat krank geworden.",
+        "Meine Kollegin ist krank gewerden.",
+        "Meine Kollegin wurde krank geworden."
+      ],
+      [
+        "Was bedeutet «verhindert sein»?",
+        "Nicht teilnehmen können.",
+        "Eine Einladung bestätigen.",
+        "Einen Termin organisieren.",
+        "Früh ankommen."
+      ],
+      [
+        "Welche Formulierung bestätigt eine Vereinbarung?",
+        "Donnerstag um 14 Uhr passt mir. Vielen Dank.",
+        "Vielleicht irgendwann nächste Woche.",
+        "Ich habe Ihre Nachricht nicht gelesen.",
+        "Wann beginnt eigentlich der Kurs?"
+      ],
+      [
+        "Was ist eine «Vertretung» in diesem Kontext?",
+        "Jemand übernimmt die Aufgaben einer anderen Person.",
+        "Eine schriftliche Einladung.",
+        "Ein freier Tag.",
+        "Ein privater Besuch."
+      ],
+      [
+        "Was drückt «obwohl» aus?",
+        "Einen Gegensatz zur erwarteten Folge.",
+        "Einen Zweck.",
+        "Eine zeitliche Reihenfolge.",
+        "Einen Grund ohne Gegensatz."
+      ],
+      [
+        "Warum kann Nora am Mittwoch nicht teilnehmen?",
+        "Sie muss den Kundendienst übernehmen.",
+        "Sie hat die Einladung verloren.",
+        "Sie hat einen Arzttermin.",
+        "Der Teamleiter ist krank."
+      ],
+      [
+        "Wann findet der neue Termin statt?",
+        "Donnerstag um 14 Uhr.",
+        "Mittwoch um 10 Uhr.",
+        "Donnerstag um 10 Uhr.",
+        "Freitag um 14 Uhr."
+      ],
+      [
+        "Wer soll die anderen Mitarbeitenden informieren?",
+        "Der Teamleiter.",
+        "Die kranke Kollegin.",
+        "Die Kundschaft.",
+        "Noras Kursleitung."
+      ],
+      [
+        "Wann trägt Nora den Termin ein?",
+        "Nach der schriftlichen Bestätigung.",
+        "Vor der Antwort des Teamleiters.",
+        "Nach der Sitzung.",
+        "Sobald sie am Montag die erste Einladung erhält."
+      ]
+    ],
+    "theory": "Im Berufsalltag reicht es nicht, einen Termin abzusagen. Erkläre verständlich, was passiert ist, schlage eine Alternative vor und bestätige die Vereinbarung.",
+    "pronunciation": "Betone im höflichen Vorschlag das neue Datum. Sprich „verschieben“ mit einem langen i und mache vor der Begründung eine kurze Pause.",
+    "reading": "Am Montag erhält Nora eine Einladung zur Teamsitzung am Mittwoch um zehn Uhr. Am Dienstag erfährt sie, dass ihre Kollegin krank ist und sie den Kundendienst übernehmen muss. Sie informiert ihren Teamleiter sofort. Obwohl sie die Sitzung wichtig findet, kann sie am Mittwoch nicht teilnehmen. Sie schlägt Donnerstag um zehn Uhr vor. Der Teamleiter hat an diesem Morgen bereits einen anderen Termin, ist aber um vierzehn Uhr frei. Nora bestätigt die neue Zeit. Da zwei weitere Mitarbeitende teilnehmen, bittet sie den Teamleiter, auch diese Personen zu informieren. Die Unterlagen will sie bis Mittwochabend vorbereiten. Erst nach der schriftlichen Bestätigung trägt sie den neuen Termin in ihren Kalender ein.",
+    "speaking": "Spiele das Gespräch zu zweit oder sprich beide Rollen. Sage einen Termin ab, begründe deine Absage, mache zwei Alternativvorschläge und wiederhole die endgültige Vereinbarung in vollständigen Sätzen.",
+    "writing": "Verfasse eine höfliche E-Mail (80–110 Wörter) an eine Kursleitung: Du kannst am Dienstag nicht teilnehmen. Nenne einen Grund, schlage zwei neue Termine vor und bitte um Bestätigung.",
+    "modelResponse": "Guten Tag Frau Keller, leider kann ich am kommenden Dienstag nicht am Beratungsgespräch teilnehmen, weil ich kurzfristig eine Vertretung bei der Arbeit übernehmen muss. Es tut mir leid, dass ich den Termin so spät verschieben muss. Wäre Donnerstag um 14 Uhr möglich? Alternativ hätte ich am Freitagvormittag Zeit. Die benötigten Unterlagen kann ich Ihnen bereits am Mittwoch per E-Mail senden. Könnten Sie mir bitte kurz mitteilen, welcher Termin für Sie besser passt? Vielen Dank für Ihr Verständnis. Freundliche Grüsse, Nora"
+  },
+  {
+    "id": "advanced-b2-de-01",
+    "course": "de",
+    "level": "B2",
+    "title": "Eine begründete Entscheidung zur hybriden Arbeit",
+    "objectives": [
+      "Argumente abwägen und einen praktikablen Kompromiss formulieren.",
+      "Konzessive, konditionale und konsekutive Strukturen einsetzen.",
+      "Einem Sachtext Aussagen, Bedingungen und Grenzen entnehmen."
+    ],
+    "grammar": [
+      "Konzession: „Obwohl mobiles Arbeiten Vorteile bietet, braucht das Team gemeinsame Zeiten.“ Mit dennoch steht das Verb im Hauptsatz an zweiter Stelle.",
+      "Bedingung: „Sofern die Erreichbarkeit gewährleistet ist, können wir flexibel arbeiten.“ Falls bezeichnet oft eine offene Möglichkeit.",
+      "Konsequenz: „Zuständigkeiten müssen klar geregelt sein, sodass Anfragen nicht liegen bleiben.“",
+      "Passiv mit Modalverb: „Die Regelung muss überprüft werden.“ Konjunktiv II für einen Vorschlag: „Ein Pilotversuch wäre sinnvoll.“"
+    ],
+    "vocabulary": [
+      [
+        "die Erreichbarkeit",
+        "die Möglichkeit, eine Person innerhalb vereinbarter Zeiten zu kontaktieren"
+      ],
+      [
+        "die Abstimmung",
+        "die gemeinsame Koordination von Aufgaben oder Entscheidungen"
+      ],
+      [
+        "eine Regelung",
+        "eine festgelegte Vereinbarung für bestimmte Situationen"
+      ],
+      [
+        "die Voraussetzung",
+        "eine Bedingung, die erfüllt sein muss"
+      ],
+      [
+        "nachvollziehbar",
+        "so begründet oder dokumentiert, dass andere es verstehen können"
+      ],
+      [
+        "die Auswertung",
+        "die systematische Untersuchung von Ergebnissen"
+      ]
+    ],
+    "dialogue": [
+      "A: Ich würde gern zwei Tage pro Woche von zu Hause arbeiten. Die Konzentrationsphasen wären dadurch einfacher.",
+      "B: Das verstehe ich. Allerdings müssen wir die Anfragen unserer Kundschaft zuverlässig bearbeiten.",
+      "A: Sofern wir eine gemeinsame Kernzeit festlegen, sollte das funktionieren.",
+      "B: Dann schlage ich einen dreimonatigen Versuch vor, dessen Ergebnisse wir gemeinsam auswerten."
+    ],
+    "checklist": [
+      "Ich habe eine Position und einen ernsthaften Einwand dargestellt.",
+      "Ich habe mindestens zwei Bedingungen oder überprüfbare Kriterien formuliert.",
+      "Meine Konnektoren und Satzstrukturen zeigen logische Beziehungen."
+    ],
+    "exercises": [
+      [
+        "Welche Form ist als Bedingung korrekt?",
+        "Sofern alle erreichbar sind, kann der Versuch beginnen.",
+        "Sofern alle sind erreichbar, kann der Versuch beginnen.",
+        "Sofern sind alle erreichbar, kann der Versuch beginnen.",
+        "Sofern alle erreichbar, der Versuch kann beginnen."
+      ],
+      [
+        "Welcher Satz enthält ein korrektes Passiv mit Modalverb?",
+        "Die Ergebnisse müssen ausgewertet werden.",
+        "Die Ergebnisse müssen auswerten werden.",
+        "Die Ergebnisse werden ausgewertet müssen.",
+        "Die Ergebnisse müssen ausgewertet worden."
+      ],
+      [
+        "Welche Formulierung drückt eine Konzession aus?",
+        "Zwar spart das Modell Wege, doch die Abstimmung bleibt wichtig.",
+        "Weil das Modell Wege spart, ist jede Abstimmung überflüssig.",
+        "Das Modell spart Wege, damit die Abstimmung entfällt.",
+        "Sobald das Modell Wege spart, ist es verbindlich."
+      ],
+      [
+        "Was bedeutet «sodass» im Satz „Die Rollen sind klar verteilt, sodass Anfragen schneller bearbeitet werden können“?",
+        "Eine Folge der klaren Verteilung.",
+        "Eine Absicht ohne Folge.",
+        "Eine gegenteilige Meinung.",
+        "Ein Zeitpunkt."
+      ],
+      [
+        "Was ist eine «Voraussetzung»?",
+        "Eine zu erfüllende Bedingung.",
+        "Ein bereits erwiesener Erfolg.",
+        "Eine zufällige Beobachtung.",
+        "Eine endgültige Ablehnung."
+      ],
+      [
+        "Welche Formulierung ist ein vorsichtiger Vorschlag?",
+        "Ein zeitlich begrenzter Versuch wäre denkbar.",
+        "Die Regelung muss für alle gelten.",
+        "Ein Versuch ist erwiesenermassen optimal.",
+        "Jede andere Lösung ist falsch."
+      ],
+      [
+        "Was bedeutet «nachvollziehbar dokumentieren»?",
+        "So festhalten, dass andere Entscheidungen verstehen können.",
+        "Nur mündlich mitteilen.",
+        "Informationen absichtlich zurückhalten.",
+        "Vorgänge ohne Begründung löschen."
+      ],
+      [
+        "Welche Verbindung kennzeichnet einen sachlichen Einwand?",
+        "Allerdings könnte die Einarbeitung schwieriger werden.",
+        "Demzufolge ist jede Kritik unzulässig.",
+        "Wie vereinbart entfällt jede Prüfung.",
+        "Sowohl als auch ist jede Aussage wahr."
+      ],
+      [
+        "Welche Bedingung gilt für mobile Arbeitstage?",
+        "Mindestens zwei Personen bleiben vor Ort.",
+        "Alle arbeiten an denselben Tagen zu Hause.",
+        "Die Kernzeit wird abgeschafft.",
+        "Die Leitung arbeitet ausschliesslich mobil."
+      ],
+      [
+        "Warum wird ein wöchentlicher Austausch geplant?",
+        "Um die Abstimmung trotz verschiedener Arbeitsorte zu unterstützen.",
+        "Um die Kundschaft vom Versuch auszuschliessen.",
+        "Um die Dokumentation abzuschaffen.",
+        "Um alle Bearbeitungszeiten zu verlängern."
+      ],
+      [
+        "Wie soll eine mögliche Verlängerung der Bearbeitungszeiten bewertet werden?",
+        "Die Ursache soll zunächst geprüft werden.",
+        "Das Modell wird sofort dauerhaft eingeführt.",
+        "Sie beweist zwingend, dass mobiles Arbeiten ungeeignet ist.",
+        "Sie ist für die Auswertung grundsätzlich irrelevant."
+      ],
+      [
+        "Welche Grenze nennt die Leitung ausdrücklich?",
+        "Erfolge sind nicht automatisch auf andere Abteilungen übertragbar.",
+        "Rückmeldungen können nicht erhoben werden.",
+        "Die Ergebnisse dürfen nie veröffentlicht werden.",
+        "Alle Aufgaben sind an jedem Arbeitsort identisch."
+      ]
+    ],
+    "theory": "Auf B2 soll eine Position nicht nur verständlich, sondern auch differenziert sein. Verbinde Gründe, Einschränkungen und Konsequenzen; unterscheide Behauptungen von begründeten Schlussfolgerungen.",
+    "pronunciation": "Setze Satzakzente auf die Argumente und sprich Konnektoren wie „allerdings“ und „dennoch“ nicht übermässig stark; die Intonation soll den Gegensatz verdeutlichen.",
+    "reading": "Ein IT-Supportteam erprobt drei Monate lang ein hybrides Arbeitsmodell. Die Mitarbeitenden wählen zwei mobile Arbeitstage pro Woche, sofern mindestens zwei Personen vor Ort bleiben. Während der vereinbarten Kernzeit müssen alle erreichbar sein. Die Leitung erwartet, dass sich konzentrierte Aufgaben zu Hause leichter erledigen lassen. Einige Mitarbeitende befürchten jedoch, dass spontane Rückfragen schwieriger werden. Deshalb dokumentiert das Team wichtige Entscheidungen in einem gemeinsamen System und plant jede Woche einen Austausch. Am Ende des Versuchs werden Bearbeitungszeiten, Rückmeldungen der Kundschaft und die Zufriedenheit im Team verglichen. Falls die Bearbeitungszeiten steigen, soll zunächst untersucht werden, ob der neue Arbeitsort tatsächlich die Ursache ist. Die Leitung betont, dass ein positives Ergebnis nicht automatisch bedeutet, dass dieselbe Regelung für andere Abteilungen geeignet wäre. Ein endgültiger Entscheid fällt erst nach der Auswertung.",
+    "speaking": "Halte eine dreiminütige Stellungnahme: Nenne je zwei Vor- und Nachteile hybrider Arbeit, entkräfte einen Einwand fair und schlage eine überprüfbare Regelung vor.",
+    "writing": "Schreibe eine Stellungnahme (160–200 Wörter) an die Teamleitung zu einem hybriden Pilotversuch. Formuliere eine klare Position, eine Gegenposition, Bedingungen und zwei Kriterien für die Auswertung.",
+    "modelResponse": "Ein begrenzter Pilotversuch erscheint mir sinnvoll. Zwar ermöglicht mobiles Arbeiten längere Konzentrationsphasen, doch darf die schnelle Abstimmung im Team nicht darunter leiden. Voraussetzung wäre deshalb eine verbindliche Kernzeit, während der alle erreichbar sind. Ausserdem sollten wichtige Entscheidungen schriftlich festgehalten werden. Gegen das Modell spricht, dass neue Mitarbeitende möglicherweise weniger Unterstützung erhalten. Dieses Problem liesse sich durch feste gemeinsame Präsenztage abschwächen. Der Versuch sollte drei Monate dauern. Anschliessend wären sowohl die Bearbeitungszeiten als auch die Rückmeldungen der Kundschaft und des Teams zu vergleichen. Eine Verschlechterung einzelner Werte müsste genauer untersucht werden, bevor man sie auf den Arbeitsort zurückführt. So könnten wir eine Entscheidung treffen, die auf Beobachtungen statt auf Vermutungen beruht. Ein erfolgreiches Modell sollte jedoch nicht unverändert auf jede Abteilung übertragen werden. Die Aufgaben und Rahmenbedingungen unterscheiden sich, sodass gegebenenfalls Anpassungen notwendig sind. Ich würde daher zunächst einen zeitlich begrenzten Versuch empfehlen. Zudem könnten die Einarbeitung neuer Mitarbeitender und die Verteilung der Präsenzaufgaben gezielt beobachtet werden. So würde deutlich, ob einzelne Gruppen vom Modell unterschiedlich betroffen sind."
+  },
+  {
+    "id": "advanced-c1-de-01",
+    "course": "de",
+    "level": "C1",
+    "title": "Daten einordnen und Empfehlungen formulieren",
+    "objectives": [
+      "Befunde differenziert zusammenfassen und ihre Aussagekraft begrenzen.",
+      "Konjunktiv I, Nominalisierungen und komplexe Konnektoren funktional einsetzen.",
+      "Zwischen Korrelation, plausibler Erklärung und Kausalnachweis unterscheiden."
+    ],
+    "grammar": [
+      "Indirekte Rede: „Die Projektleitung erklärt, der Einsatz sei erfolgreich gewesen.“ Der Konjunktiv I kennzeichnet die Zuschreibung, nicht automatisch Zweifel.",
+      "Nominalisierung: „Nachdem die Daten ausgewertet worden waren“ lässt sich zu „nach Auswertung der Daten“ verdichten; übermässige Nominalisierung mindert Lesbarkeit.",
+      "Einschränkung: „Insofern ist der Befund relevant, als er eine bisher kaum untersuchte Gruppe betrifft.“ „Allerdings“ leitet eine Einschränkung ein.",
+      "Präzise Abstufung: „Die Ergebnisse legen nahe, dass …“ ist schwächer als „Die Studie weist nach, dass …“."
+    ],
+    "vocabulary": [
+      [
+        "die Aussagekraft",
+        "der Umfang, in dem Daten verlässliche Schlussfolgerungen erlauben"
+      ],
+      [
+        "die Verzerrung",
+        "eine systematische Abweichung, die Ergebnisse beeinflussen kann"
+      ],
+      [
+        "etwas relativieren",
+        "eine Aussage hinsichtlich ihres Geltungsbereichs oder ihrer Stärke einschränken"
+      ],
+      [
+        "der Befund",
+        "eine durch Untersuchung gewonnene Feststellung"
+      ],
+      [
+        "die Vergleichsgruppe",
+        "eine Gruppe, deren Ergebnisse zum Vergleich herangezogen werden"
+      ],
+      [
+        "eine Schlussfolgerung ziehen",
+        "aus Beobachtungen oder Argumenten eine Folgerung ableiten"
+      ]
+    ],
+    "dialogue": [
+      "A: Die Befragung deutet auf eine höhere Zufriedenheit hin. Können wir das als Erfolg des neuen Angebots werten?",
+      "B: Unter Vorbehalt. Teilgenommen haben vor allem Personen, die das Angebot regelmässig nutzen.",
+      "A: Dann wäre eine kausale Zuschreibung verfrüht.",
+      "B: Genau. Ich würde den beobachteten Zusammenhang darstellen und eine breitere Erhebung empfehlen."
+    ],
+    "checklist": [
+      "Ich unterscheide berichtete Meinung, beobachteten Befund und eigene Empfehlung.",
+      "Ich benenne die Stichprobenverzerrung und die fehlende Vergleichsmöglichkeit.",
+      "Meine Schlussfolgerung ist sprachlich präzise und angemessen eingeschränkt."
+    ],
+    "exercises": [
+      [
+        "Welche Formulierung kennzeichnet indirekte Rede im Konjunktiv I?",
+        "Die Leitung erklärt, das Angebot sei erfolgreich.",
+        "Die Leitung erklärt, das Angebot war erfolgreich.",
+        "Die Leitung erklärt, das Angebot ist erfolgreich gewesen.",
+        "Die Leitung erklärt, das Angebot wird erfolgreich."
+      ],
+      [
+        "Welche Umformung von «Nachdem die Daten ausgewertet worden waren» bewahrt die zeitliche Beziehung?",
+        "Nach Auswertung der Daten.",
+        "Zur Auswertung der Daten.",
+        "Trotz Auswertung der Daten.",
+        "Bis zur Auswertung der Daten."
+      ],
+      [
+        "Welche Aussage ist erkenntnistheoretisch am vorsichtigsten?",
+        "Die Daten legen einen Zusammenhang nahe.",
+        "Die Daten beweisen zweifelsfrei die Ursache.",
+        "Die Daten widerlegen jede andere Erklärung.",
+        "Die Daten garantieren denselben Effekt überall."
+      ],
+      [
+        "Welche Konstruktion bezeichnet die relevante Hinsicht?",
+        "Der Befund ist insofern relevant, als er neue Nutzungsgruppen betrifft.",
+        "Der Befund ist sofern relevant, wie er neue Gruppen betrifft.",
+        "Der Befund ist indes relevant, damit er neue Gruppen betrifft.",
+        "Der Befund ist infolge relevant, obwohl er neue Gruppen betrifft."
+      ],
+      [
+        "Was bezeichnet «unterrepräsentiert»?",
+        "Eine Gruppe erscheint seltener in der Stichprobe als in der Grundgesamtheit.",
+        "Eine Gruppe beantwortet sämtliche Fragen richtig.",
+        "Eine Gruppe erhält mehr Angebote als andere.",
+        "Eine Gruppe wird bewusst zur Vergleichsgruppe erklärt."
+      ],
+      [
+        "Welche Formulierung relativiert, ohne den Befund abzuwerten?",
+        "Der Befund ist auf die befragte Gruppe beschränkt und bleibt für diese relevant.",
+        "Der Befund ist falsch und völlig unbrauchbar.",
+        "Der Befund erlaubt alle denkbaren Rückschlüsse.",
+        "Der Befund muss unverändert verallgemeinert werden."
+      ],
+      [
+        "Was ist eine «kausale Zuschreibung»?",
+        "Die Zuordnung einer Wirkung zu einer Ursache.",
+        "Die Gestaltung eines Fragebogens.",
+        "Das wörtliche Zitieren.",
+        "Die Angabe einer Teilnehmerzahl."
+      ],
+      [
+        "Welche Formulierung unterscheidet Empfehlung und Befund?",
+        "Die Auswertung zeigt einen Zusammenhang; eine weitere Untersuchung wäre sinnvoll.",
+        "Die Auswertung empfiehlt daher als erwiesene Tatsache jede Massnahme.",
+        "Der Zusammenhang ist identisch mit der Empfehlung.",
+        "Die Empfehlung beweist rückwirkend den Befund."
+      ],
+      [
+        "Auf wen beziehen sich die 78 Prozent?",
+        "Auf die Personen, die den Fragebogen beantwortet haben.",
+        "Auf alle Einwohner der Stadt.",
+        "Auf alle Personen mit Bibliotheksausweis.",
+        "Auf alle Besucherinnen und Besucher des Vorjahres."
+      ],
+      [
+        "Warum lässt sich der Effekt nicht eindeutig den Öffnungszeiten zuordnen?",
+        "Zwei Veränderungen fanden gleichzeitig statt, ohne Vergleichsgruppe.",
+        "Die Bibliothek änderte nur die Öffnungszeiten.",
+        "Die Befragung enthielt keine positiven Rückmeldungen.",
+        "Die Befragung fand vor jeder Veränderung statt."
+      ],
+      [
+        "Welche zusätzliche Datengrundlage wird ausdrücklich empfohlen?",
+        "Eine Vor-Ort-Befragung und Besuchszahlen nach Tageszeit.",
+        "Nur eine weitere E-Mail an dieselben Antwortenden.",
+        "Eine ausschliessliche Kostenrechnung ohne Nutzungsdaten.",
+        "Ein Vergleich der Grundstückspreise."
+      ],
+      [
+        "Welche Haltung gegenüber der ersten Befragung nimmt der Text ein?",
+        "Begrenzt aussagekräftig, aber nicht wertlos.",
+        "Wissenschaftlich endgültig und allgemein gültig.",
+        "Unbrauchbar, weil jede Stichprobe verzerrt ist.",
+        "Ausreichend, um die Finanzierung sofort zu garantieren."
+      ]
+    ],
+    "theory": "Professionelle Kommunikation unterscheidet Befund, Interpretation und Empfehlung. Beim Verdichten komplexer Informationen sind präzise Einschränkungen, indirekte Wiedergabe und klare Argumentationsschritte besonders wichtig.",
+    "pronunciation": "Gliedere längere Sätze durch Sinnpausen. Betone einschränkende Ausdrücke wie „unter Vorbehalt“ und „bislang“, damit ihre Reichweite hörbar wird.",
+    "reading": "Eine städtische Bibliothek verlängerte im Frühjahr ihre Öffnungszeiten und führte gleichzeitig eine digitale Platzbuchung ein. In einer anschliessenden Befragung gaben 78 Prozent der Antwortenden an, mit dem Angebot zufriedener zu sein als zuvor. Die Projektleitung sprach zunächst von einem deutlichen Erfolg der verlängerten Öffnungszeiten. Bei genauer Betrachtung zeigte sich allerdings, dass der Fragebogen ausschliesslich über das neue Buchungssystem verbreitet worden war. Gelegentliche Besucherinnen und Besucher sind daher vermutlich unterrepräsentiert. Zudem lässt sich mangels einer Vergleichsgruppe nicht feststellen, welche der beiden Neuerungen den beobachteten Unterschied erklärt. Diese Einschränkungen entwerten den Befund nicht grundsätzlich: Er dokumentiert die Wahrnehmung eines Teils der Nutzenden und liefert Hinweise auf mögliche Verbesserungen. Für eine Entscheidung über die dauerhafte Finanzierung empfiehlt die Evaluation jedoch eine zweite, auch vor Ort durchgeführte Befragung sowie einen Vergleich der tatsächlichen Besuchszahlen zu unterschiedlichen Tageszeiten. Erst die Zusammenschau dieser Informationen könnte eine belastbarere Grundlage für die Entscheidung schaffen.",
+    "speaking": "Präsentiere der Bibliothekskommission in vier Minuten den Befund, zwei methodische Grenzen und eine ausgewogene Empfehlung. Reagiere auf den Einwand, dass weitere Erhebungen unnötig seien.",
+    "writing": "Verfasse ein Entscheidungsbriefing (200–250 Wörter). Fasse den Bericht zusammen, relativiere die Reichweite der 78 Prozent, unterscheide mögliche Erklärungen und schlage eine konkrete nächste Untersuchung vor.",
+    "modelResponse": "Die vorliegenden Rückmeldungen sprechen dafür, dass ein Teil der Nutzenden die Neuerungen der Bibliothek positiv wahrnimmt. Die Projektleitung erklärt, die verlängerten Öffnungszeiten seien ein Erfolg. Diese Zuschreibung ist allerdings nur eingeschränkt tragfähig. Die Befragung wurde über die digitale Platzbuchung verbreitet; folglich dürften gerade diejenigen, die das neue System nicht nutzen, in der Stichprobe unterrepräsentiert sein. Hinzu kommt, dass die Öffnungszeiten und das Buchungssystem gleichzeitig verändert wurden. Der Befund lässt daher weder eine eindeutige Aussage über den Beitrag der einzelnen Massnahmen noch eine Verallgemeinerung auf sämtliche Nutzenden zu. Gleichwohl wäre es unangemessen, die positiven Rückmeldungen als bedeutungslos abzutun. Sie liefern Anhaltspunkte für die Bedürfnisse einer bestimmten Gruppe. Vor einer dauerhaften Finanzierung sollte die Bibliothek deshalb auch Personen vor Ort befragen und die Besuchszahlen nach Tageszeit vergleichen. Ergänzend wären die Kosten der beiden Neuerungen getrennt zu betrachten. Ein solcher Ansatz könnte die bislang begrenzte Aussagekraft der Erhebung erhöhen, ohne deren Erkenntniswert zu verneinen. Bei der Planung einer zweiten Erhebung sollte zudem darauf geachtet werden, dass nicht nur die besonders zufriedenen Stammkundinnen und Stammkunden erreicht werden. Eine Befragung zu verschiedenen Tageszeiten könnte etwa Personen einbeziehen, die das digitale Angebot bislang wenig nutzen. Die daraus gewonnenen Angaben wären mit den Nutzungsdaten abzugleichen. Eine endgültige Entscheidung sollte erst getroffen werden, wenn diese unterschiedlichen Perspektiven angemessen berücksichtigt sind."
+  },
+  {
+    "id": "advanced-c2-de-01",
+    "course": "de",
+    "level": "C2",
+    "title": "Zwischen Verantwortung, Transparenz und Vertrauen",
+    "objectives": [
+      "Implizite Voraussetzungen und Bedeutungsverschiebungen in einer Debatte herausarbeiten.",
+      "Modalisierung, konzessive Verknüpfung und rhetorische Distanzierung gezielt einsetzen.",
+      "Eine differenzierte Position entwickeln, die Gegenargumente in ihrer stärksten Form berücksichtigt."
+    ],
+    "grammar": [
+      "Modalisierende Partikeln prägen den Ton: „Das dürfte zutreffen“ signalisiert Wahrscheinlichkeit; „Das mag zutreffen, doch …“ räumt etwas vorläufig ein.",
+      "„Nicht zuletzt“ hebt einen zusätzlichen wichtigen Grund hervor, ohne ihn als einzigen oder letzten Grund festzulegen.",
+      "„Eingedenk der Folgen“ ist gehoben und bedeutet „im Bewusstsein der Folgen“; die Registerwahl muss dem Text und Publikum entsprechen.",
+      "„So sehr X auch …, Y“ räumt X einen hohen Stellenwert ein und begrenzt dennoch dessen Schlussfolgerung. Beispiel: „So sehr Transparenz auch Vertrauen fördern kann, ersetzt sie keine Rechenschaftspflicht.“"
+    ],
+    "vocabulary": [
+      [
+        "die Rechenschaftspflicht",
+        "die Verpflichtung, Entscheidungen zu begründen und für Folgen einzustehen"
+      ],
+      [
+        "die Prämisse",
+        "eine Voraussetzung, auf der ein Argument beruht"
+      ],
+      [
+        "suggerieren",
+        "einen Eindruck oder eine Annahme nahelegen, ohne sie ausdrücklich zu behaupten"
+      ],
+      [
+        "die Diskrepanz",
+        "eine bedeutsame Abweichung oder ein Widerspruch zwischen zwei Dingen"
+      ],
+      [
+        "unterstellen",
+        "jemandem eine Haltung oder Absicht zuschreiben, häufig ohne hinreichende Belege"
+      ],
+      [
+        "die Verhältnismässigkeit",
+        "die angemessene Beziehung zwischen einem Mittel und seinem Zweck"
+      ]
+    ],
+    "dialogue": [
+      "A: Sobald sämtliche Entscheidungsgrundlagen veröffentlicht sind, ist die Legitimität eines Beschlusses gesichert.",
+      "B: Das würde voraussetzen, dass Zugänglichkeit bereits gleichbedeutend mit Verständlichkeit und Beteiligung ist.",
+      "A: Ein berechtigter Einwand. Vollständigkeit allein garantiert also keine Rechenschaft.",
+      "B: Richtig. Umgekehrt ist eine gezielte Vertraulichkeit nicht zwangsläufig Ausdruck mangelnder Verantwortung; ihre Grenzen müssen aber begründet werden."
+    ],
+    "checklist": [
+      "Ich lege mindestens eine unausgesprochene Prämisse offen und prüfe sie.",
+      "Ich stelle die Gegenposition fair dar, ohne falsche Gleichsetzungen.",
+      "Register, Verknüpfungen und Modalität entsprechen meiner argumentativen Absicht."
+    ],
+    "exercises": [
+      [
+        "Welche Aussage räumt eine Möglichkeit ein, ohne sie uneingeschränkt anzuerkennen?",
+        "Das mag zutreffen, doch die Folgerung ist fragwürdig.",
+        "Das trifft zweifellos zu und ist damit bewiesen.",
+        "Das kann unter keinen Umständen zutreffen.",
+        "Das soll auf jeden Fall morgen zutreffen."
+      ],
+      [
+        "Welche Wirkung hat «nicht zuletzt»?",
+        "Es hebt einen weiteren bedeutsamen Aspekt hervor.",
+        "Es nennt ausschliesslich den letzten Aspekt einer Zeitfolge.",
+        "Es schwächt jeden folgenden Grund ab.",
+        "Es erklärt einen Aspekt für irrelevant."
+      ],
+      [
+        "Welche Wiedergabe bewahrt die Bedeutung von «eingedenk der Folgen»?",
+        "Im Bewusstsein der Folgen.",
+        "Ungeachtet sämtlicher Folgen.",
+        "Nach dem Eintreten der Folgen.",
+        "Anstelle der Folgen."
+      ],
+      [
+        "Welche Struktur räumt einen Vorteil ein und begrenzt seine Tragweite?",
+        "So sehr Transparenz auch helfen mag, ersetzt sie keine Kontrolle.",
+        "Damit Transparenz hilft, ersetzt sie jede Kontrolle.",
+        "Sobald Transparenz helfen mag, muss Kontrolle entfallen.",
+        "Weil Transparenz hilfreich ist, ist Kontrolle überflüssig."
+      ],
+      [
+        "Was ist die Funktion einer Prämisse?",
+        "Sie bildet eine vorausgesetzte Grundlage für einen Schluss.",
+        "Sie ist immer das abschliessende Ergebnis.",
+        "Sie ist ein sprachlicher Registerfehler.",
+        "Sie verhindert grundsätzlich Gegenargumente."
+      ],
+      [
+        "Welche Formulierung vermeidet eine unbelegte Unterstellung?",
+        "Die Veröffentlichung könnte den Eindruck erwecken, Rechenschaft sei bereits geleistet.",
+        "Die Institution hat zweifellos absichtlich alle getäuscht.",
+        "Jede Offenlegung ist ein bewusster Betrug.",
+        "Die Verantwortlichen wollen offensichtlich jede Kontrolle verhindern."
+      ],
+      [
+        "Welche Aussage trifft den Begriff «Verhältnismässigkeit»?",
+        "Umfang und Dauer einer Einschränkung müssen am legitimen Zweck gemessen werden.",
+        "Jede Massnahme muss möglichst umfassend sein.",
+        "Eine Ausnahme darf nie überprüft werden.",
+        "Alle Ziele rechtfertigen alle Mittel."
+      ],
+      [
+        "Welche Formulierung wahrt in einer öffentlichen Kontroverse ein sachlich-differenziertes Register?",
+        "Diese Schlussfolgerung erscheint mir angesichts der Befundlage zu weitreichend.",
+        "Wer das behauptet, hat überhaupt nichts verstanden.",
+        "Die Frage ist halt irgendwie egal.",
+        "Das ist ein für alle Mal erledigt."
+      ],
+      [
+        "Welche Gleichsetzung stellt der Text grundsätzlich infrage?",
+        "Sichtbarkeit sei bereits wirksame Kontrolle.",
+        "Kritik könne zur Verbesserung beitragen.",
+        "Vertraulichkeit müsse begründet werden.",
+        "Informationen könnten in Dokumenten vorliegen."
+      ],
+      [
+        "Was bedeutet die Wendung «Verantwortung abwälzen» hier?",
+        "Die Last des Verstehens und Kontrollierens auf die Lesenden verschieben.",
+        "Dokumente in ein Archiv verschieben.",
+        "Alle Mitarbeitenden gemeinsam verantwortlich machen.",
+        "Eine Entscheidung mündlich erklären."
+      ],
+      [
+        "Welche Bedingung stellt der Text an vorübergehende Vertraulichkeit?",
+        "Nachvollziehbare Kriterien, unabhängige Kontrolle und zeitliche Begrenzung.",
+        "Unbegrenzte Geheimhaltung ohne Begründung.",
+        "Zustimmung nur durch die Entscheidungsträger selbst.",
+        "Vollständigen Ausschluss jeder späteren Kritik."
+      ],
+      [
+        "Welche Lesart trifft die abschliessende Argumentation?",
+        "Transparenz dient dem Vertrauen, wenn sie mit wirksamer Rechenschaft einhergeht.",
+        "Die Menge der Dokumente ist das alleinige Vertrauenskriterium.",
+        "Vertraulichkeit ist der Transparenz grundsätzlich vorzuziehen.",
+        "Institutionelles Vertrauen setzt voraus, Kritik zu unterbinden."
+      ]
+    ],
+    "theory": "Auf C2 geht es nicht um möglichst komplizierte Wörter, sondern um die Kontrolle subtiler Bedeutungsunterschiede. Untersuche Voraussetzungen, implizite Bewertungen und rhetorische Strategien; formuliere argumentativ präzise und dem Adressaten angemessen.",
+    "pronunciation": "Nutze bei einräumenden Wendungen eine ruhige, leicht ansteigende Intonation bis zum Nebensatz und eine klare Absenkung bei der zentralen Gegenposition. Vermeide einen herablassenden Ton.",
+    "reading": "Die Forderung nach umfassender Transparenz beruht häufig auf einer nachvollziehbaren Hoffnung: Wo Entscheidungsprozesse sichtbar werden, lässt sich Machtmissbrauch leichter erkennen. Problematisch wird diese Annahme erst, wenn Sichtbarkeit mit Kontrolle gleichgesetzt wird. Eine Institution kann eine grosse Menge an Dokumenten veröffentlichen und dennoch die eigentlichen Abwägungen unverständlich lassen. Was als Offenheit präsentiert wird, kann unter Umständen sogar dazu beitragen, Verantwortung auf diejenigen abzuwälzen, die sich durch die Unterlagen arbeiten sollen. Umgekehrt wäre es verkürzt, aus der Notwendigkeit vertraulicher Beratungen einen Freibrief für Geheimhaltung abzuleiten. Gerade dort, wo Informationen vorübergehend nicht offengelegt werden, bedarf es nachvollziehbarer Kriterien, unabhängiger Kontrolle und einer überprüfbaren zeitlichen Begrenzung. Die entscheidende Frage lautet deshalb nicht, ob Transparenz oder Vertraulichkeit als abstrakter Wert vorzuziehen sei. Zu klären ist vielmehr, welche Informationen für welche Adressaten in welcher Form zugänglich sein müssen, damit berechtigte Kritik möglich bleibt. Vertrauen erwächst insofern weniger aus der schieren Menge offengelegter Informationen als aus der glaubwürdigen Bereitschaft, Einwände aufzunehmen, Entscheidungen zu erklären und Fehler zu korrigieren. Transparenz kann dazu beitragen; sie kann diese Bereitschaft nicht ersetzen.",
+    "speaking": "Führe ein fünfminütiges Streitgespräch: Vertritt zunächst die Position des Textes, formuliere dann den stärksten Einwand einer Transparenzbefürworterin und beantworte ihn ohne die berechtigte Sorge abzuwerten.",
+    "writing": "Verfasse einen differenzierten Kommentar (260–320 Wörter) für eine akademisch interessierte Öffentlichkeit. Erörtere die These „Mehr Informationen bedeuten mehr Vertrauen“, decke eine implizite Prämisse auf und entwickle ein Kriterium für legitime Vertraulichkeit.",
+    "modelResponse": "Die Gleichung „mehr Information gleich mehr Vertrauen“ wirkt plausibel, weil fehlende Informationen Kontrolle erschweren können. Sie beruht jedoch auf einer Prämisse, die näherer Prüfung bedarf: Informationen müssten nicht nur verfügbar, sondern für die Betroffenen auch verständlich und handlungsrelevant sein. Wo eine Institution unkommentiert umfangreiche Dokumentationen veröffentlicht, kann formale Offenheit mit faktischer Intransparenz einhergehen. Daraus folgt keineswegs, dass eine Einschränkung der Veröffentlichung an sich legitim wäre. Der Einwand, Vertraulichkeit erleichtere die Verschleierung missliebiger Entscheidungen, verdient gerade bei Machtasymmetrien besondere Beachtung. Ein tragfähiges Kriterium wäre daher die begründete Verhältnismässigkeit: Eine Einschränkung sollte einem konkret benannten legitimen Zweck dienen, nicht weiter reichen als erforderlich und regelmässig überprüft werden. Zudem müsste eine unabhängige Stelle die Ausnahme beurteilen können. Nicht zuletzt darf die Verantwortung für Verständlichkeit nicht an die Öffentlichkeit delegiert werden. So sehr umfassende Offenlegung auch zur Kontrolle beitragen mag, Vertrauen entsteht erst dort, wo ein Verfahren Kritik ermöglicht und Irrtümer nicht folgenlos bleiben. Die Qualität der Rechenschaft ist deshalb der entscheidende Massstab, nicht die Zahl veröffentlichter Dateien. Dieser Massstab schliesst weder weitgehende Offenheit noch begrenzte Vertraulichkeit aus; er verlangt vielmehr, beide anhand ihrer konkreten Wirkung auf die Überprüfbarkeit von Entscheidungen zu rechtfertigen. Welche Konsequenz hätte dieser Massstab im praktischen Fall? Werden Beratungsunterlagen zum Schutz personenbezogener Daten vorübergehend zurückgehalten, muss die Öffentlichkeit nicht sämtliche vertraulichen Details kennen. Sie sollte aber erfahren können, welche Regeln die Ausnahme begrenzen und auf welchem Weg ihre Anwendung überprüft werden kann. So bleibt Kritik auch dort möglich, wo vollständige Offenlegung einen anderen berechtigten Anspruch verletzen würde. Eine solche Differenzierung stärkt die Kontrollmöglichkeiten, anstatt das Problem der Geheimhaltung lediglich umzubenennen."
+  }
+];
