@@ -2,29 +2,22 @@ import { getCurrentUserId, loadLessonProgress, saveLessonProgress, resetLessonPr
 import { AccountControl, BrandGlobe, useAccountId } from "./auth/AuthGate";
 import { makeUtterance } from "./audio/voiceEngine";
 import AudioSettings from "./audio/AudioSettings";
-import React, { useState, useEffect, useRef } from "react";
+import React, { lazy, useState, useEffect, useRef } from "react";
 import { copy, lessons, type Lang } from "./content";
 import "./style.css";
 import "./platformShell.css";
+import "./components/placement/placement.css";
 import { languages, levels, targets, names, topics, type Course } from './courses/catalog';
 import { extra } from './components/extra';
-import { foundation } from './courses/foundation';
-import { foundation2 } from './courses/foundation2';
-import { foundation3 } from "./courses/foundation3";
-import FoundationViewer from './components/FoundationViewer';
-import AdvancedLessonViewer from './components/AdvancedLessonViewer';
-import { advancedLessons } from './courses/advanced';
+import { foundationCatalog as allFoundation, advancedCatalog as advancedLessons } from './courses/lessonCatalog';
+import { foundationViews, advancedViews } from './components/lazyLessonViews';
+import LazyPageBoundary from './components/LazyPageBoundary';
 import { loadDraft } from './components/placement/placementDraft';
-import PlacementTest from './components/placement/PlacementTest';
 import type { Level } from './components/placement/placementBank';
 import { usePlacementProfile } from './components/placement/usePlacementProfile';
 import { PlacementRecommendation, PlacementSyncNotice, recommendationsCopy } from './components/placement/PlacementRecommendations';
 
-const allFoundation = [
-  ...foundation,
-  ...foundation2,
-  ...foundation3
-];
+const PlacementTest = lazy(()=>import('./components/placement/PlacementTest'));
 const activeLessons = lessons.filter(
   l => l.level !== 'A1'
 );
@@ -133,6 +126,8 @@ function App() {
   useEffect(() => save('mt-goal', goal), [goal]);
   const advancedLesson = advancedLessons.find(l=>l.id===page);
   const fullLesson = allFoundation.find(l=>l.id===page);
+  const AdvancedView = advancedLesson ? advancedViews[advancedLesson.course] : null;
+  const FoundationView = fullLesson ? foundationViews[fullLesson.source] : null;
   const lesson = lessons.find((l) => l.id === page);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -314,7 +309,7 @@ function App() {
             </button>
           </>
         )}
-        {page === 'test' && <PlacementTest
+        {page === 'test' && <LazyPageBoundary key={`test:${accountId}:${course}`} language={lang} onBack={()=>go('home')}><PlacementTest
           uiLanguage={lang}
           initialCourse={course}
           accountId={accountId}
@@ -324,9 +319,15 @@ function App() {
           hasLevel={hasPlacementLevel}
           onOpenCourse={openRecommendedCourse}
           onExit={() => go('home')}
-        />}
-        {advancedLesson && owner.current && (syncState === "ready" || syncState === "saving") && <AdvancedLessonViewer key={`${owner.current}:${advancedLesson.id}`} userId={owner.current} lesson={advancedLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(advancedLesson.id)}/>}
-        {fullLesson && owner.current && (syncState === "ready" || syncState === "saving") && <FoundationViewer key={`${owner.current}:${fullLesson.id}`} userId={owner.current} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>}
+        /></LazyPageBoundary>}
+        {advancedLesson && AdvancedView && owner.current && (syncState === "ready" || syncState === "saving") &&
+          <LazyPageBoundary key={`${owner.current}:${advancedLesson.id}`} language={lang} onBack={()=>go("courses")}>
+            <AdvancedView userId={owner.current} lessonId={advancedLesson.id} onBack={()=>go("courses")} onComplete={()=>void changeProgress(advancedLesson.id)}/>
+          </LazyPageBoundary>}
+        {fullLesson && FoundationView && owner.current && (syncState === "ready" || syncState === "saving") &&
+          <LazyPageBoundary key={`${owner.current}:${fullLesson.id}`} language={lang} onBack={()=>go("courses")}>
+            <FoundationView userId={owner.current} lessonId={fullLesson.id} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>
+          </LazyPageBoundary>}
         {lesson && (syncState === "ready" || syncState === "saving") && (
           <article className="lesson">
             <span className="level">
