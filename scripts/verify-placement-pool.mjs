@@ -24,14 +24,14 @@ try {
     transform = source => stripTypeScriptTypes(source, { mode: 'transform' });
   }
 
-  const modules = ['placementBank', 'placementEngine', 'placementDraft', 'placementProfile'];
+  const modules = ['placementQuality', 'placementBank', 'placementEngine', 'placementDraft', 'placementProfile'];
   for (const name of modules) {
     const source = await readFile(new URL(name + '.ts', root), 'utf8');
-    const js = transform(source).replace(/(['"])\.\/(placementBank|placementEngine|placementDraft|placementProfile)\1/g, '$1./$2.mjs$1');
+    const js = transform(source).replace(/(['"])\.\/(placementQuality|placementBank|placementEngine|placementDraft|placementProfile)\1/g, '$1./$2.mjs$1');
     await writeFile(join(temporary, name + '.mjs'), js);
   }
   const load = name => import(pathToFileURL(join(temporary, name + '.mjs')).href);
-  const { bank, LEVELS } = await load('placementBank');
+  const { bank, historicalBank, LEVELS } = await load('placementBank');
   const {
     PLACEMENT_VERSION, QUESTIONS_PER_STAGE, QUESTIONS_PER_SKILL, PASS_THRESHOLD, STAGE_SKILLS,
     prepareStage, prepareQuestionPool, validateQuestionPool, restorePlacement,
@@ -65,10 +65,13 @@ try {
     }
   }
 
-  // The original 108 questions remain the first six in each pool.
-  // This fingerprint detects any alteration (text, options, order or key).
+  // The full V13.3.2 bank and the original 108 pilot records are frozen
+  // for compatibility with every previously saved stage.
+  assert.equal(createHash('sha256').update(JSON.stringify(historicalBank)).digest('hex'),
+    '72af0efe8064c0a185f23e39f19235a45034f8f9756834fcffb5b97448538617');
+  console.log('PASS: Full 324-item V13.3.2 historical bank preserved exactly');
   const courses = ['de', 'en', 'fr'];
-  const legacyItems = courses.flatMap(course => LEVELS.flatMap(level => bank[course][level].slice(0, 6)));
+  const legacyItems = courses.flatMap(course => LEVELS.flatMap(level => historicalBank[course][level].slice(0, 6)));
   assert.equal(legacyItems.length, 108);
   assert.equal(createHash('sha256').update(JSON.stringify(legacyItems)).digest('hex'),
     '6672b8f7f1d5be313ed27a7cad779aca1b6f9caf5849abc02e1000558ca7d6c1', 'Original pilot questions changed');
@@ -76,11 +79,44 @@ try {
 
   let currentTotal = 0;
   let expandedTrials = 0;
+  let recoveryTrials = 0;
+  let revisedTotal = 0;
+  const lengthStats = (pool, readingOnly = false) => {
+    const items = pool.filter(q => readingOnly ? q[0] === 'reading' : q[0] !== 'grammar');
+    let longest = 0, shortest = 0;
+    for (const [, , options, correct] of items) {
+      const others = options.filter((_,i) => i !== correct).map(o=>o.length);
+      longest += Number(options[correct].length > Math.max(...others));
+      shortest += Number(options[correct].length < Math.min(...others));
+    }
+    return { longest, shortest, total: items.length };
+  };
+  function draftFor(course, stage, questions, kind) {
+    return { version: PLACEMENT_VERSION, kind: 'active', course,
+      id: kind + '-' + course + '-' + stage, stage,
+      questions, answers: [questions[0].correct], selected: -1,
+      scores: LEVELS.slice(0, stage).map(level => ({ level, correct: 5 })) };
+  }
   for (const course of courses) {
     const coursePrompts = new Set();
     let courseTotal = 0;
     for (const [levelIndex, level] of LEVELS.entries()) {
       const pool = bank[course][level];
+      const oldPool = historicalBank[course][level];
+      const changed = pool.filter((q,i) => JSON.stringify(q) !== JSON.stringify(oldPool[i]));
+      assert.equal(changed.length, levelIndex < 2 ? 0 : 9);
+      revisedTotal += changed.length;
+      assert.ok(pool.every((q,i) => q[0] === oldPool[i][0]), 'Skill labels must remain stable');
+      if (levelIndex >= 2) {
+        assert.equal(changed.filter(q => q[0] === 'reading').length, 6);
+        for (const q of changed.filter(q => q[0] === 'reading')) {
+          const parts = q[1].split('\n\n');
+          assert.equal(parts.length, 2);
+          const words = parts[0].trim().split(/\s+/).length;
+          assert.ok(words >= [0,0,35,40,55,60][levelIndex], course+'/'+level+' passage too short: '+words);
+          assert.ok(parts[1].endsWith('?'));
+        }
+      }
       currentTotal += pool.length;
       courseTotal += pool.length;
       assert.equal(pool.length, 18, course + '/' + level + ' pool size');
@@ -104,6 +140,12 @@ try {
         signatures.add(stage.map(q => q.prompt).sort().join('|'));
         for (const q of stage) sampled.add(q.prompt);
         expandedTrials++;
+        const oldStage = prepareQuestionPool(oldPool, seeded(seed));
+        for (const [kind, questions] of [['historical', oldStage], ['active', stage]]) {
+          const draft = draftFor(course, levelIndex, questions, kind);
+          assert.deepEqual(parseDraft(draft, course), draft);
+          recoveryTrials++;
+        }
       }
       assert.ok(signatures.size > 1, 'Expanded pool must produce different question sets');
       assert.equal(sampled.size, pool.length, 'All items should appear across the seeded test runs');
@@ -112,7 +154,7 @@ try {
       // Confirm both a pre-expansion six-item draft and a sampled new-stage
       // draft retain original order, answer indexes and previous scores.
       for (const [kind, questions] of [
-        ['legacy', pool.slice(0, 6).map(([skill, prompt, options, correct]) => ({
+        ['legacy', oldPool.slice(0, 6).map(([skill, prompt, options, correct]) => ({
           skill, prompt, options: [...options].reverse(), correct: 3 - correct,
         }))],
         ['expanded', prepareQuestionPool(pool, seeded(12345 + levelIndex))],
@@ -129,7 +171,45 @@ try {
     assert.equal(courseTotal, 108);
     console.log('PASS: ' + course + ' contains 108 questions; 18 per level and 6 per skill');
   }
+  assert.equal(revisedTotal, 108);
   assert.equal(currentTotal, 324);
+  assert.equal(recoveryTrials, 3600);
+  console.log('PASS: '+revisedTotal+' targeted B1–C2 revisions (72 reading, 12 grammar, 24 vocabulary); A1/A2 unchanged');
+  console.log('PASS: '+recoveryTrials+' historical/current sampled stage drafts restored');
+
+  // Check both extremes to avoid replacing a "longest answer wins" cue
+  // with a "shortest answer wins" cue. This is a heuristic, not calibration.
+  for (const level of LEVELS.slice(2)) {
+    const previous = courses.flatMap(c => historicalBank[c][level]);
+    const active = courses.flatMap(c => bank[c][level]);
+    const oldReading = lengthStats(previous, true), newReading = lengthStats(active, true);
+    const oldLanguage = lengthStats(previous), newLanguage = lengthStats(active);
+    assert.ok(newReading.longest <= 7 && newReading.shortest <= 7, level+' reading length clue exceeds limit');
+    if (level === 'C2') assert.ok(newLanguage.longest < oldLanguage.longest, 'C2 longest-answer bias should decrease');
+    console.log('QUALITY: '+level+' reading longest '+oldReading.longest+'/18 -> '+newReading.longest+'/18; shortest '+oldReading.shortest+'/18 -> '+newReading.shortest+'/18');
+  }
+
+  // A draft with mixed incompatible revisions is not a legitimate stage;
+  // reject unknown options, duplicates and changed skill distributions too.
+  for (const course of courses) {
+    const oldPool = historicalBank[course].B2;
+    const pool = bank[course].B2;
+    const prepared = ([skill,prompt,options,correct]) => ({skill,prompt,options:[...options],correct});
+    const prior = oldPool.slice(0,6).map(prepared);
+    const revised = pool.slice(0,6).map(prepared);
+    const mixed = [...prior.slice(0,5), revised[5]];
+    assert.equal(parseDraft(draftFor(course,3,mixed,'mixed'), course), null);
+    const altered = revised.map(q=>({...q,options:[...q.options]}));
+    altered[0].options[0] = 'unknown option';
+    assert.equal(parseDraft(draftFor(course,3,altered,'altered'), course), null);
+    assert.equal(parseDraft(draftFor(course,3,[...revised.slice(0,5),revised[4]],'duplicate'),course),null);
+    assert.equal(parseDraft(draftFor(course,3,[...revised.slice(0,5),prepared(pool[6])],'unbalanced'),course),null);
+    const fakeKey = revised.map(q=>({...q,correct:(q.correct+1)%4}));
+    const bad = draftFor(course,3,fakeKey,'fake-key');
+    const restored = parseDraft(bad,course);
+    assert.deepEqual(restored.questions,revised);
+  }
+  console.log('PASS: Mixed revisions, unknown choices, duplicates and unbalanced drafts rejected; stored answer keys recomputed');
   console.log('PASS: All 18 language/level pools valid; ' + currentTotal + ' real questions');
   console.log('PASS: ' + expandedTrials + ' real expanded-pool trials, balanced selection, unique prompts, correct option mapping, full pool coverage, variation and no mutation');
   console.log('PASS: Legacy and expanded paused drafts verified across all 18 pools');
@@ -146,7 +226,7 @@ try {
   for (const course of ['de', 'en', 'fr']) {
     // A saved V13.2.2 draft contains the actual items and option order.
     // Reconstruct its former shape with unchanged original question records.
-    const legacyQuestions = bank[course].B1.slice(0, 6).map(([skill, prompt, options, correct]) => ({
+    const legacyQuestions = historicalBank[course].B1.slice(0, 6).map(([skill, prompt, options, correct]) => ({
       skill, prompt, options: [...options].reverse(), correct: 3 - correct,
     }));
     const legacy = { version: 'pilot-1', kind: 'active', course, id: 'legacy-' + course,

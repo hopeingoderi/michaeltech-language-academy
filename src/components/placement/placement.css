@@ -99,3 +99,18 @@ html[data-theme="dark"] .mt-placement .mt-placement-draft-error { color:#f5ca93;
 .mt-path-draft { font-weight:650; border-top:1px solid #d7dfe8; padding-top:6px; }
 html[data-theme="dark"] .mt-path-draft { border-color:#415168; }
 .mt-placement button.mt-placement-finish { border-color:var(--mt-p-gold); color:var(--mt-p-gold); }
+
+/* V13.3.3: academic reading passages remain selectable, readable and responsive. */
+.mt-placement .mt-placement-reading-passage {
+  margin: -6px 0 22px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--mt-p-border);
+  border-radius: 10px;
+  background: var(--mt-p-surface);
+  color: var(--mt-p-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

@@ -1,6 +1,7 @@
 // Original MichaelTech questions: pilot bank plus V13.3.2 pool expansion.
 // CEFR-informed difficulty targets; these are not calibrated exam items.
-// Keep the first six items in each pool unchanged for legacy draft compatibility.
+// V13.3.3 maintains this entire historical bank for exact draft compatibility.
+import { revisePool } from './placementQuality';
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = typeof LEVELS[number];
 export type PlacementCourse = 'de' | 'en' | 'fr';
@@ -8,7 +9,7 @@ export type Skill = 'grammar' | 'vocabulary' | 'reading';
 export type Question = readonly [skill: Skill, prompt: string, options: readonly [string,string,string,string], correct: 0|1|2|3];
 type Bank = Readonly<Record<PlacementCourse, Readonly<Record<Level, readonly Question[]>>>>;
 
-export const bank: Bank = {
+export const historicalBank: Bank = {
  de: {
   A1: [
    ['grammar','Ich ___ Michael.',['bist','bin','ist','sind'],1],
@@ -393,4 +394,33 @@ export const bank: Bank = {
    ["reading","« La disponibilité d’une ressource ne suffit pas à établir qu’elle constitue une possibilité réelle. Encore faut-il que les personnes concernées disposent des moyens de s’en saisir. Une offre identique peut donc correspondre à des possibilités très inégales, sans qu’il soit nécessaire d’invoquer une intention discriminatoire. » Quelle distinction structure le raisonnement ?",["L’intention discriminatoire et l’impossibilité de toute offre commune.","L’égalité des possibilités et l’interdiction d’offrir une ressource.","L’existence formelle d’une offre et la capacité effective d’en bénéficier.","La rareté d’une ressource et la nécessité de sa suppression."],2],
   ],
  },
+};
+
+// Only this active view is sampled for new questions. Historical questions
+// (including the 108 pilot items) remain immutable for already-saved drafts.
+export const bank: Bank = {
+  de: {
+    A1: revisePool('de', 'A1', historicalBank.de.A1),
+    A2: revisePool('de', 'A2', historicalBank.de.A2),
+    B1: revisePool('de', 'B1', historicalBank.de.B1),
+    B2: revisePool('de', 'B2', historicalBank.de.B2),
+    C1: revisePool('de', 'C1', historicalBank.de.C1),
+    C2: revisePool('de', 'C2', historicalBank.de.C2),
+  },
+  en: {
+    A1: revisePool('en', 'A1', historicalBank.en.A1),
+    A2: revisePool('en', 'A2', historicalBank.en.A2),
+    B1: revisePool('en', 'B1', historicalBank.en.B1),
+    B2: revisePool('en', 'B2', historicalBank.en.B2),
+    C1: revisePool('en', 'C1', historicalBank.en.C1),
+    C2: revisePool('en', 'C2', historicalBank.en.C2),
+  },
+  fr: {
+    A1: revisePool('fr', 'A1', historicalBank.fr.A1),
+    A2: revisePool('fr', 'A2', historicalBank.fr.A2),
+    B1: revisePool('fr', 'B1', historicalBank.fr.B1),
+    B2: revisePool('fr', 'B2', historicalBank.fr.B2),
+    C1: revisePool('fr', 'C1', historicalBank.fr.C1),
+    C2: revisePool('fr', 'C2', historicalBank.fr.C2),
+  },
 };
