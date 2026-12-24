@@ -1,6 +1,8 @@
 import { getCurrentUserId, loadLessonProgress, saveLessonProgress, resetLessonProgress } from "./lib/cloudSync";
 import { AccountControl, BrandGlobe, useAccountId } from "./auth/AuthGate";
-import { makeUtterance } from "./audio/voiceEngine";
+import { useLessonSpeech } from "./audio/useSpeechPlayback";
+import { speechPlayback } from "./audio/speechPlayback";
+import PlaybackControls from "./audio/PlaybackControls";
 import AudioSettings from "./audio/AudioSettings";
 import React, { lazy, useState, useEffect, useRef } from "react";
 import { copy, lessons, type Lang } from "./content";
@@ -136,25 +138,14 @@ function App() {
 
   function go(p: string) {
     if (busySync.current) return;
+    speechPlayback.stop();
     setPage(p);
     setSelected(null);
     setAudio(false);
     window.scrollTo(0, 0);
   }
-  function speak() {
-    if (!lesson || !("speechSynthesis" in window)) {
-      setAudio(true);
-      return;
-    }
-    const audioCourse =
-      lesson.course === "fr" ? "fr" :
-      lesson.course === "en" ? "en" : "de";
-
-    const u = makeUtterance(lesson.phrase, audioCourse);
-    u.onerror = e => { if(e.error !== "canceled" && e.error !== "interrupted") setAudio(true); };
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  }
+  const audioCourse = lesson?.course === "fr" ? "fr" : lesson?.course === "en" ? "en" : "de";
+  const speak = useLessonSpeech(audioCourse, () => setAudio(true), () => setAudio(false), lang);
   function hasPlacementLevel(c: Course, level: Level) {
     return level === 'A1' ? allFoundation.some(l => l.course === c) : (activeLessons.some(l => l.course === c && l.level === level) || advancedLessons.some(l => l.course === c && l.level === level));
   }
@@ -335,8 +326,8 @@ function App() {
             </span>
             <h1>{lesson.title}</h1>
             <blockquote lang={lesson.course}>{lesson.phrase}</blockquote>
-            <button className="secondary" onClick={speak}>
-              ▶ {t.listen}
+            <button className="secondary" onClick={()=>speak(lesson.phrase)}>
+              {speak.label?.(lesson.phrase,t.listen)}
             </button>
             {audio && <p role="status">{t.audio}</p>}
             <p>{lesson.explanation}</p>
@@ -377,6 +368,7 @@ function App() {
           </article>
         )}
       </main>
+      <PlaybackControls language={lang} />
       <footer className="mt-platform-footer">© 2026 MichaelTech Language Academy</footer>
     </>
   );

@@ -1,0 +1,23 @@
+.mt-playback-controls {
+  position: fixed;
+  z-index: 40;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: calc(100vw - 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem;
+  border: 1px solid #9a8150;
+  border-radius: .8rem;
+  background: #fff;
+  color: #182438;
+  box-shadow: 0 6px 24px #0003;
+}
+[data-theme="dark"] .mt-playback-controls {
+  background: #172234;
+  color: #f4f6f9;
+}
+.mt-playback-controls span { font-size: .85rem; padding-inline: .25rem; }
+.mt-playback-controls button { margin: 0; white-space: nowrap; }

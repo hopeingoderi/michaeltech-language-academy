@@ -1,3 +1,4 @@
+import type { SpeechAction } from '../audio/useSpeechPlayback';
 import { useState } from 'react';
 import type { FoundationLesson } from '../courses/foundation';
 import './vocabulary-mastery7.css';
@@ -25,10 +26,10 @@ function highlight(text:string, word:string) {
  parts.push(text.slice(start)); return parts;
 }
 
-export default function VocabularyMastery7({lesson, speak}:{lesson:FoundationLesson; speak:(s:string)=>void}) {
+export default function VocabularyMastery7({lesson, speak}:{lesson:FoundationLesson; speak: SpeechAction}) {
  return <VocabularySession key={JSON.stringify([lesson.course,lesson.vocabulary,lesson.dialogue,lesson.reading])} lesson={lesson} speak={speak}/>;
 }
-function VocabularySession({lesson, speak}:{lesson:FoundationLesson; speak:(s:string)=>void}) {
+function VocabularySession({lesson, speak}:{lesson:FoundationLesson; speak: SpeechAction}) {
  const t=labels[lesson.course];
  const c=contextLabels[lesson.course];
  const words=lesson.vocabulary;
@@ -55,15 +56,15 @@ function VocabularySession({lesson, speak}:{lesson:FoundationLesson; speak:(s:st
  <div className="vm7-actions"><button type="button" aria-pressed={mode==='learn'} onClick={()=>{setMode('learn');move(index);}}>{t.learn}</button><button type="button" aria-pressed={mode==='quiz'} onClick={()=>{setMode('quiz');move(index);}}>{t.quiz}</button></div>
  <div className="vm7-meta"><span>{index+1} / {words.length}</span><span>{t.score}: {Object.values(results).filter(Boolean).length} / {words.length}</span></div>
  <progress value={index+1} max={words.length} aria-label={`${index+1} / ${words.length}`}/>
- <div className="vm7-word"><h3>{word}</h3><button type="button" className="secondary" onClick={()=>speak(word)}>▶ {t.listen}</button>
+ <div className="vm7-word"><h3>{word}</h3><button type="button" className="secondary" onClick={()=>speak(word)}>{speak.label?.(word,t.listen) ?? ("▶ " + t.listen)}</button>
  {mode==='learn' ? <><button type="button" className="secondary" aria-expanded={revealed} onClick={()=>setRevealed(v=>!v)}>{revealed?t.hide:t.reveal}</button>{revealed&&<p className="vm7-translation">{translation}</p>}<div className="vm71-context">
  <h4>{t.context}</h4>
  {examples.length ? examples.map((s,i)=><article className="vm71-example" key={i}>
- <div className="vm71-example-head"><span>{c.example} {String(i+1).padStart(2,'0')}</span><button type="button" onClick={()=>speak(s)}>▶ {t.listen}</button></div>
+ <div className="vm71-example-head"><span>{c.example} {String(i+1).padStart(2,'0')}</span><button type="button" onClick={()=>speak(s)}>{speak.label?.(s,t.listen) ?? ("▶ " + t.listen)}</button></div>
  <p>{highlight(s,word)}</p></article>) : <p>{c.empty}</p>}
- {showDialogue&&<div className="vm71-dialogue"><h4>{c.dialogue}</h4>{dialogue.map((d,i)=><div className="vm71-turn" key={i}><span className="vm71-avatar">{d.speaker?.slice(0,1)??String(i+1)}</span><div className="vm71-bubble"><small>{d.speaker??`${c.speaker} ${i+1}`}</small><p>{highlight(d.text,word)}</p><button type="button" onClick={()=>speak(d.text)}>▶ {t.listen}</button></div></div>)}</div>}
+ {showDialogue&&<div className="vm71-dialogue"><h4>{c.dialogue}</h4>{dialogue.map((d,i)=><div className="vm71-turn" key={i}><span className="vm71-avatar">{d.speaker?.slice(0,1)??String(i+1)}</span><div className="vm71-bubble"><small>{d.speaker??`${c.speaker} ${i+1}`}</small><p>{highlight(d.text,word)}</p><button type="button" onClick={()=>speak(d.text)}>{speak.label?.(d.text,t.listen) ?? ("▶ " + t.listen)}</button></div></div>)}</div>}
  </div></> : alternatives.length ? <><p>{t.prompt}</p><div className="vm7-options" role="group" aria-label={t.prompt}>{options.map(o=><button type="button" key={o} disabled={checked} aria-pressed={choice===o} onClick={()=>setChoice(o)}>{o}</button>)}</div><button type="button" disabled={!choice||checked} onClick={check}>{t.check}</button>{checked&&<p role="status" className={choice===translation?'vm7-good':'vm7-wrong'}>{choice===translation?t.correct:`${t.wrong} ${translation}`}</p>}</>:<p>{t.noQuiz}</p>}
  </div><div className="vm7-actions"><button type="button" className="secondary" disabled={index===0} onClick={()=>move(index-1)}>{t.prev}</button><button type="button" className="secondary" disabled={index===words.length-1} onClick={()=>move(index+1)}>{t.next}</button><button type="button" className="secondary" onClick={restart}>{t.restart}</button></div>
- {mode==='learn'&&<details><summary>{t.all}</summary><ul>{words.map(([w,tr],i)=><li key={i}><button type="button" className="secondary" onClick={()=>speak(w)}>▶</button> <strong>{w}</strong> — {tr}</li>)}</ul></details>}
+ {mode==='learn'&&<details><summary>{t.all}</summary><ul>{words.map(([w,tr],i)=><li key={i}><button type="button" className="secondary" aria-label={(speak.label?.(w,t.listen) ?? t.listen)+": "+w} onClick={()=>speak(w)}>{speak.symbol?.(w) ?? "▶"}</button> <strong>{w}</strong> — {tr}</li>)}</ul></details>}
  </section>;
 }
