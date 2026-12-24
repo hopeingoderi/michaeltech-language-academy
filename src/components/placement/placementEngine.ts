@@ -1,7 +1,10 @@
-import { bank, LEVELS, type Level, type PlacementCourse, type Skill } from './placementBank';
+import { bank, LEVELS, type Level, type PlacementCourse, type Question, type Skill } from './placementBank';
 
 export const PLACEMENT_VERSION = 'pilot-1';
-export const QUESTIONS_PER_STAGE = 6;
+// Keep the pilot-1 score contract: two items in each of three skills.
+export const STAGE_SKILLS = ['grammar', 'vocabulary', 'reading'] as const satisfies readonly Skill[];
+export const QUESTIONS_PER_SKILL = 2;
+export const QUESTIONS_PER_STAGE = STAGE_SKILLS.length * QUESTIONS_PER_SKILL;
 export const PASS_THRESHOLD = 5;
 export type StageScore = { level: Level; correct: number };
 export type PreparedQuestion = { skill: Skill; prompt: string; options: string[]; correct: number };
@@ -15,20 +18,54 @@ export type PlacementResult = {
   completion: 'automatic' | 'early';
 };
 
-function shuffle<T>(values: readonly T[]): T[] {
+function shuffle<T>(values: readonly T[], random: () => number): T[] {
   const result = [...values];
   for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
 }
 
-export function prepareStage(course: PlacementCourse, level: Level): PreparedQuestion[] {
-  return shuffle(bank[course][level]).map(([skill, prompt, options, correct]) => {
-    const order = shuffle(options.map((_, i) => i));
+// Validate developer-authored pools before sampling. A short or malformed pool
+// is a content error, not a reason to change the scoring denominator.
+export function validateQuestionPool(pool: readonly Question[]): void {
+  const counts: Record<Skill, number> = { grammar: 0, vocabulary: 0, reading: 0 };
+  const prompts = new Set<string>();
+  for (const item of pool) {
+    const [skill, prompt, options, correct] = item;
+    if (!STAGE_SKILLS.includes(skill) || typeof prompt !== 'string' || !prompt.trim()
+      || !Array.isArray(options) || options.length !== 4
+      || options.some(o => typeof o !== 'string' || !o.trim())
+      || new Set(options.map(o => o.trim())).size !== 4
+      || !Number.isInteger(correct) || correct < 0 || correct >= options.length) {
+      throw new Error('Invalid placement question');
+    }
+    const identity = prompt.trim().replace(/\s+/g, ' ');
+    if (prompts.has(identity)) throw new Error('Duplicate placement prompt: ' + prompt);
+    prompts.add(identity);
+    counts[skill]++;
+  }
+  for (const skill of STAGE_SKILLS) {
+    if (counts[skill] < QUESTIONS_PER_SKILL) throw new Error('Insufficient placement questions: ' + skill);
+  }
+}
+
+// Sample without replacement within each skill, then shuffle the six selected
+// questions and their options. The original pool is never mutated.
+export function prepareQuestionPool(pool: readonly Question[], random: () => number = Math.random): PreparedQuestion[] {
+  validateQuestionPool(pool);
+  const selected = STAGE_SKILLS.flatMap(skill =>
+    shuffle(pool.filter(question => question[0] === skill), random).slice(0, QUESTIONS_PER_SKILL)
+  );
+  return shuffle(selected, random).map(([skill, prompt, options, correct]) => {
+    const order = shuffle(options.map((_, i) => i), random);
     return { skill, prompt, options: order.map(i => options[i]), correct: order.indexOf(correct) };
   });
+}
+
+export function prepareStage(course: PlacementCourse, level: Level): PreparedQuestion[] {
+  return prepareQuestionPool(bank[course][level]);
 }
 
 export function passed(score: StageScore): boolean {
