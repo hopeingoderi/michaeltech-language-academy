@@ -2,6 +2,7 @@
 // Uses the project's TypeScript dependency; modern Node can also strip types
 // when running this test in a source-only workspace.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -42,8 +43,11 @@ try {
   assert.equal(QUESTIONS_PER_STAGE, 6);
   assert.equal(PASS_THRESHOLD, 5);
   const seeded = seed => () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 2 ** 32;
+    // Mix adjacent seeds so the first shuffle draw is not correlated.
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let value = Math.imul(seed ^ (seed >>> 15), seed | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 2 ** 32;
   };
 
   function checkStage(stage, pool) {
@@ -61,32 +65,74 @@ try {
     }
   }
 
+  // The original 108 questions remain the first six in each pool.
+  // This fingerprint detects any alteration (text, options, order or key).
+  const courses = ['de', 'en', 'fr'];
+  const legacyItems = courses.flatMap(course => LEVELS.flatMap(level => bank[course][level].slice(0, 6)));
+  assert.equal(legacyItems.length, 108);
+  assert.equal(createHash('sha256').update(JSON.stringify(legacyItems)).digest('hex'),
+    '6672b8f7f1d5be313ed27a7cad779aca1b6f9caf5849abc02e1000558ca7d6c1', 'Original pilot questions changed');
+  console.log('PASS: 108 legacy pilot items preserved exactly');
+
   let currentTotal = 0;
   let expandedTrials = 0;
-  for (const course of ['de', 'en', 'fr']) {
-    for (const level of LEVELS) {
+  for (const course of courses) {
+    const coursePrompts = new Set();
+    let courseTotal = 0;
+    for (const [levelIndex, level] of LEVELS.entries()) {
       const pool = bank[course][level];
       currentTotal += pool.length;
+      courseTotal += pool.length;
+      assert.equal(pool.length, 18, course + '/' + level + ' pool size');
+      for (const skill of STAGE_SKILLS) {
+        assert.equal(pool.filter(q => q[0] === skill).length, 6, course + '/' + level + '/' + skill);
+      }
+      for (const question of pool) {
+        const identity = question[1].trim().replace(/\s+/g, ' ').toLowerCase();
+        assert.ok(!coursePrompts.has(identity), 'Repeated prompt across levels: ' + question[1]);
+        coursePrompts.add(identity);
+      }
       validateQuestionPool(pool);
       checkStage(prepareStage(course, level), pool);
 
-      // Synthetic test-only variants prove the sampler works for larger pools.
-      // No synthetic questions are added to the real question bank.
-      const larger = pool.flatMap(q => [q, ...[1, 2].map(i => [q[0], q[1] + ' [fixture ' + i + ']', q[2], q[3]])]);
-      const before = JSON.stringify(larger);
+      const before = JSON.stringify(pool);
       const signatures = new Set();
+      const sampled = new Set();
       for (let seed = 1; seed <= 100; seed++) {
-        const stage = prepareQuestionPool(larger, seeded(seed));
-        checkStage(stage, larger);
+        const stage = prepareQuestionPool(pool, seeded(seed));
+        checkStage(stage, pool);
         signatures.add(stage.map(q => q.prompt).sort().join('|'));
+        for (const q of stage) sampled.add(q.prompt);
         expandedTrials++;
       }
       assert.ok(signatures.size > 1, 'Expanded pool must produce different question sets');
-      assert.equal(JSON.stringify(larger), before, 'Sampler must not mutate content');
+      assert.equal(sampled.size, pool.length, 'All items should appear across the seeded test runs');
+      assert.equal(JSON.stringify(pool), before, 'Sampler must not mutate content');
+
+      // Confirm both a pre-expansion six-item draft and a sampled new-stage
+      // draft retain original order, answer indexes and previous scores.
+      for (const [kind, questions] of [
+        ['legacy', pool.slice(0, 6).map(([skill, prompt, options, correct]) => ({
+          skill, prompt, options: [...options].reverse(), correct: 3 - correct,
+        }))],
+        ['expanded', prepareQuestionPool(pool, seeded(12345 + levelIndex))],
+      ]) {
+        const draft = {
+          version: PLACEMENT_VERSION, kind: 'active', course,
+          id: kind + '-' + course + '-' + level, stage: levelIndex,
+          questions, answers: [questions[0].correct], selected: -1,
+          scores: LEVELS.slice(0, levelIndex).map(level => ({ level, correct: 5 })),
+        };
+        assert.deepEqual(parseDraft(draft, course), draft);
+      }
     }
+    assert.equal(courseTotal, 108);
+    console.log('PASS: ' + course + ' contains 108 questions; 18 per level and 6 per skill');
   }
+  assert.equal(currentTotal, 324);
   console.log('PASS: All 18 language/level pools valid; ' + currentTotal + ' real questions');
-  console.log('PASS: ' + expandedTrials + ' expanded-pool trials, balanced selection, unique prompts, correct option mapping, variation and no mutation');
+  console.log('PASS: ' + expandedTrials + ' real expanded-pool trials, balanced selection, unique prompts, correct option mapping, full pool coverage, variation and no mutation');
+  console.log('PASS: Legacy and expanded paused drafts verified across all 18 pools');
 
   const source = bank.de.A1;
   assert.throws(() => validateQuestionPool(source.filter(q => q[0] !== 'grammar')), /Insufficient/);
@@ -100,7 +146,7 @@ try {
   for (const course of ['de', 'en', 'fr']) {
     // A saved V13.2.2 draft contains the actual items and option order.
     // Reconstruct its former shape with unchanged original question records.
-    const legacyQuestions = bank[course].B1.map(([skill, prompt, options, correct]) => ({
+    const legacyQuestions = bank[course].B1.slice(0, 6).map(([skill, prompt, options, correct]) => ({
       skill, prompt, options: [...options].reverse(), correct: 3 - correct,
     }));
     const legacy = { version: 'pilot-1', kind: 'active', course, id: 'legacy-' + course,
