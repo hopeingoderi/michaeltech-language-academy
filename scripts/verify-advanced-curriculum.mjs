@@ -10,16 +10,16 @@ const levels = ['B1','B2','C1','C2'];
 const ranges = { B1:[80,110], B2:[160,200], C1:[200,250], C2:[260,320] };
 const normalized = s => s.normalize('NFC').trim().toLocaleLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim();
 const words = s => s.trim().split(/\s+/).length;
-assert.equal(lessons.length,12);
-assert.equal(new Set(lessons.map(l=>l.id)).size,12);
+assert.equal(lessons.length,13);
+assert.equal(new Set(lessons.map(l=>l.id)).size,13);
 let questions=0, trials=0;
 const vocabSeen = new Set();
 for (const course of ['de','en','fr']) {
   for(const level of levels) {
     const matches=lessons.filter(l=>l.course===course&&l.level===level);
-    assert.equal(matches.length,1,`${course} ${level}`);
-    const [l]=matches;
-    assert.equal(l.id,`advanced-${level.toLowerCase()}-${course}-01`);
+    assert.equal(matches.length,course==='de'&&level==='B1'?2:1,`${course} ${level}`);
+    for (const [index,l] of matches.entries()) {
+    assert.equal(l.id,`advanced-${level.toLowerCase()}-${course}-${String(index+1).padStart(2,'0')}`);
     for(const key of ['title','theory','pronunciation','reading','speaking','writing','modelResponse']) assert.ok(l[key].trim(),l.id+' '+key);
     for(const [key,length] of [['objectives',3],['grammar',4],['vocabulary',6],['dialogue',4],['checklist',3],['exercises',12]]) assert.equal(l[key].length,length,l.id+' '+key);
     assert.deepEqual(l.dialogue.map(s=>s.slice(0,2)),['A:','B:','A:','B:']);
@@ -60,9 +60,10 @@ for (const course of ['de','en','fr']) {
     assert.equal(Math.ceil(l.exercises.length*.8),10);
   }
 }
-assert.equal(questions,144);
-assert.equal(vocabSeen.size,72);
-assert.equal(trials,1800);
+}
+assert.equal(questions,156);
+assert.equal(vocabSeen.size,78);
+assert.equal(trials,1950);
 // Default ordering of legacy two-choice exercises must be unchanged.
 const legacy=[['First','correct1','other1'],['Second','correct2','other2']];
 assert.deepEqual(makeExerciseOptions(legacy,'a1-de-01',false),[['other1','correct1'],['correct2','other2']]);
@@ -83,9 +84,9 @@ assert.match(engine,/shuffleChoices=false/);
 assert.match(engine,/Math\.ceil\(questions\.length\*\.8\)/);
 assert.match(engine,/setOptionOrder\(makeExerciseOptions/);
 // Structural verification is not a substitute for running the React application.
-console.log('PASS: 12 B1–C2 lessons across DE/EN/FR; 144 questions, 72 vocabulary cards, 36 objectives');
-console.log('PASS: 12 original reading passages, 12 complete model responses within the stated word ranges');
-console.log('PASS: 1,800 seeded shuffle trials; every correct answer position reached; no duplicate choices or mutation');
+console.log('PASS: 13 B1–C2 lessons across DE/EN/FR; 156 questions, 78 vocabulary cards, 39 objectives');
+console.log('PASS: 13 original reading passages, 13 complete model responses within the stated word ranges');
+console.log('PASS: 1,950 seeded shuffle trials; every correct answer position reached; no duplicate choices or mutation');
 console.log('PASS: legacy choice order unchanged; advanced completion threshold 10/12');
 console.log('PASS: catalogue, recommendation, viewer and progress source integration checks');
 console.log('ALL ADVANCED CURRICULUM STRUCTURAL TESTS PASSED');
