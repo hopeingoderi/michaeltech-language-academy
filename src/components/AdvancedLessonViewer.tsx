@@ -38,14 +38,14 @@ export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete}
     <section><h2>{t.dialogue}</h2><div className="mt-advanced-dialogue">{l.dialogue.map((s,i)=><p key={i}>{s}</p>)}</div><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button></section>
     <section><h2>{t.reading}</h2><p className="mt-advanced-reading">{l.reading}</p><button className="secondary" onClick={()=>speak(l.reading)}>{speak.label?.(l.reading,t.audio)}</button></section>
     {audioError&&<p role="alert">{t.audioError}</p>}
-    <ListeningMastery9 key={l.id} lesson={listeningLesson} level={l.level}/>
+    <ListeningMastery9 key={"listening:"+l.id} lesson={listeningLesson} level={l.level}/>
     <section><h2>{t.speaking}</h2><p>{l.speaking}</p></section>
     <section><h2>{t.writing}</h2><p>{l.writing}</p><textarea className="didactic-draft" rows={7} aria-label={t.writing} placeholder={t.draft} value={draft} onChange={e=>setDraft(e.target.value)}/>
       <p className="mt-advanced-caption">{t.practice}</p>
       <details><summary>{t.model}</summary><p>{l.modelResponse}</p><ul className="mt-advanced-checklist">{l.checklist.map((s,i)=><li key={s}><label><input type="checkbox" checked={!!reviewed[i]} onChange={e=>setReviewed(p=>({...p,[i]:e.target.checked}))}/>{s}</label></li>)}</ul></details>
     </section>
     <p className="didactic-instruction">{t.passInfo}</p>
-    <ExerciseEngine key={l.id} userId={userId} questions={l.exercises} course={l.course} id={l.id} onComplete={onComplete} labels={t} shuffleChoices/>
+    <ExerciseEngine key={"assessment:"+l.id} userId={userId} questions={l.exercises} course={l.course} id={l.id} onComplete={onComplete} labels={t} shuffleChoices/>
     <button className="secondary" onClick={onBack}>{t.back}</button>
   </article>;
 }
