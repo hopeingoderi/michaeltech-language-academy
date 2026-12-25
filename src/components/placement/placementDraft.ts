@@ -1,5 +1,5 @@
-import { bank, LEVELS, type PlacementCourse } from './placementBank';
-import { finishPlacement, finishEarlyPlacement, restorePlacement, passed, prepareStage, PLACEMENT_VERSION, QUESTIONS_PER_STAGE, type PlacementResult, type PreparedQuestion, type StageScore } from './placementEngine';
+import { bank, historicalBank, LEVELS, type PlacementCourse, type Question } from './placementBank';
+import { finishPlacement, finishEarlyPlacement, restorePlacement, passed, prepareStage, PLACEMENT_VERSION, QUESTIONS_PER_STAGE, QUESTIONS_PER_SKILL, STAGE_SKILLS, type PlacementResult, type PreparedQuestion, type StageScore } from './placementEngine';
 
 type DraftBase = {version: typeof PLACEMENT_VERSION; course: PlacementCourse; id: string};
 export type ActiveDraft = DraftBase & {
@@ -39,19 +39,29 @@ export function parseDraft(raw: unknown, course: PlacementCourse): PlacementDraf
   if (!Array.isArray(d.answers) || d.answers.length >= QUESTIONS_PER_STAGE || !d.answers.every(validChoice)) return null;
   if (d.selected !== null && !validChoice(d.selected)) return null;
   if (!Array.isArray(d.questions) || d.questions.length !== QUESTIONS_PER_STAGE) return null;
-  const originals = bank[course][LEVELS[d.stage]];
+  const level = LEVELS[d.stage];
+  // A stage is restored from one complete approved bank, not a mixture.
+  // Earlier stages have only scores; the next stage uses the current bank.
+  const questions = restoreQuestions(d.questions, bank[course][level])
+    ?? restoreQuestions(d.questions, historicalBank[course][level]);
+  if (!questions) return null;
+  return {...base,kind:'active',stage:d.stage,questions,answers:[...d.answers],selected:d.selected,scores};
+}
+function restoreQuestions(saved: PreparedQuestion[], originals: readonly Question[]): PreparedQuestion[] | null {
   const seen = new Set<number>();
   const questions: PreparedQuestion[] = [];
-  for (const q of d.questions) {
+  for (const q of saved) {
     if (!q || !Array.isArray(q.options) || q.options.length !== 4 || new Set(q.options).size !== 4) return null;
-    const index = originals.findIndex(([skill,prompt]) => skill === q.skill && prompt === q.prompt);
+    const index = originals.findIndex(([skill,prompt,options]) => skill === q.skill
+      && prompt === q.prompt && q.options.every(o => options.includes(o)));
     if (index < 0 || seen.has(index)) return null;
     const [skill,prompt,options,correct] = originals[index];
-    if (!q.options.every(o => options.includes(o))) return null;
     seen.add(index);
+    // Never trust the saved correct index; derive it from approved content.
     questions.push({skill,prompt,options:[...q.options],correct:q.options.indexOf(options[correct])});
   }
-  return {...base,kind:'active',stage:d.stage,questions,answers:[...d.answers],selected:d.selected,scores};
+  if (STAGE_SKILLS.some(skill => questions.filter(q => q.skill === skill).length !== QUESTIONS_PER_SKILL)) return null;
+  return questions;
 }
 export function newDraft(course: PlacementCourse): ActiveDraft {
   return {version:PLACEMENT_VERSION,course,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),

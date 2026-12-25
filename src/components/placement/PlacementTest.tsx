@@ -117,6 +117,10 @@ export default function PlacementTest({uiLanguage, initialCourse, accountId, pro
   const position = active?.answers.length ?? 0;
   const selected = active?.selected ?? null;
   const current = active?.questions[position];
+  // Longer B1–C2 reading items contain a passage and a separate question.
+  const readingParts = current?.skill === 'reading' ? current.prompt.split('\n\n') : [];
+  const readingPassage = readingParts.length === 2 ? readingParts[0] : null;
+  const questionText = readingPassage ? readingParts[1] : current?.prompt;
   const previous = phase === 'intro' ? profile.latest[course] : null;
   const stored = phase === 'intro' ? loadDraft(accountId,course) : null;
   const resultStatus = result ? resultState(profile,result) : null;
@@ -236,7 +240,8 @@ export default function PlacementTest({uiLanguage, initialCourse, accountId, pro
       <div className="mt-placement-levels" aria-label="A1 – C2">{LEVELS.map((l,i) => <span key={l} className={i < stage ? 'is-passed' : i === stage ? 'is-current' : ''}>{l}</span>)}</div>
       <progress className="mt-placement-progress" max={QUESTIONS_PER_STAGE} value={position} aria-label={t.question}/>
       <p className="mt-placement-mode">{t.skills[current.skill]}</p>
-      <h2 ref={heading} tabIndex={-1} lang={course} className="mt-placement-question">{current.prompt}</h2>
+      <h2 ref={heading} tabIndex={-1} lang={course} className="mt-placement-question">{questionText}</h2>
+      {readingPassage && <div className="mt-placement-reading-passage" lang={course}>{readingPassage}</div>}
       <form onSubmit={next}>
         <fieldset className="mt-placement-options" aria-labelledby="mt-placement-answer-label">
           <legend id="mt-placement-answer-label" className="mt-placement-sr">{t.question} {position + 1}</legend>

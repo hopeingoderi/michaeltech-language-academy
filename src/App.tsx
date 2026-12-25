@@ -1,35 +1,33 @@
 import { getCurrentUserId, loadLessonProgress, saveLessonProgress, resetLessonProgress } from "./lib/cloudSync";
 import { AccountControl, BrandGlobe, useAccountId } from "./auth/AuthGate";
-import { makeUtterance } from "./audio/voiceEngine";
+import { useLessonSpeech } from "./audio/useSpeechPlayback";
+import { speechPlayback } from "./audio/speechPlayback";
+import PlaybackControls from "./audio/PlaybackControls";
 import AudioSettings from "./audio/AudioSettings";
-import React, { useState, useEffect, useRef } from "react";
+import React, { lazy, useState, useEffect, useRef } from "react";
 import { copy, lessons, type Lang } from "./content";
 import "./style.css";
 import "./platformShell.css";
+import "./components/placement/placement.css";
 import { languages, levels, targets, names, topics, type Course } from './courses/catalog';
 import { extra } from './components/extra';
-import { foundation } from './courses/foundation';
-import { foundation2 } from './courses/foundation2';
-import { foundation3 } from "./courses/foundation3";
-import FoundationViewer from './components/FoundationViewer';
+import { foundationCatalog as allFoundation, advancedCatalog as advancedLessons } from './courses/lessonCatalog';
+import { foundationViews, advancedViews } from './components/lazyLessonViews';
+import LazyPageBoundary from './components/LazyPageBoundary';
 import { loadDraft } from './components/placement/placementDraft';
-import PlacementTest from './components/placement/PlacementTest';
 import type { Level } from './components/placement/placementBank';
 import { usePlacementProfile } from './components/placement/usePlacementProfile';
 import { PlacementRecommendation, PlacementSyncNotice, recommendationsCopy } from './components/placement/PlacementRecommendations';
 
-const allFoundation = [
-  ...foundation,
-  ...foundation2,
-  ...foundation3
-];
+const PlacementTest = lazy(()=>import('./components/placement/PlacementTest'));
 const activeLessons = lessons.filter(
   l => l.level !== 'A1'
 );
 
 const availableLessons = [
   ...activeLessons,
-  ...allFoundation
+  ...allFoundation,
+  ...advancedLessons
 ];
 function read<T>(key: string, fallback: T): T {
   try {
@@ -128,7 +126,10 @@ function App() {
   const [filter, setFilter] = useState('all');
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; save('mt-dark', dark); }, [dark]);
   useEffect(() => save('mt-goal', goal), [goal]);
+  const advancedLesson = advancedLessons.find(l=>l.id===page);
   const fullLesson = allFoundation.find(l=>l.id===page);
+  const AdvancedView = advancedLesson ? advancedViews[advancedLesson.course] : null;
+  const FoundationView = fullLesson ? foundationViews[fullLesson.source] : null;
   const lesson = lessons.find((l) => l.id === page);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -137,27 +138,16 @@ function App() {
 
   function go(p: string) {
     if (busySync.current) return;
+    speechPlayback.stop();
     setPage(p);
     setSelected(null);
     setAudio(false);
     window.scrollTo(0, 0);
   }
-  function speak() {
-    if (!lesson || !("speechSynthesis" in window)) {
-      setAudio(true);
-      return;
-    }
-    const audioCourse =
-      lesson.course === "fr" ? "fr" :
-      lesson.course === "en" ? "en" : "de";
-
-    const u = makeUtterance(lesson.phrase, audioCourse);
-    u.onerror = e => { if(e.error !== "canceled" && e.error !== "interrupted") setAudio(true); };
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  }
+  const audioCourse = lesson?.course === "fr" ? "fr" : lesson?.course === "en" ? "en" : "de";
+  const speak = useLessonSpeech(audioCourse, () => setAudio(true), () => setAudio(false), lang);
   function hasPlacementLevel(c: Course, level: Level) {
-    return level === 'A1' ? allFoundation.some(l => l.course === c) : activeLessons.some(l => l.course === c && l.level === level);
+    return level === 'A1' ? allFoundation.some(l => l.course === c) : (activeLessons.some(l => l.course === c && l.level === level) || advancedLessons.some(l => l.course === c && l.level === level));
   }
   function openRecommendedCourse(c: Course, level: Level) {
     setCourse(c);
@@ -196,7 +186,7 @@ function App() {
         const items = activeLessons.filter(
        l => l.course === course && l.level === level
       );
-        const full=level==='A1'?allFoundation.filter(l=>l.course===course):[];
+        const full=level==='A1'?allFoundation.filter(l=>l.course===course):advancedLessons.filter(l=>l.course===course&&l.level===level);
         return <article className="tile" key={level}><span className="flag">{level}</span><h2>{topics[course][i]}</h2><p>{targets[i]} · {e.planned} / {items.length+full.length} · {e.available}</p>
         <div className="lessonlist">{full.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>)}{items.length ? items.map(l=><button key={l.id} onClick={()=>go(l.id)}>{done.includes(l.id)?'✓ ':''}{l.title} →</button>):full.length?null:<p>{e.empty}</p>}</div></article>;
       })}</div></>;
@@ -310,7 +300,7 @@ function App() {
             </button>
           </>
         )}
-        {page === 'test' && <PlacementTest
+        {page === 'test' && <LazyPageBoundary key={`test:${accountId}:${course}`} language={lang} onBack={()=>go('home')}><PlacementTest
           uiLanguage={lang}
           initialCourse={course}
           accountId={accountId}
@@ -320,8 +310,15 @@ function App() {
           hasLevel={hasPlacementLevel}
           onOpenCourse={openRecommendedCourse}
           onExit={() => go('home')}
-        />}
-        {fullLesson && owner.current && (syncState === "ready" || syncState === "saving") && <FoundationViewer key={`${owner.current}:${fullLesson.id}`} userId={owner.current} lesson={fullLesson} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>}
+        /></LazyPageBoundary>}
+        {advancedLesson && AdvancedView && owner.current && (syncState === "ready" || syncState === "saving") &&
+          <LazyPageBoundary key={`${owner.current}:${advancedLesson.id}`} language={lang} onBack={()=>go("courses")}>
+            <AdvancedView userId={owner.current} lessonId={advancedLesson.id} onBack={()=>go("courses")} onComplete={()=>void changeProgress(advancedLesson.id)}/>
+          </LazyPageBoundary>}
+        {fullLesson && FoundationView && owner.current && (syncState === "ready" || syncState === "saving") &&
+          <LazyPageBoundary key={`${owner.current}:${fullLesson.id}`} language={lang} onBack={()=>go("courses")}>
+            <FoundationView userId={owner.current} lessonId={fullLesson.id} onBack={()=>go("courses")} onComplete={()=>void changeProgress(fullLesson.id)}/>
+          </LazyPageBoundary>}
         {lesson && (syncState === "ready" || syncState === "saving") && (
           <article className="lesson">
             <span className="level">
@@ -329,8 +326,8 @@ function App() {
             </span>
             <h1>{lesson.title}</h1>
             <blockquote lang={lesson.course}>{lesson.phrase}</blockquote>
-            <button className="secondary" onClick={speak}>
-              ▶ {t.listen}
+            <button className="secondary" onClick={()=>speak(lesson.phrase)}>
+              {speak.label?.(lesson.phrase,t.listen)}
             </button>
             {audio && <p role="status">{t.audio}</p>}
             <p>{lesson.explanation}</p>
@@ -371,6 +368,7 @@ function App() {
           </article>
         )}
       </main>
+      <PlaybackControls language={lang} />
       <footer className="mt-platform-footer">© 2026 MichaelTech Language Academy</footer>
     </>
   );

@@ -1,4 +1,4 @@
-import { makeUtterance } from "../audio/voiceEngine";
+import { useLessonSpeech } from "../audio/useSpeechPlayback";
 import ListeningMastery9 from "./ListeningMastery9";
 import VocabularyMastery8 from "./VocabularyMastery8";
 import SentenceBuilder6 from "./SentenceBuilder6";
@@ -113,19 +113,7 @@ export default function FoundationViewer({
   }[l.course];
   const tasks = taskContent(l);
   const [draft, setDraft] = useState("");
-  function speak(s: string) {
-    if (!("speechSynthesis" in window)) {
-      setAudio(labels.audioError);
-      return;
-    }
-    setAudio("");
-    const u = makeUtterance(s, l.course);
-    u.onerror = (event) => {
-      if (event.error !== "canceled" && event.error !== "interrupted") setAudio(labels.audioError);
-    };
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  }
+  const speak = useLessonSpeech(l.course, () => setAudio(labels.audioError), () => setAudio(""));
   return (
     <article className="lesson premium-lesson" lang={l.course}>
       <span className="level">A1 · {labels.lesson} {l.id.slice(-2)}</span>
@@ -150,14 +138,14 @@ export default function FoundationViewer({
         <p key={s}>{s}</p>
       ))}
       <button className="secondary" onClick={() => speak(l.dialogue.join(" "))}>
-        ▶ {labels.audio}
+        {speak.label?.(l.dialogue.join(" "), labels.audio)}
       </button>
       <p role="status">{audio}</p>
       <h2>{labels.pronunciation}</h2>
       <p>{l.pronunciation}</p>
       <h2>{labels.reading}</h2>
       <button className="secondary" onClick={() => speak(l.reading)}>
-        ▶ {labels.audio}
+        {speak.label?.(l.reading, labels.audio)}
       </button>
       <p>{l.reading}</p>
       <ListeningMastery9 key={l.id} lesson={l} />

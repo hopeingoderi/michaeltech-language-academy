@@ -1,3 +1,4 @@
+import type { SpeechAction } from '../../audio/useSpeechPlayback';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { type MemoryData } from './memoryStore';
 import { readMemorySnapshot, recordMemoryReview, synchronizeMemory } from './memorySync';
@@ -7,7 +8,7 @@ interface Props {
   userId: string;
   words: readonly (readonly [string, string])[];
   course: 'de' | 'en' | 'fr';
-  speak: (text: string) => void;
+  speak: SpeechAction;
 }
 
 const RATINGS: readonly Rating[] = [
@@ -396,7 +397,7 @@ export default function MemoryEngine({
               className="secondary"
               onClick={() => speak(current[0])}
             >
-              ▶ {t.audio}
+              {speak.label?.(current[0],t.audio) ?? ("▶ " + t.audio)}
             </button>
 
             <button

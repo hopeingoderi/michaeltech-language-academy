@@ -1,0 +1,17 @@
+.mt-advanced-head { margin: 1.4rem 0 1.6rem; }
+.mt-advanced-head h1 { margin: .8rem 0; line-height: 1.2; overflow-wrap: anywhere; }
+.mt-advanced-head p,.mt-advanced li,.mt-advanced-reading,.mt-advanced-dialogue p { line-height: 1.7; }
+.mt-advanced section { margin-block: 1.4rem; }
+.mt-advanced-notes { padding-inline-start: 1.3rem; }
+.mt-advanced-notes li { margin-block: .65rem; }
+.mt-advanced-words { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .8rem; margin-block: 1rem; }
+.mt-advanced-words > div { border: 1px solid currentColor; border-color: color-mix(in srgb,currentColor 22%,transparent); border-radius: .75rem; padding: .8rem; }
+.mt-advanced-words dt { font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.mt-advanced-words dd { margin: .5rem 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+.mt-advanced-reading { white-space: pre-line; }
+.mt-advanced-caption { font-size: .9rem; opacity: .85; }
+.mt-advanced-checklist { list-style: none; padding: 0; }
+.mt-advanced-checklist label { display: flex; align-items: baseline; gap: .6rem; }
+.mt-advanced-checklist input { width: auto; flex: none; }
+.mt-advanced details { margin-block: .9rem; }
+.mt-advanced details summary { cursor: pointer; font-weight: 600; }
