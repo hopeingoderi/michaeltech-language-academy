@@ -3,6 +3,7 @@ import { useLessonSpeech } from '../audio/useSpeechPlayback';
 import type { FoundationLesson } from '../courses/foundation';
 import type { AdvancedLesson } from '../courses/advanced/types';
 import AdvancedGrammarExcellence from './AdvancedGrammarExcellence';
+import AdvancedSentenceBuilder from './AdvancedSentenceBuilder';
 import ListeningMastery9 from './ListeningMastery9';
 import MemoryEngine from './learning/MemoryEngine';
 import Flashcards from './learning/Flashcards';
@@ -32,6 +33,7 @@ export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete}
     <section><h2>{t.goals}</h2><ul>{l.objectives.map(s=><li key={s}>{s}</li>)}</ul></section>
     <section><h2>{t.grammar}</h2><ul className="mt-advanced-notes">{l.grammar.map(s=><li key={s}>{s}</li>)}</ul></section>
     {l.id==='advanced-b1-de-02'&&<AdvancedGrammarExcellence key={"grammar:"+l.id}/>}
+    {l.id==='advanced-b1-de-02'&&<AdvancedSentenceBuilder key={"sentence:"+l.id}/>}
     <section><h2>{t.vocabulary}</h2>
       <dl className="mt-advanced-words">{l.vocabulary.map(([word,meaning])=><div key={word}><dt>{word} <button className="secondary" aria-label={speak.label?.(word,t.audio)+': '+word} onClick={()=>speak(word)}>{speak.symbol?.(word)}</button></dt><dd>{meaning}</dd></div>)}</dl>
       <Flashcards words={l.vocabulary} speak={speak} labels={t}/>
