@@ -37,3 +37,18 @@
 .mt-age .mt-age-grid article h3,.mt-age tbody th,.mt-age .mt-age-sentence span{color:inherit}
 @container(max-width:540px){.mt-age .mt-age-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.mt-age .mt-age-grid{grid-template-columns:1fr}.mt-age .mt-age-options{grid-template-columns:1fr}}
+
+/* Prominent entry point and accessible, full-width answer cards. */
+.mt-age .mt-age-jump{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;border-radius:.9rem;background:#174b91;color:#fff;text-decoration:none;margin:1rem 0;box-shadow:0 4px 12px #174b9125}
+.mt-age .mt-age-jump small{display:block;margin-top:.35rem;color:inherit}
+.mt-age .mt-age-jump:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+.mt-age .mt-age-training{scroll-margin-top:6rem;border:2px solid #527fc1;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin-top:2rem;background:color-mix(in srgb,#527fc1 6%,transparent)}
+.mt-age .mt-age-training-head{background:linear-gradient(120deg,#173b70,#31265e);color:white;border-radius:.8rem;padding:1rem;margin-bottom:1rem}
+.mt-age .mt-age-training-head h3,.mt-age .mt-age-training-head p{color:inherit;margin:.4rem 0}
+.mt-age .mt-age-training-head span{font-size:.75rem;letter-spacing:.09em;font-weight:700}
+.mt-age .mt-age-question{font-size:1.15rem;padding:1rem;border-radius:.7rem;background:color-mix(in srgb,currentColor 6%,transparent)}
+.mt-age .mt-age-options{grid-template-columns:1fr;gap:.65rem}
+.mt-age .mt-age-options button{display:grid;grid-template-columns:2rem minmax(0,1fr) 1.5rem;align-items:center;gap:.8rem;text-align:left;min-height:58px;padding:.7rem .9rem;border:1px solid currentColor;border-radius:.7rem}
+.mt-age .mt-age-options button:not(:disabled):hover{outline:2px solid #527fc1;outline-offset:1px}
+.mt-age .mt-choice-letter{display:grid;place-items:center;min-height:2rem;border:1px solid currentColor;border-radius:.45rem;font-weight:700}
+.mt-age .mt-choice-mark{text-align:center;font-weight:700}
