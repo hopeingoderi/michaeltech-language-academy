@@ -1,3 +1,4 @@
+import './learning/choice-group.css';
 import type { SpeechAction } from '../audio/useSpeechPlayback';
 import { useState } from 'react';
 import type { FoundationLesson } from '../courses/foundation';
@@ -50,7 +51,7 @@ function VocabularySession({lesson, speak}:{lesson:FoundationLesson; speak: Spee
  const showDialogue=dialogue.some(d=>matches(d.text));
  function move(i:number){setIndex(i);setRevealed(false);setChoice('');setChecked(false);}
  function restart(){setResults({});move(0);}
- function check(){if(!choice||checked)return;setChecked(true);setResults(old=>({...old,[index]:choice===translation}));}
+
  return <section className="vm7" aria-label={t.title}>
  <header className="vm7-head"><small>VOCABULARY MASTERY 7.1</small><h3>{t.title}</h3></header>
  <div className="vm7-actions"><button type="button" aria-pressed={mode==='learn'} onClick={()=>{setMode('learn');move(index);}}>{t.learn}</button><button type="button" aria-pressed={mode==='quiz'} onClick={()=>{setMode('quiz');move(index);}}>{t.quiz}</button></div>
@@ -63,7 +64,7 @@ function VocabularySession({lesson, speak}:{lesson:FoundationLesson; speak: Spee
  <div className="vm71-example-head"><span>{c.example} {String(i+1).padStart(2,'0')}</span><button type="button" onClick={()=>speak(s)}>{speak.label?.(s,t.listen) ?? ("▶ " + t.listen)}</button></div>
  <p>{highlight(s,word)}</p></article>) : <p>{c.empty}</p>}
  {showDialogue&&<div className="vm71-dialogue"><h4>{c.dialogue}</h4>{dialogue.map((d,i)=><div className="vm71-turn" key={i}><span className="vm71-avatar">{d.speaker?.slice(0,1)??String(i+1)}</span><div className="vm71-bubble"><small>{d.speaker??`${c.speaker} ${i+1}`}</small><p>{highlight(d.text,word)}</p><button type="button" onClick={()=>speak(d.text)}>{speak.label?.(d.text,t.listen) ?? ("▶ " + t.listen)}</button></div></div>)}</div>}
- </div></> : alternatives.length ? <><p>{t.prompt}</p><div className="vm7-options" role="group" aria-label={t.prompt}>{options.map(o=><button type="button" key={o} disabled={checked} aria-pressed={choice===o} onClick={()=>setChoice(o)}>{o}</button>)}</div><button type="button" disabled={!choice||checked} onClick={check}>{t.check}</button>{checked&&<p role="status" className={choice===translation?'vm7-good':'vm7-wrong'}>{choice===translation?t.correct:`${t.wrong} ${translation}`}</p>}</>:<p>{t.noQuiz}</p>}
+ </div></> : alternatives.length ? <><p>{t.prompt}</p><div className="mt-choice-group" role="group" aria-label={t.prompt}>{options.map((o,j)=><button type="button" key={o} className={checked&&o===translation?"option good":checked&&choice===o?"option bad":"option"} disabled={checked} aria-pressed={choice===o} onClick={()=>{setChoice(o);setChecked(true);setResults(old=>({...old,[index]:o===translation}));}}><span className="mt-choice-letter">{String.fromCharCode(65+j)}</span><span>{o}</span><span className="mt-choice-mark" aria-hidden="true">{checked&&o===translation?"✓":checked&&choice===o?"×":"○"}</span></button>)}</div>{checked&&<p role="status" className={choice===translation?'vm7-good':'vm7-wrong'}>{choice===translation?t.correct:`${t.wrong} ${translation}`}</p>}</>:<p>{t.noQuiz}</p>}
  </div><div className="vm7-actions"><button type="button" className="secondary" disabled={index===0} onClick={()=>move(index-1)}>{t.prev}</button><button type="button" className="secondary" disabled={index===words.length-1} onClick={()=>move(index+1)}>{t.next}</button><button type="button" className="secondary" onClick={restart}>{t.restart}</button></div>
  {mode==='learn'&&<details><summary>{t.all}</summary><ul>{words.map(([w,tr],i)=><li key={i}><button type="button" className="secondary" aria-label={(speak.label?.(w,t.listen) ?? t.listen)+": "+w} onClick={()=>speak(w)}>{speak.symbol?.(w) ?? "▶"}</button> <strong>{w}</strong> — {tr}</li>)}</ul></details>}
  </section>;

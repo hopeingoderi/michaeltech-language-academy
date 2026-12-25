@@ -30,21 +30,21 @@ export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete}
     <header className="mt-advanced-head">
       <span className="level">{l.level}</span><h1>{l.title}</h1><p>{l.theory}</p>
     </header>
-    <section><h2>{t.goals}</h2><ul>{l.objectives.map(s=><li key={s}>{s}</li>)}</ul></section>
-    <section><h2>{t.grammar}</h2><ul className="mt-advanced-notes">{l.grammar.map(s=><li key={s}>{s}</li>)}</ul></section>
+    <section className="mt-learning-panel"><h2>{t.goals}</h2><ul>{l.objectives.map(s=><li key={s}>{s}</li>)}</ul></section>
+    <section className="mt-learning-panel"><h2>{t.grammar}</h2><ul className="mt-advanced-notes">{l.grammar.map(s=><li key={s}>{s}</li>)}</ul></section>
     {l.id==='advanced-b1-de-02'&&<AdvancedGrammarExcellence key={"grammar:"+l.id}/>}
     {l.id==='advanced-b1-de-02'&&<AdvancedSentenceBuilder key={"sentence:"+l.id}/>}
-    <section><h2>{t.vocabulary}</h2>
+    <section className="mt-learning-panel"><h2>{t.vocabulary}</h2>
       <dl className="mt-advanced-words">{l.vocabulary.map(([word,meaning])=><div key={word}><dt>{word} <button className="secondary" aria-label={speak.label?.(word,t.audio)+': '+word} onClick={()=>speak(word)}>{speak.symbol?.(word)}</button></dt><dd>{meaning}</dd></div>)}</dl>
       <Flashcards words={l.vocabulary} speak={speak} labels={t}/>
       <MemoryEngine key={userId+':'+l.id} userId={userId} words={l.vocabulary} course={l.course} speak={speak}/>
     </section>
-    <section><h2>{t.dialogue}</h2><div className="mt-advanced-dialogue">{l.dialogue.map((s,i)=><p key={i}>{s}</p>)}</div><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button></section>
-    <section><h2>{t.reading}</h2><p className="mt-advanced-reading">{l.reading}</p><button className="secondary" onClick={()=>speak(l.reading)}>{speak.label?.(l.reading,t.audio)}</button></section>
+    <section className="mt-learning-panel"><h2>{t.dialogue}</h2><div className="mt-advanced-dialogue">{l.dialogue.map((s,i)=><p key={i}>{s}</p>)}</div><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button></section>
+    <section className="mt-learning-panel"><h2>{t.reading}</h2><p className="mt-advanced-reading">{l.reading}</p><button className="secondary" onClick={()=>speak(l.reading)}>{speak.label?.(l.reading,t.audio)}</button></section>
     {audioError&&<p role="alert">{t.audioError}</p>}
     <ListeningMastery9 key={"listening:"+l.id} lesson={listeningLesson} level={l.level}/>
-    <section><h2>{t.speaking}</h2><p>{l.speaking}</p></section>
-    <section><h2>{t.writing}</h2><p>{l.writing}</p><textarea className="didactic-draft" rows={7} aria-label={t.writing} placeholder={t.draft} value={draft} onChange={e=>setDraft(e.target.value)}/>
+    <section className="mt-learning-panel"><h2>{t.speaking}</h2><p>{l.speaking}</p></section>
+    <section className="mt-learning-panel"><h2>{t.writing}</h2><p>{l.writing}</p><textarea className="didactic-draft" rows={7} aria-label={t.writing} placeholder={t.draft} value={draft} onChange={e=>setDraft(e.target.value)}/>
       <p className="mt-advanced-caption">{t.practice}</p>
       <details><summary>{t.model}</summary><p>{l.modelResponse}</p><ul className="mt-advanced-checklist">{l.checklist.map((s,i)=><li key={s}><label><input type="checkbox" checked={!!reviewed[i]} onChange={e=>setReviewed(p=>({...p,[i]:e.target.checked}))}/>{s}</label></li>)}</ul></details>
     </section>

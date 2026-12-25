@@ -1,0 +1,17 @@
+/* Shared continuous answer rows, scoped to practice only. */
+.mt-choice-group.mt-choice-group{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--border,currentColor);border-radius:14px;overflow:hidden;margin:.75rem 0}
+.mt-choice-group.mt-choice-group > button.option,.mt-choice-group.mt-choice-group > button.secondary,.mt-choice-group.mt-choice-group > button{display:grid;grid-template-columns:2rem minmax(0,1fr) 1.5rem;align-items:center;gap:.75rem;text-align:left;width:100%;margin:0;border:0;border-radius:0;min-height:58px;padding:.8rem .9rem;white-space:normal;overflow-wrap:anywhere;box-shadow:none}
+.mt-choice-group.mt-choice-group > button+button{border-top:1px solid var(--border,#64748b)}
+.mt-choice-group.mt-choice-group > button:focus-visible{outline:3px solid #527fc1;outline-offset:-3px}
+.mt-choice-group.mt-choice-group > button:not(:disabled):hover{outline:2px solid #527fc1;outline-offset:-2px}
+.mt-choice-group.mt-choice-group > button:disabled{opacity:1;cursor:default}
+.mt-choice-group .mt-choice-letter{display:grid;place-items:center;min-height:2rem;border:1px solid currentColor;border-radius:.45rem;font-weight:700}
+.mt-choice-group .mt-choice-mark{text-align:center;font-weight:700}
+.mt-choice-group.mt-choice-group > button.good,.mt-choice-group.mt-choice-group > button.mt-age-correct{background:#14532d;color:white}
+.mt-choice-group.mt-choice-group > button.bad,.mt-choice-group.mt-choice-group > button.mt-age-wrong{background:#7f1d1d;color:white}
+.mt-choice-next{width:100%;min-height:48px;margin-top:.75rem;border-radius:.7rem}
+
+/* Override legacy advanced answer cards with the same continuous rows. */
+.mt-advanced .mt-exercise-question .mt-choice-group > button.option{margin:0;border:0;border-radius:0;box-shadow:none;padding:.8rem .9rem}
+.mt-advanced .mt-exercise-question .mt-choice-group > button.option+button.option{border-top:1px solid var(--border)}
+.mt-advanced .mt-exercise-question .mt-choice-group > button.option:focus-visible{outline-offset:-3px}

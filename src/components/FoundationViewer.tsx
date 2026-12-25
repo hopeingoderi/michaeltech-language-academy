@@ -120,10 +120,10 @@ export default function FoundationViewer({
       {Number(l.id.slice(-2)) > 8 && <h1>{l.title}</h1>}
       {Number(l.id.slice(-2)) > 8 && <><p className="lesson-intro">{l.theory}</p><section className="didactic-goals"><h2>{tasks.goalTitle}</h2><ul>{tasks.goals.map(g => <li key={g}>{g}</li>)}</ul></section></>}
       <h2>{labels.grammar}</h2>
-      <GrammarExcellence key={l.id} lesson={l} />
-      <SentenceBuilder6 key={l.id} course={l.course} speak={speak} />
+      <GrammarExcellence key={"GrammarExcellence:"+l.id} lesson={l} />
+      <SentenceBuilder6 key={"SentenceBuilder6:"+l.id} course={l.course} speak={speak} />
       <h2>{labels.vocabulary}</h2>
-      <VocabularyMastery8 key={l.id} lesson={l} speak={speak} />
+      <VocabularyMastery8 key={"VocabularyMastery8:"+l.id} lesson={l} speak={speak} />
       <Flashcards words={l.vocabulary} speak={speak} labels={labels} />
 
       <MemoryEngine
@@ -148,16 +148,16 @@ export default function FoundationViewer({
         {speak.label?.(l.reading, labels.audio)}
       </button>
       <p>{l.reading}</p>
-      <ListeningMastery9 key={l.id} lesson={l} />
+      <ListeningMastery9 key={"ListeningMastery9:"+l.id} lesson={l} />
       <h2>{labels.speaking}</h2>
       <p className="didactic-instruction">{tasks.speaking}</p>
       <ol>{tasks.prompts.map(q => <li key={q}>{q}</li>)}</ol>
       <details><summary>{tasks.example}</summary><p>{l.vocabulary.slice(0,3).map(v => v[0]).join(" ")}</p></details>
       <h2>{labels.writing}</h2>
       <p className="didactic-instruction">{tasks.writing}</p>
-      <textarea key={l.id} className="didactic-draft" rows={5} aria-label={labels.writing} placeholder={tasks.placeholder} value={draft} onChange={e => setDraft(e.target.value)} />
+      <textarea key={"textarea:"+l.id} className="didactic-draft" rows={5} aria-label={labels.writing} placeholder={tasks.placeholder} value={draft} onChange={e => setDraft(e.target.value)} />
       <ExerciseEngine
-        key={l.id}
+        key={"ExerciseEngine:"+l.id}
         userId={userId}
         questions={l.exercises}
         course={l.course}
