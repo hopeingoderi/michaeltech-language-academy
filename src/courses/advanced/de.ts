@@ -148,6 +148,152 @@ export const germanAdvanced: AdvancedLesson[] = [
     "modelResponse": "Guten Tag Frau Keller, leider kann ich am kommenden Dienstag nicht am Beratungsgespräch teilnehmen, weil ich kurzfristig eine Vertretung bei der Arbeit übernehmen muss. Es tut mir leid, dass ich den Termin so spät verschieben muss. Wäre Donnerstag um 14 Uhr möglich? Alternativ hätte ich am Freitagvormittag Zeit. Die benötigten Unterlagen kann ich Ihnen bereits am Mittwoch per E-Mail senden. Könnten Sie mir bitte kurz mitteilen, welcher Termin für Sie besser passt? Vielen Dank für Ihr Verständnis. Freundliche Grüsse, Nora"
   },
   {
+    "id": "advanced-b1-de-02",
+    "course": "de",
+    "level": "B1",
+    "title": "Berufliche Erfahrungen beschreiben",
+    "objectives": [
+      "Den eigenen beruflichen Werdegang in zeitlicher Reihenfolge schildern.",
+      "Mit seit, von … bis und nachdem über berufliche Stationen sprechen.",
+      "Aufgaben und Erfolge anhand konkreter Beispiele erklären."
+    ],
+    "grammar": [
+      "Seit bezeichnet einen Zeitraum, der bis heute dauert: „Seit drei Jahren arbeite ich im Verkauf.“ Im Deutschen steht hier das Präsens.",
+      "Von … bis bezeichnet einen begrenzten Zeitraum: „Von 2020 bis 2022 habe ich in einem Hotel gearbeitet.“",
+      "Nachdem verbindet zwei zeitlich aufeinanderfolgende Ereignisse: „Nachdem ich die Ausbildung abgeschlossen hatte, fand ich eine Stelle.“",
+      "Mit zuständig für + Akkusativ beschreibst du Aufgaben: „Ich bin für die Beratung zuständig.“ Mit sich kümmern um + Akkusativ: „Ich kümmere mich um die Bestellungen.“"
+    ],
+    "vocabulary": [
+      [
+        "der Werdegang",
+        "die Abfolge beruflicher oder schulischer Stationen"
+      ],
+      [
+        "die Berufserfahrung",
+        "Kenntnisse und Fähigkeiten aus bisheriger Arbeit"
+      ],
+      [
+        "eine Aufgabe übernehmen",
+        "die Verantwortung für eine Tätigkeit annehmen"
+      ],
+      [
+        "die Einarbeitung",
+        "die Zeit, in der man eine neue Tätigkeit kennenlernt"
+      ],
+      [
+        "selbstständig arbeiten",
+        "Aufgaben ohne ständige Anleitung erledigen"
+      ],
+      [
+        "eine Weiterbildung absolvieren",
+        "einen Kurs zur Erweiterung beruflicher Kenntnisse abschliessen"
+      ]
+    ],
+    "dialogue": [
+      "A: Können Sie uns etwas über Ihren beruflichen Werdegang erzählen?",
+      "B: Nach meiner Ausbildung habe ich zwei Jahre im Verkauf gearbeitet. Seit 2023 bin ich im Kundendienst tätig.",
+      "A: Welche Aufgaben übernehmen Sie dort?",
+      "B: Ich beantworte Kundenanfragen und arbeite neue Mitarbeitende ein. Letztes Jahr habe ich zudem eine Weiterbildung abgeschlossen."
+    ],
+    "checklist": [
+      "Ich habe mindestens zwei berufliche Stationen zeitlich eingeordnet.",
+      "Ich habe meine Aufgaben und einen konkreten Erfolg beschrieben.",
+      "Ich habe erklärt, welche Fähigkeiten ich für die neue Stelle mitbringe."
+    ],
+    "theory": "Ein beruflicher Werdegang wird verständlich, wenn du zuerst frühere Stationen nennst, dann deine aktuelle Tätigkeit erklärst und schliesslich ein konkretes Beispiel für deine Fähigkeiten gibst. Unterscheide abgeschlossene Tätigkeiten von Aufgaben, die du heute noch erledigst. Vermeide allgemeine Aussagen wie „Ich bin gut“ und beschreibe stattdessen, was du tatsächlich getan hast.",
+    "pronunciation": "Betone die erste Silbe von Werdegang und die zweite Silbe von Erfahrung. Mache nach Zeitangaben wie „Seit drei Jahren“ eine kurze natürliche Pause, wenn du deinen Werdegang mündlich vorstellst.",
+    "reading": "Lea hat nach der Schule eine Ausbildung im Detailhandel abgeschlossen. Von 2019 bis 2022 arbeitete sie in einem kleinen Geschäft. Dort beriet sie Kunden, kontrollierte Lieferungen und half bei der Planung der Warenbestände. Seit 2022 arbeitet sie im Kundendienst eines grösseren Unternehmens. Zu Beginn brauchte sie mehrere Wochen für die Einarbeitung. Heute beantwortet sie Anfragen selbstständig und unterstützt neue Mitarbeitende. Im vergangenen Jahr absolvierte sie eine Weiterbildung im Bereich Kommunikation. Danach schlug sie vor, häufige Kundenfragen in einer gemeinsamen Übersicht zu sammeln. Das Team nutzt diese Übersicht inzwischen täglich. Lea möchte sich nun für eine Stelle mit mehr Verantwortung bewerben. Besonders wichtig ist ihr, dass sie weiterhin mit Menschen arbeiten und ihre Kenntnisse erweitern kann.",
+    "speaking": "Stelle deinen beruflichen oder schulischen Werdegang in zwei Minuten vor. Nenne zwei Stationen, deine aktuellen Aufgaben, eine Herausforderung und einen konkreten Erfolg. Wenn du noch keine Berufserfahrung hast, verwende Beispiele aus Schule, Praktikum oder Freiwilligenarbeit.",
+    "writing": "Schreibe eine kurze berufliche Vorstellung für ein Bewerbungsgespräch (80–110 Wörter). Beschreibe frühere Stationen, aktuelle Aufgaben, einen Erfolg und deine Motivation für die neue Stelle.",
+    "modelResponse": "Nach meiner Ausbildung im Detailhandel habe ich zwei Jahre in einem kleinen Geschäft gearbeitet. Dort war ich für die Beratung und die Kontrolle der Lieferungen zuständig. Seit 2022 arbeite ich im Kundendienst. Ich beantworte täglich Anfragen und unterstütze neue Mitarbeitende bei der Einarbeitung. Letztes Jahr habe ich eine Weiterbildung in Kommunikation abgeschlossen. Anschliessend habe ich eine Übersicht mit häufigen Kundenfragen erstellt, die unser Team heute regelmässig nutzt. Ich arbeite gerne selbstständig und tausche mich mit meinen Kollegen aus. Nun möchte ich mehr Verantwortung übernehmen und meine beruflichen Kenntnisse weiterentwickeln.",
+    "exercises": [
+      [
+        "Welche Aussage beschreibt eine Tätigkeit, die bis heute dauert?",
+        "Seit 2022 arbeite ich im Kundendienst.",
+        "Bis 2022 arbeitete ich im Kundendienst.",
+        "2022 verliess ich den Kundendienst.",
+        "Von 2020 bis 2022 arbeitete ich im Kundendienst."
+      ],
+      [
+        "Welche Zeitangabe bezeichnet einen abgeschlossenen Zeitraum?",
+        "Von 2019 bis 2022",
+        "Seit 2019",
+        "Ab nächster Woche",
+        "Seit drei Monaten"
+      ],
+      [
+        "Welche Formulierung ist grammatisch richtig?",
+        "Ich bin für die Beratung zuständig.",
+        "Ich bin für der Beratung zuständig.",
+        "Ich bin für die Beratung zuständigen.",
+        "Ich bin die Beratung für zuständig."
+      ],
+      [
+        "Welcher Satz verwendet nachdem korrekt?",
+        "Nachdem ich die Ausbildung abgeschlossen hatte, fand ich eine Stelle.",
+        "Nachdem ich hatte die Ausbildung abgeschlossen, fand ich eine Stelle.",
+        "Nachdem ich die Ausbildung abgeschlossen hatte, ich fand eine Stelle.",
+        "Nachdem hatte ich die Ausbildung abgeschlossen, fand ich eine Stelle."
+      ],
+      [
+        "Was bedeutet Einarbeitung?",
+        "Eine neue Tätigkeit kennenlernen.",
+        "Eine Arbeitsstelle kündigen.",
+        "Eine Rechnung bezahlen.",
+        "Eine Ferienreise planen."
+      ],
+      [
+        "Was bedeutet selbstständig arbeiten in diesem Zusammenhang?",
+        "Aufgaben ohne ständige Anleitung erledigen.",
+        "Immer allein im Büro sitzen.",
+        "Keine Verantwortung übernehmen.",
+        "Ausschliesslich ein eigenes Unternehmen führen."
+      ],
+      [
+        "Welche Aussage nennt einen konkreten beruflichen Erfolg?",
+        "Ich habe eine Übersicht erstellt, die das Team täglich nutzt.",
+        "Ich bin bestimmt sehr gut.",
+        "Meine Arbeit ist irgendwie interessant.",
+        "Ich möchte vielleicht etwas Neues machen."
+      ],
+      [
+        "Welche Formulierung passt zu einem Bewerbungsgespräch?",
+        "Ich möchte meine Erfahrung im Kundendienst einbringen.",
+        "Die Stelle ist mir eigentlich egal.",
+        "Sie müssen mich sofort einstellen.",
+        "Über meine Aufgaben sage ich nichts."
+      ],
+      [
+        "Wo arbeitete Lea von 2019 bis 2022?",
+        "In einem kleinen Geschäft.",
+        "In einer Schule.",
+        "In einem Hotel.",
+        "In einem Krankenhaus."
+      ],
+      [
+        "Was machte Lea nach ihrer Weiterbildung?",
+        "Sie schlug eine Übersicht häufiger Kundenfragen vor.",
+        "Sie kündigte ihre Stelle.",
+        "Sie begann ihre Ausbildung im Detailhandel.",
+        "Sie wechselte in die Buchhaltung."
+      ],
+      [
+        "Welche Aufgabe übernimmt Lea heute zusätzlich zu Kundenanfragen?",
+        "Sie unterstützt neue Mitarbeitende.",
+        "Sie organisiert Geschäftsreisen.",
+        "Sie repariert technische Geräte.",
+        "Sie erstellt Lohnabrechnungen."
+      ],
+      [
+        "Warum möchte Lea eine neue Stelle?",
+        "Sie möchte mehr Verantwortung übernehmen.",
+        "Sie möchte nicht mehr mit Menschen arbeiten.",
+        "Sie möchte ihre Weiterbildung abbrechen.",
+        "Sie möchte weniger Kenntnisse erwerben."
+      ]
+    ]
+  },
+  {
     "id": "advanced-b2-de-01",
     "course": "de",
     "level": "B2",

@@ -1,0 +1,26 @@
+.mt-asb { --asb-border: #8492a655; margin-block: 1.5rem; }
+.mt-asb [data-role="nom"] { --case: #3b82f6; }
+.mt-asb [data-role="akk"] { --case: #ef4444; }
+.mt-asb [data-role="dat"] { --case: #22a06b; }
+.mt-asb [data-role="gen"] { --case: #a855f7; }
+.mt-asb [data-role="verb"] { --case: #64748b; }
+.mt-asb [data-role="other"] { --case: #d97706; }
+.mt-asb .mt-asb-kicker { font-size: .75rem; font-weight: 700; letter-spacing: .09em; }
+.mt-asb-legend,.mt-asb-actions,.mt-asb-top { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; }
+.mt-asb-top { justify-content:space-between; }
+.mt-asb-legend span { border-bottom:3px solid var(--case); padding:.3rem .5rem; font-size:.85rem; }
+.mt-asb-panel { border:1px solid var(--asb-border); border-radius:16px; padding:clamp(.75rem,3vw,1.4rem); }
+.mt-asb progress { width:100%; accent-color:#22a06b; margin-block:.8rem; }
+.mt-asb-work,.mt-asb-bank { display:flex; flex-wrap:wrap; gap:.6rem; padding:.8rem; border-radius:12px; margin-block:.8rem; }
+.mt-asb-work { border:1px dashed var(--asb-border); min-height:100px; align-items:center; }
+.mt-asb-bank { background:#8492a60c; }
+.mt-asb button[data-role] { color:inherit; background:color-mix(in srgb,var(--case) 10%,transparent); border:1px solid var(--asb-border); border-bottom:3px solid var(--case); border-radius:10px; padding:.65rem .8rem; text-align:left; white-space:normal; max-width:100%; }
+.mt-asb button[data-role] small { display:block; font-size:.75rem; font-weight:400; margin-top:.25rem; }
+.mt-asb-bank button:disabled { opacity:.35; }
+.mt-asb-work button:disabled { opacity:1; }
+.mt-asb-actions button,.mt-asb-feedback button,.mt-asb-panel>button { border:1px solid var(--asb-border); border-radius:9px; padding:.65rem 1rem; color:inherit; background:#8492a61a; }
+.mt-asb-actions button:first-child:not(:disabled),.mt-asb-feedback button { background:#2563eb; color:white; }
+.mt-asb button:focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.mt-asb-feedback { border-left:4px solid #ef4444; padding:.8rem; margin-top:1rem; background:#8492a610; border-radius:8px; }
+.mt-asb-feedback[data-correct="true"] { border-left-color:#22a06b; }
+@media(max-width:520px){.mt-asb-actions button{flex:1 1 100%;}.mt-asb-work,.mt-asb-bank{padding:.5rem;}}

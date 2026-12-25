@@ -83,6 +83,7 @@ export const foundationCatalog: FoundationCatalogEntry[] = [
 
 export const advancedCatalog: AdvancedCatalogEntry[] = [
   {"id":"advanced-b1-de-01","course":"de","title":"Einen Termin verschieben und eine Lösung finden","level":"B1"},
+  {"id":"advanced-b1-de-02","course":"de","title":"Berufliche Erfahrungen beschreiben","level":"B1"},
   {"id":"advanced-b2-de-01","course":"de","title":"Eine begründete Entscheidung zur hybriden Arbeit","level":"B2"},
   {"id":"advanced-c1-de-01","course":"de","title":"Daten einordnen und Empfehlungen formulieren","level":"C1"},
   {"id":"advanced-c2-de-01","course":"de","title":"Zwischen Verantwortung, Transparenz und Vertrauen","level":"C2"},

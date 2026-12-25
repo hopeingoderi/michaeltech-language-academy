@@ -1,0 +1,39 @@
+.mt-age .mt-age-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.mt-age .mt-age-grid article{border:1px solid currentColor;border-radius:.75rem;padding:1rem;min-width:0}
+.mt-age .mt-age-table{overflow-x:auto;margin:1rem 0}
+.mt-age table{width:100%;border-collapse:collapse;text-align:left}
+.mt-age th,.mt-age td{padding:.6rem;border-bottom:1px solid currentColor}
+.mt-age .mt-age-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.75rem 0}
+.mt-age button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.mt-age{--case-ink:inherit;container-type:inline-size}
+.mt-age .mt-age-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.mt-age .mt-case-0{--case-color:#2563eb;--case-ink:#2563eb}
+.mt-age .mt-case-1{--case-color:#dc2626;--case-ink:#dc2626}
+.mt-age .mt-case-2{--case-color:#15803d;--case-ink:#15803d}
+.mt-age .mt-case-3{--case-color:#9333ea;--case-ink:#9333ea}
+.mt-age .mt-age-grid article{border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-top:4px solid var(--case-color,currentColor);background:color-mix(in srgb,var(--case-color,currentColor) 7%,transparent);padding:1.15rem;overflow-wrap:anywhere}
+.mt-age .mt-age-grid article h3{color:var(--case-ink,inherit);margin-top:0}
+.mt-age .mt-age-hero{padding:1.4rem;border-radius:1rem;background:linear-gradient(120deg,#173b70,#31265e);color:#fff;margin-bottom:1rem}
+.mt-age .mt-age-hero span{font-size:.75rem;letter-spacing:.12em;font-weight:700}
+.mt-age .mt-age-hero h2{color:inherit;border:0;margin:.6rem 0}
+.mt-age .mt-age-hero p{margin:0;color:inherit}
+.mt-age table{min-width:420px;font-size:.94rem}
+.mt-age tbody tr{background:color-mix(in srgb,var(--case-color,currentColor) 7%,transparent)}
+.mt-age tbody th{border-left:4px solid var(--case-color,currentColor);color:var(--case-ink,inherit)}
+.mt-age th,.mt-age td{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.mt-age .mt-age-detail{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:.65rem;margin:.6rem 0;padding:.85rem}
+.mt-age summary{cursor:pointer;font-weight:700}
+.mt-age summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.mt-age .mt-age-sentence{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.mt-age .mt-age-sentence span{display:flex;flex-direction:column;gap:.25rem;padding:.7rem;border-radius:.6rem;border-bottom:3px solid var(--case-color,currentColor);background:color-mix(in srgb,var(--case-color,currentColor) 9%,transparent);color:var(--case-ink,inherit)}
+.mt-age .mt-age-sentence small{font-size:.75rem}
+.mt-age progress{width:100%;accent-color:#2563eb}
+.mt-age .mt-age-options button{min-height:44px;white-space:normal}
+.mt-age .mt-age-options .mt-age-correct{border:2px solid #16a34a;background:#14532d;color:white;opacity:1}
+.mt-age .mt-age-options .mt-age-wrong{border:2px solid #ef4444;background:#7f1d1d;color:white;opacity:1}
+@media(prefers-color-scheme:dark){.mt-age .mt-case-0{--case-ink:#93c5fd}.mt-age .mt-case-1{--case-ink:#fca5a5}.mt-age .mt-case-2{--case-ink:#86efac}.mt-age .mt-case-3{--case-ink:#d8b4fe}}
+/* Case labels retain readable text even when app theme differs from OS. */
+.mt-age .mt-age-grid article h3,.mt-age tbody th,.mt-age .mt-age-sentence span{color:inherit}
+@container(max-width:540px){.mt-age .mt-age-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.mt-age .mt-age-grid{grid-template-columns:1fr}.mt-age .mt-age-options{grid-template-columns:1fr}}
