@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import type {Course} from '../courses/catalog';
 import './teaching.css';
 
@@ -43,5 +44,10 @@ export function TeachingText({course:c,text,example=false}:{course:Course;text:s
  })}</>;
 }
 export function ColorKey({course}:{course:Course}){
- return <div className="teach-key">{keys[course].map((s,i)=><span key={s} className={'teach teach-'+i}>{s}</span>)}</div>;
+ const [enabled,setEnabled]=useState(false);
+ const label={de:'Farbhilfen',en:'Colour hints',fr:'Repères de couleur'}[course];
+ return <div className="teach-options">
+   <button type="button" role="switch" aria-checked={enabled} onClick={()=>setEnabled(v=>!v)}>{label}</button>
+   {enabled && <div className="teach-key">{keys[course].map((s,i)=><span key={s} className={'teach teach-'+i}>{s}</span>)}</div>}
+ </div>;
 }
