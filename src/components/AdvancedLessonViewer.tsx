@@ -1,3 +1,4 @@
+import {DebateGrammar,Meeting,Negotiate,Evidence,debateHints,DebateReview} from './Debate';
 import {CareerGrammar,CareerAudio,CareerReview,careerHints} from './Career';
 import {TeachingText, ColorKey} from './TeachingText';
 import {GuidedOverview,type LevelHelp} from './LessonOverview';
@@ -22,6 +23,7 @@ const copy = {
 };
 
 export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete,onPlacement,recommendation}:LevelHelp & {lesson:AdvancedLesson;userId:string;onBack:()=>void;onComplete:()=>void}) {
+  const debate=l.id==='advanced-b2-de-01';
   const career=l.id==="advanced-b1-de-02";
   const t=copy[l.course];
   const [draft,setDraft]=useState('');
@@ -35,7 +37,7 @@ export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete,
   return <article className="lesson premium-lesson mt-advanced academy-path" lang={l.course}>
     <button className="secondary" onClick={onBack}>{t.back}</button>
     <header className="ap-banner">
-      <div className="ap-kicker">{l.level}{career&&" · Lektion 02"}</div><h1>{l.title}</h1>
+      <div className="ap-kicker">{l.level}{career&&" · Lektion 02"}{debate&&" · Lektion 01"}</div><h1>{l.title}</h1>
     </header>
     {menu}
     {audioError&&<p role="alert">{t.audioError}</p>}
@@ -44,7 +46,7 @@ export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete,
         onPlacement={onPlacement} recommendation={recommendation}/>
     </div>
     <div hidden={step!==1}>
-    {career?<Tools course="de" names={['Erklärung','Fälle','Satzbau']}>
+    {debate?<DebateGrammar speak={speak}/>:career?<Tools course="de" names={['Erklärung','Fälle','Satzbau']}>
       <CareerGrammar speak={speak}/>
       <AdvancedGrammarExcellence key={"grammar:"+l.id}/>
       <AdvancedSentenceBuilder key={"sentence:"+l.id}/>
@@ -62,26 +64,26 @@ export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete,
     </div>
     <div hidden={step!==3}>
     <Tools course={l.course} kind="listen" names={career?['Interview','Übergabe','Lesen','Hörtraining']:undefined}>
-    {career?<CareerAudio lines={l.dialogue} speak={speak}/>:
+    {debate?<Meeting lines={l.dialogue} speak={speak}/>:career?<CareerAudio lines={l.dialogue} speak={speak}/>:
     <section className="mt-learning-panel"><h2>{t.dialogue}</h2><div className="mt-advanced-dialogue">{l.dialogue.map((s,i)=><p key={i}><Terms value={s} words={l.vocabulary}/></p>)}</div><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button></section>}
     {career&&<CareerAudio office lines={l.dialogue} speak={speak}/>}
-    <section className="mt-learning-panel"><h2>{t.reading}</h2><p className="mt-advanced-reading"><Terms value={l.reading} words={l.vocabulary}/></p><button className="secondary" onClick={()=>speak(l.reading)}>{speak.label?.(l.reading,t.audio)}</button></section>
+    <section className="mt-learning-panel"><h2>{t.reading}</h2>{debate&&<Evidence/>}<p className="mt-advanced-reading"><Terms value={l.reading} words={l.vocabulary}/></p><button className="secondary" onClick={()=>speak(l.reading)}>{speak.label?.(l.reading,t.audio)}</button></section>
     <ListeningMastery9 key={"listening:"+l.id} lesson={listeningLesson} level={l.level}/>
     </Tools>
     </div>
     <div hidden={step!==4}>
-    <section className="mt-learning-panel"><h2>{t.speaking}</h2><p>{l.speaking}</p>
+    <section className="mt-learning-panel"><h2>{t.speaking}</h2><p>{l.speaking}</p>{debate&&<><Negotiate/><Evidence/></>}
     {career&&<details><summary>So kannst du beginnen</summary><p>Als ich im Verkauf gearbeitet habe, …</p><p>Ich habe … vorgeschlagen, weil …</p><p>Obwohl …, haben wir …</p><p>Heute merke ich, dass …</p><p>{l.pronunciation}</p></details>}</section>
-    <section className="mt-learning-panel"><h2>{t.writing}</h2><p>{l.writing}</p><textarea className="didactic-draft" rows={7} aria-label={t.writing} placeholder={t.draft} value={draft} onChange={e=>{setDraft(e.target.value);if(career)setReviewed({})}}/>
-      {career&&<p>{draft.trim()?draft.trim().split(/\s+/).length:0} Wörter · Ziel 80–110</p>}
+    <section className="mt-learning-panel"><h2>{t.writing}</h2><p>{l.writing}</p><textarea className="didactic-draft" rows={7} aria-label={t.writing} placeholder={t.draft} value={draft} onChange={e=>{setDraft(e.target.value);if(career||debate)setReviewed({})}}/>
+      {(career||debate)&&<p>{draft.trim()?draft.trim().split(/\s+/).length:0} Wörter · Ziel {debate?"160–200":"80–110"}</p>}
       <p className="mt-advanced-caption">{t.practice}</p>
       <details><summary>{t.model}</summary><p style={{whiteSpace:"pre-line"}}>{l.modelResponse}</p><ul className="mt-advanced-checklist">{l.checklist.map((s,i)=><li key={s}><label><input type="checkbox" checked={!!reviewed[i]} onChange={e=>setReviewed(p=>({...p,[i]:e.target.checked}))}/>{s}</label></li>)}</ul></details>
     </section>
     </div>
     <div hidden={step!==5}>
     <p className="didactic-instruction">{t.passInfo}</p>
-    {career&&<details><summary>Zum Nachschlagen · Interview und Lesetext</summary><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button><p>{l.reading}</p></details>}
-    <ExerciseEngine hints={career?careerHints:undefined} review={career?missed=><CareerReview missed={missed}/>:undefined} key={"assessment:"+l.id} userId={userId} questions={l.exercises} course={l.course} id={l.id} onComplete={onComplete} labels={t} shuffleChoices/>
+    {(career||debate)&&<details><summary>Zum Nachschlagen · {debate?"Sitzung":"Interview"} und Lesetext</summary><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button><p>{l.reading}</p></details>}
+    <ExerciseEngine hints={debate?debateHints:career?careerHints:undefined} review={debate?missed=><DebateReview missed={missed}/>:career?missed=><CareerReview missed={missed}/>:undefined} key={"assessment:"+l.id} userId={userId} questions={l.exercises} course={l.course} id={l.id} onComplete={onComplete} labels={t} shuffleChoices/>
     </div>
     {footer}
     <button className="secondary" onClick={onBack}>{t.back}</button>

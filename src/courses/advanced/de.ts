@@ -401,14 +401,14 @@ export const germanAdvanced: AdvancedLesson[] = [
     "id": "advanced-b2-de-01",
     "course": "de",
     "level": "B2",
-    "title": "Eine begründete Entscheidung zur hybriden Arbeit",
+    "title": "Argumentieren und überzeugen",
     "objectives": [
-      "Argumente abwägen und einen praktikablen Kompromiss formulieren.",
-      "Konzessive, konditionale und konsekutive Strukturen einsetzen.",
-      "Einem Sachtext Aussagen, Bedingungen und Grenzen entnehmen."
+      "Du formulierst Bedingungen und widersprichst höflich.",
+      "Du unterscheidest eine Beobachtung von einer Vermutung.",
+      "Du schlägst einen Kompromiss mit messbaren Kriterien vor."
     ],
     "grammar": [
-      "Konzession: „Obwohl mobiles Arbeiten Vorteile bietet, braucht das Team gemeinsame Zeiten.“ Mit dennoch steht das Verb im Hauptsatz an zweiter Stelle.",
+      "Ein guter Einwand nimmt das Gegenargument ernst. Zwar spart das Team Fahrtzeit, doch spontane Rückfragen werden schwieriger.",
       "Bedingung: „Sofern die Erreichbarkeit gewährleistet ist, können wir flexibel arbeiten.“ Falls bezeichnet oft eine offene Möglichkeit.",
       "Konsequenz: „Zuständigkeiten müssen klar geregelt sein, sodass Anfragen nicht liegen bleiben.“",
       "Passiv mit Modalverb: „Die Regelung muss überprüft werden.“ Konjunktiv II für einen Vorschlag: „Ein Pilotversuch wäre sinnvoll.“"
@@ -437,18 +437,142 @@ export const germanAdvanced: AdvancedLesson[] = [
       [
         "die Auswertung",
         "die systematische Untersuchung von Ergebnissen"
+      ],
+      [
+        "die Kernzeit",
+        "Zeitraum, in dem alle erreichbar sein müssen"
+      ],
+      [
+        "die Präsenzpflicht",
+        "Vorgabe, am Arbeitsort anwesend zu sein"
+      ],
+      [
+        "die Mindestbesetzung",
+        "kleinste erforderliche Zahl an Mitarbeitenden"
+      ],
+      [
+        "der Dienstplan",
+        "Übersicht darüber, wer wann arbeitet"
+      ],
+      [
+        "die Bearbeitungszeit",
+        "Dauer vom Beginn bis zum Abschluss einer Aufgabe"
+      ],
+      [
+        "die Wartezeit",
+        "Dauer bis zur ersten Antwort oder Bedienung"
+      ],
+      [
+        "der Pilotversuch",
+        "zeitlich begrenzter Test vor einer endgültigen Entscheidung"
+      ],
+      [
+        "der Vergleichszeitraum",
+        "Zeitspanne, deren Werte als Bezugspunkt dienen"
+      ],
+      [
+        "die Kennzahl",
+        "Zahl, die einen Vorgang messbar macht"
+      ],
+      [
+        "der Mittelwert",
+        "Summe aller Werte geteilt durch ihre Anzahl"
+      ],
+      [
+        "der Anstieg",
+        "eine Zunahme im Vergleich zum früheren Wert"
+      ],
+      [
+        "der Einwand",
+        "Grund, der gegen einen Vorschlag spricht"
+      ],
+      [
+        "das Gegenargument",
+        "Begründung für die andere Position"
+      ],
+      [
+        "der Spielraum",
+        "Bereich, in dem man frei entscheiden kann"
+      ],
+      [
+        "das Zugeständnis",
+        "Punkt, bei dem man der anderen Seite entgegenkommt"
+      ],
+      [
+        "der Interessenkonflikt",
+        "Situation, in der sich unterschiedliche Ziele widersprechen"
+      ],
+      [
+        "die Alternative",
+        "andere Möglichkeit, ein Ziel zu erreichen"
+      ],
+      [
+        "einen Standpunkt vertreten",
+        "die eigene Ansicht erklären und begründen"
+      ],
+      [
+        "Bedenken äussern",
+        "auf mögliche Schwierigkeiten hinweisen"
+      ],
+      [
+        "einen Kompromiss schliessen",
+        "eine Lösung finden, bei der beide Seiten nachgeben"
+      ],
+      [
+        "eine Bedingung erfüllen",
+        "das tun, was für eine Vereinbarung nötig ist"
+      ],
+      [
+        "eine Behauptung belegen",
+        "eine Aussage mit Fakten stützen"
+      ],
+      [
+        "Vor- und Nachteile abwägen",
+        "positive und negative Folgen miteinander vergleichen"
+      ],
+      [
+        "etwas in Kauf nehmen",
+        "einen Nachteil bewusst akzeptieren"
+      ],
+      [
+        "etwas zur Diskussion stellen",
+        "andere einladen, einen Vorschlag zu prüfen"
+      ],
+      [
+        "etwas gewährleisten",
+        "sicherstellen, dass etwas funktioniert"
+      ],
+      [
+        "vertretbar",
+        "unter den gegebenen Umständen zu rechtfertigen"
+      ],
+      [
+        "ausschlaggebend",
+        "für die Entscheidung besonders wichtig"
+      ],
+      [
+        "unter Vorbehalt",
+        "mit der Möglichkeit, die Entscheidung zu ändern"
       ]
     ],
     "dialogue": [
-      "A: Ich würde gern zwei Tage pro Woche von zu Hause arbeiten. Die Konzentrationsphasen wären dadurch einfacher.",
-      "B: Das verstehe ich. Allerdings müssen wir die Anfragen unserer Kundschaft zuverlässig bearbeiten.",
-      "A: Sofern wir eine gemeinsame Kernzeit festlegen, sollte das funktionieren.",
-      "B: Dann schlage ich einen dreimonatigen Versuch vor, dessen Ergebnisse wir gemeinsam auswerten."
+      "A: Ich würde die zwei mobilen Tage beibehalten. Zu Hause kann ich schwierige Fälle in Ruhe lösen.",
+      "B: Das leuchtet mir ein. Allerdings warten unsere Kunden inzwischen länger auf die erste Antwort.",
+      "A: Stimmt. Wissen wir denn, ob das am Arbeitsort liegt?",
+      "B: Nein. Wir hatten auch mehr Anfragen. Vor allem montags war der Empfang oft knapp besetzt.",
+      "A: Wie wäre es, wenn wir montags drei statt zwei Personen vor Ort einplanen würden?",
+      "B: Dann müsste ich jeden Montag ins Büro kommen. Das fände ich auf Dauer unfair.",
+      "A: Wir könnten uns abwechseln. Wer montags im Büro ist, hätte bei der Wahl des zweiten mobilen Tages Vorrang.",
+      "B: Damit könnte ich leben, sofern der Plan zwei Wochen im Voraus feststeht.",
+      "A: Einverstanden. Die Kernzeit von neun bis fünfzehn Uhr bleibt für alle gleich.",
+      "B: Und woran erkennen wir, ob die neue Regel hilft?",
+      "A: Wir prüfen nach vier Wochen die Wartezeit und fragen das Team noch einmal nach seiner Zufriedenheit.",
+      "B: Gut. Dann halten wir die Regel vorerst schriftlich fest und entscheiden erst nach der Auswertung."
     ],
     "checklist": [
-      "Ich habe eine Position und einen ernsthaften Einwand dargestellt.",
-      "Ich habe mindestens zwei Bedingungen oder überprüfbare Kriterien formuliert.",
-      "Meine Konnektoren und Satzstrukturen zeigen logische Beziehungen."
+      "Ich unterscheide Wartezeit und Bearbeitungszeit und nenne Vergleichswerte.",
+      "Ich reagiere auf einen Einwand und vermeide unbelegte Aussagen über Ursachen.",
+      "Mein Vorschlag nennt eine Bedingung, einen Prüfzeitpunkt und zwei messbare Ziele."
     ],
     "exercises": [
       [
@@ -480,11 +604,11 @@ export const germanAdvanced: AdvancedLesson[] = [
         "Ein Zeitpunkt."
       ],
       [
-        "Was ist eine «Voraussetzung»?",
-        "Eine zu erfüllende Bedingung.",
-        "Ein bereits erwiesener Erfolg.",
-        "Eine zufällige Beobachtung.",
-        "Eine endgültige Ablehnung."
+        "Welche Formulierung nennt die Mindestbesetzung des ursprünglichen Versuchs?",
+        "Mindestens zwei Personen sind vor Ort.",
+        "Höchstens zwei Personen sind vor Ort.",
+        "Zwei Personen arbeiten immer zu Hause.",
+        "Alle sind im Büro."
       ],
       [
         "Welche Formulierung ist ein vorsichtiger Vorschlag?",
@@ -508,25 +632,25 @@ export const germanAdvanced: AdvancedLesson[] = [
         "Sowohl als auch ist jede Aussage wahr."
       ],
       [
-        "Welche Bedingung gilt für mobile Arbeitstage?",
-        "Mindestens zwei Personen bleiben vor Ort.",
-        "Alle arbeiten an denselben Tagen zu Hause.",
-        "Die Kernzeit wird abgeschafft.",
-        "Die Leitung arbeitet ausschliesslich mobil."
+        "Welcher Kompromiss wird in der Sitzung vorgeschlagen?",
+        "Montags sind drei Personen abwechselnd vor Ort.",
+        "Alle kommen jeden Montag.",
+        "Die Kernzeit entfällt.",
+        "Eine Person arbeitet immer am Empfang."
       ],
       [
-        "Warum wird ein wöchentlicher Austausch geplant?",
-        "Um die Abstimmung trotz verschiedener Arbeitsorte zu unterstützen.",
-        "Um die Kundschaft vom Versuch auszuschliessen.",
-        "Um die Dokumentation abzuschaffen.",
-        "Um alle Bearbeitungszeiten zu verlängern."
+        "Unter welcher Bedingung stimmt die zweite Person dem Plan zu?",
+        "Der Plan steht zwei Wochen vorher fest.",
+        "Die Wartezeit sinkt sofort.",
+        "Alle arbeiten am Freitag mobil.",
+        "Die Kernzeit endet um zwölf Uhr."
       ],
       [
-        "Wie soll eine mögliche Verlängerung der Bearbeitungszeiten bewertet werden?",
-        "Die Ursache soll zunächst geprüft werden.",
-        "Das Modell wird sofort dauerhaft eingeführt.",
-        "Sie beweist zwingend, dass mobiles Arbeiten ungeeignet ist.",
-        "Sie ist für die Auswertung grundsätzlich irrelevant."
+        "Welchen Schluss lassen die Daten zu?",
+        "Wartezeit und Zahl der Anfragen stiegen gleichzeitig.",
+        "Das Homeoffice hat die Wartezeit nachweislich erhöht.",
+        "Die Bearbeitungszeit stieg um zwei Minuten.",
+        "Die Zufriedenheit sank."
       ],
       [
         "Welche Grenze nennt die Leitung ausdrücklich?",
@@ -536,12 +660,12 @@ export const germanAdvanced: AdvancedLesson[] = [
         "Alle Aufgaben sind an jedem Arbeitsort identisch."
       ]
     ],
-    "theory": "Auf B2 soll eine Position nicht nur verständlich, sondern auch differenziert sein. Verbinde Gründe, Einschränkungen und Konsequenzen; unterscheide Behauptungen von begründeten Schlussfolgerungen.",
+    "theory": "Dein Supportteam testet zwei Tage Homeoffice pro Woche. Die Kundschaft wartet länger, aber das Team ist zufriedener. Soll der Versuch weitergehen? Du vertrittst deinen Vorschlag in einer Sitzung und schreibst danach eine Empfehlung.",
     "pronunciation": "Setze Satzakzente auf die Argumente und sprich Konnektoren wie „allerdings“ und „dennoch“ nicht übermässig stark; die Intonation soll den Gegensatz verdeutlichen.",
-    "reading": "Ein IT-Supportteam erprobt drei Monate lang ein hybrides Arbeitsmodell. Die Mitarbeitenden wählen zwei mobile Arbeitstage pro Woche, sofern mindestens zwei Personen vor Ort bleiben. Während der vereinbarten Kernzeit müssen alle erreichbar sein. Die Leitung erwartet, dass sich konzentrierte Aufgaben zu Hause leichter erledigen lassen. Einige Mitarbeitende befürchten jedoch, dass spontane Rückfragen schwieriger werden. Deshalb dokumentiert das Team wichtige Entscheidungen in einem gemeinsamen System und plant jede Woche einen Austausch. Am Ende des Versuchs werden Bearbeitungszeiten, Rückmeldungen der Kundschaft und die Zufriedenheit im Team verglichen. Falls die Bearbeitungszeiten steigen, soll zunächst untersucht werden, ob der neue Arbeitsort tatsächlich die Ursache ist. Die Leitung betont, dass ein positives Ergebnis nicht automatisch bedeutet, dass dieselbe Regelung für andere Abteilungen geeignet wäre. Ein endgültiger Entscheid fällt erst nach der Auswertung.",
-    "speaking": "Halte eine dreiminütige Stellungnahme: Nenne je zwei Vor- und Nachteile hybrider Arbeit, entkräfte einen Einwand fair und schlage eine überprüfbare Regelung vor.",
-    "writing": "Schreibe eine Stellungnahme (160–200 Wörter) an die Teamleitung zu einem hybriden Pilotversuch. Formuliere eine klare Position, eine Gegenposition, Bedingungen und zwei Kriterien für die Auswertung.",
-    "modelResponse": "Ein begrenzter Pilotversuch erscheint mir sinnvoll. Zwar ermöglicht mobiles Arbeiten längere Konzentrationsphasen, doch darf die schnelle Abstimmung im Team nicht darunter leiden. Voraussetzung wäre deshalb eine verbindliche Kernzeit, während der alle erreichbar sind. Ausserdem sollten wichtige Entscheidungen schriftlich festgehalten werden. Gegen das Modell spricht, dass neue Mitarbeitende möglicherweise weniger Unterstützung erhalten. Dieses Problem liesse sich durch feste gemeinsame Präsenztage abschwächen. Der Versuch sollte drei Monate dauern. Anschliessend wären sowohl die Bearbeitungszeiten als auch die Rückmeldungen der Kundschaft und des Teams zu vergleichen. Eine Verschlechterung einzelner Werte müsste genauer untersucht werden, bevor man sie auf den Arbeitsort zurückführt. So könnten wir eine Entscheidung treffen, die auf Beobachtungen statt auf Vermutungen beruht. Ein erfolgreiches Modell sollte jedoch nicht unverändert auf jede Abteilung übertragen werden. Die Aufgaben und Rahmenbedingungen unterscheiden sich, sodass gegebenenfalls Anpassungen notwendig sind. Ich würde daher zunächst einen zeitlich begrenzten Versuch empfehlen. Zudem könnten die Einarbeitung neuer Mitarbeitender und die Verteilung der Präsenzaufgaben gezielt beobachtet werden. So würde deutlich, ob einzelne Gruppen vom Modell unterschiedlich betroffen sind."
+    "reading": "Ein IT-Supportteam hat drei Monate lang ein hybrides Arbeitsmodell getestet. Alle durften an zwei Tagen pro Woche von zu Hause arbeiten, sofern mindestens zwei Personen vor Ort blieben. Während der Kernzeit von neun bis fünfzehn Uhr mussten alle erreichbar sein. Ein wöchentlicher Austausch sollte die Abstimmung erleichtern.\n\nIm fiktiven Fall liegen nun die Ergebnisse vor. In den drei Monaten vor dem Versuch gingen monatlich im Durchschnitt 800 Anfragen ein. Während des Versuchs waren es 960. Die mittlere Wartezeit bis zur ersten Antwort stieg von zehn auf zwölf Minuten. Die Bearbeitungszeit ab der ersten Antwort blieb dagegen bei 25 Minuten. Die Zufriedenheit im Team stieg auf einer Skala von eins bis fünf von 3,4 auf 4,1 Punkte.\n\nDie Leitung möchte zunächst prüfen, ob die höhere Zahl der Anfragen die längere Wartezeit erklärt. Die Zahlen allein zeigen nicht, welchen Anteil der Arbeitsort daran hat. Selbst ein Erfolg im Support liesse sich nicht ohne Weiteres auf andere Abteilungen übertragen.",
+    "speaking": "Vertrete in 90 Sekunden einen Standpunkt. Nenne eine Zahl, greife einen Einwand auf und biete ein Zugeständnis an. Erkläre, wann du deinen Vorschlag ändern würdest.",
+    "writing": "Schreibe der Teamleitung eine Stellungnahme mit 160–200 Wörtern. Vergleiche zwei Ergebnisse, nenne eine mögliche andere Ursache und berücksichtige einen Einwand. Formuliere eine Bedingung und zwei messbare Kriterien für die nächste Entscheidung.",
+    "modelResponse": "Ich empfehle, das hybride Modell vier Wochen lang mit einem geänderten Dienstplan fortzusetzen. Eine dauerhafte Einführung halte ich zum jetzigen Zeitpunkt für verfrüht.\n\nFür die Fortsetzung spricht, dass die Zufriedenheit im Team von 3,4 auf 4,1 Punkte gestiegen ist. Allerdings mussten unsere Kundinnen und Kunden im Durchschnitt zwölf statt zehn Minuten auf die erste Antwort warten. Gerade bei technischen Störungen können zwei Minuten einen Unterschied machen.\n\nEs wäre voreilig, diese Entwicklung allein dem Homeoffice zuzuschreiben. Gleichzeitig ist die Zahl der Anfragen von 800 auf 960 pro Monat gestiegen. Die eigentliche Bearbeitungszeit blieb unverändert.\n\nIch schlage deshalb vor, montags drei Personen vor Ort einzusetzen. Damit die zusätzliche Präsenzpflicht fair verteilt wird, sollten sich die Mitarbeitenden abwechseln. Der Dienstplan müsste jeweils zwei Wochen im Voraus veröffentlicht werden.\n\nNach vier Wochen würde ich das Modell nur dann beibehalten, wenn die durchschnittliche Wartezeit höchstens zehn Minuten beträgt und die Zufriedenheit bei mindestens vier Punkten liegt. Falls wir eines der Ziele verfehlen, sollten wir die Besetzung zu den besonders gefragten Zeiten erneut prüfen."
   },
   {
     "id": "advanced-c1-de-01",

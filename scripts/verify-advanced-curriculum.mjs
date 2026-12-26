@@ -21,9 +21,10 @@ for (const course of ['de','en','fr']) {
     for (const [index,l] of matches.entries()) {
     assert.equal(l.id,`advanced-${level.toLowerCase()}-${course}-${String(index+1).padStart(2,'0')}`);
     for(const key of ['title','theory','pronunciation','reading','speaking','writing','modelResponse']) assert.ok(l[key].trim(),l.id+' '+key);
+    const debate=l.id==='advanced-b2-de-01';
     const career=l.id==='advanced-b1-de-02';
-    for(const [key,length] of [['objectives',3],['grammar',4],['vocabulary',career?30:6],['dialogue',career?12:4],['checklist',3],['exercises',12]]) assert.equal(l[key].length,length,l.id+' '+key);
-    assert.deepEqual(l.dialogue.map(s=>s.slice(0,2)),Array.from({length:career?12:4},(_,i)=>i%2?'B:':'A:'));
+    for(const [key,length] of [['objectives',3],['grammar',4],['vocabulary',debate?35:career?30:6],['dialogue',(career||debate)?12:4],['checklist',3],['exercises',12]]) assert.equal(l[key].length,length,l.id+' '+key);
+    assert.deepEqual(l.dialogue.map(s=>s.slice(0,2)),Array.from({length:(career||debate)?12:4},(_,i)=>i%2?'B:':'A:'));
     assert.ok(words(l.reading)>=100,l.id+' reading length');
     const [lo,hi]=ranges[level];
     assert.ok(words(l.modelResponse)>=lo && words(l.modelResponse)<=hi,l.id+' model length');
@@ -63,7 +64,7 @@ for (const course of ['de','en','fr']) {
 }
 }
 assert.equal(questions,156);
-assert.equal(vocabSeen.size,102);
+assert.equal(vocabSeen.size,131);
 assert.equal(trials,1950);
 // Default ordering of legacy two-choice exercises must be unchanged.
 const legacy=[['First','correct1','other1'],['Second','correct2','other2']];
@@ -88,7 +89,7 @@ assert.match(engine,/shuffleChoices=false/);
 assert.match(engine,/Math\.ceil\(questions\.length\*\.8\)/);
 assert.match(engine,/setOptionOrder\(makeExerciseOptions/);
 // Structural verification is not a substitute for running the React application.
-console.log('PASS: 13 B1–C2 lessons across DE/EN/FR; 156 questions, 102 vocabulary cards, 39 objectives');
+console.log('PASS: 13 B1–C2 lessons across DE/EN/FR; 156 questions, 131 vocabulary cards, 39 objectives');
 console.log('PASS: 13 original reading passages, 13 complete model responses within the stated word ranges');
 console.log('PASS: 1,950 seeded shuffle trials; every correct answer position reached; no duplicate choices or mutation');
 console.log('PASS: legacy choice order unchanged; advanced completion threshold 10/12');
