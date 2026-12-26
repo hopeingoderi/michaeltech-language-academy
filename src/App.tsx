@@ -385,7 +385,7 @@ function App() {
         )}
       </main>
       <PlaybackControls language={lang} />
-      <footer className="mt-platform-footer"><AcademyInfo lang={lang}/>© 2026 MichaelTech Language Academy</footer>
+      <footer className="mt-platform-footer"><AcademyInfo course={course} lang={lang}/>© 2026 MichaelTech Language Academy</footer>
     </>
   );
 }

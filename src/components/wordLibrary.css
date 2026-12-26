@@ -1,0 +1,26 @@
+.academy-info dialog.wl-dialog{width:min(760px,96vw);max-height:92dvh;display:none}
+.academy-info dialog.wl-dialog[open]{display:flex;flex-direction:column}
+.wl-dialog .info-top{position:static}
+.word-library{min-height:0;display:flex;flex-direction:column;overflow:auto;font-size:1rem}
+.wl-controls,.wl-levels,.wl-bar,.word-library li,.wl-meanings{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.wl-controls{margin:.8rem 0;align-items:end}
+.wl-controls label{font-weight:600;font-size:.9rem;min-width:0}
+.wl-controls label:last-child{flex:1}
+.wl-controls :is(input,select){display:block;width:100%;min-width:0;font:inherit;font-weight:400;padding:.6rem;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-height:44px}
+.wl-levels{display:grid;grid-template-columns:repeat(7,1fr)}
+.word-library button{padding:.32rem .45rem;text-decoration:none;color:var(--accent);font-size:.94rem}
+.wl-levels button{border-color:var(--border);color:var(--text)}
+.wl-levels small{display:block;font-weight:400}
+.word-library .wl-levels button[aria-pressed=true]{background:#16384f;color:white;box-shadow:inset 0 -3px #eac786}
+.wl-bar{font-size:.9rem;flex-wrap:wrap;min-height:46px}
+.wl-bar input{width:1rem;height:1rem;vertical-align:middle}
+.word-library ul{list-style:none;margin:0;padding:0 8px 0 0;overflow:auto;min-height:120px;overscroll-behavior:contain;border-block:1px solid var(--border)}
+.word-library li{padding:.65rem 0;overflow-wrap:anywhere}
+.word-library li+li{border-top:1px solid var(--border)}
+.word-library li>button{flex:none}
+.word-library strong{font-size:1.13rem}
+.wl-meanings{justify-content:start;flex-wrap:wrap;gap:.1rem 1.3rem}
+.word-library :is(li small,.wl-meanings),.word-library>small{color:var(--muted)}
+.word-library li small{font-weight:650;font-size:.76rem}
+@media(max-width:560px){.wl-levels{grid-template-columns:repeat(4,1fr);gap:.25rem}.wl-levels button{padding:.1rem}.wl-controls label:first-child{width:40%}.wl-dialog .info-top h2{font-size:1.1rem}.wl-meanings{display:grid}.word-library li>button{font-size:.82rem}}
+@media(max-height:610px){.word-library,.word-library ul{display:block;overflow:visible}.academy-info dialog.wl-dialog[open]{display:block}}

@@ -1,8 +1,9 @@
-import {useRef,useState} from 'react';
+import {lazy,Suspense,useRef,useState} from 'react';
 import type {Course} from '../courses/catalog';
 import {speechPlayback} from '../audio/speechPlayback';
 import './academyInfo.css';
 
+const WordLibrary=lazy(()=>import('./WordLibrary'));
 const info={
  de:{
   labels:['Datenschutz','Nutzungsregeln','Hilfe und Lerntipps','Schliessen','Nach oben'],
@@ -50,7 +51,10 @@ const info={
     ['Pas de son ?','Vérifie le volume et les réglages audio. Choisis une voix pour la langue étudiée et relance la lecture.']]
   ]}
 };
-export function AcademyInfo({lang,compact=false}:{lang:Course;compact?:boolean}){
+export function AcademyInfo({lang,course="de",compact=false}:{lang:Course;course?:Course;compact?:boolean}){
+ const library=useRef<HTMLDialogElement>(null);
+ const [opened,open]=useState(false);
+ const title={de:'Wortschatz A1–C2',en:'Vocabulary A1–C2',fr:'Vocabulaire A1–C2'}[lang];
  const ref=useRef<HTMLDialogElement>(null);
  const [panel,set]=useState(0);
  const {labels,panels}=info[lang];
@@ -58,11 +62,16 @@ export function AcademyInfo({lang,compact=false}:{lang:Course;compact?:boolean})
   {labels.slice(0,compact?2:3).map((s,i)=><button key={s} type="button" aria-haspopup="dialog" onClick={()=>{
     speechPlayback.stop();set(i);ref.current?.showModal();ref.current?.scrollTo(0,0);
   }}>{s}</button>)}
+  {!compact && <button type="button" aria-haspopup="dialog" onClick={()=>{speechPlayback.stop();open(true);library.current?.showModal()}}>{title}</button>}
   {!compact && <button type="button" onClick={()=>{document.querySelector<HTMLElement>('.mt-header-brand')?.focus();window.scrollTo(0,0)}}>{labels[4]} ↑</button>}
   <dialog ref={ref} aria-labelledby="academy-info-title">
    <div className="info-top"><h2 id="academy-info-title">{labels[panel]}</h2>
     <button type="button" onClick={()=>ref.current?.close()}>{labels[3]} ×</button></div>
    {panels[panel].map(([title,body])=><section key={title}><h3>{title}</h3><p>{body}</p></section>)}
   </dialog>
+  {!compact && <dialog className="wl-dialog" ref={library} aria-labelledby="wl-title" onClose={()=>{speechPlayback.stop();open(false)}}>
+    <div className="info-top"><h2 id="wl-title">{title}</h2><button type="button" onClick={()=>library.current?.close()}>{labels[3]} ×</button></div>
+    {opened&&<Suspense fallback={<progress/>}><WordLibrary course={course} lang={lang}/></Suspense>}
+  </dialog>}
  </div>;
 }
