@@ -153,12 +153,12 @@ export const germanAdvanced: AdvancedLesson[] = [
     "level": "B1",
     "title": "Berufliche Erfahrungen beschreiben",
     "objectives": [
-      "Den eigenen beruflichen Werdegang in zeitlicher Reihenfolge schildern.",
-      "Mit seit, von … bis und nachdem über berufliche Stationen sprechen.",
-      "Aufgaben und Erfolge anhand konkreter Beispiele erklären."
+      "Du ordnest frühere Aufgaben und deine heutige Arbeit zeitlich ein.",
+      "Du verbindest Aussagen mit «als», «weil», «dass» und «obwohl».",
+      "Du schreibst nach dem Gespräch eine persönliche E-Mail mit einem Beispiel aus deiner Praxis."
     ],
     "grammar": [
-      "Seit bezeichnet einen Zeitraum, der bis heute dauert: „Seit drei Jahren arbeite ich im Verkauf.“ Im Deutschen steht hier das Präsens.",
+      "Was machst du heute noch? Seit 2022 arbeite ich im Kundendienst. Was ist abgeschlossen? Von 2019 bis 2022 habe ich im Verkauf gearbeitet.",
       "Von … bis bezeichnet einen begrenzten Zeitraum: „Von 2020 bis 2022 habe ich in einem Hotel gearbeitet.“",
       "Nachdem verbindet zwei zeitlich aufeinanderfolgende Ereignisse: „Nachdem ich die Ausbildung abgeschlossen hatte, fand ich eine Stelle.“",
       "Mit zuständig für + Akkusativ beschreibst du Aufgaben: „Ich bin für die Beratung zuständig.“ Mit sich kümmern um + Akkusativ: „Ich kümmere mich um die Bestellungen.“"
@@ -187,25 +187,129 @@ export const germanAdvanced: AdvancedLesson[] = [
       [
         "eine Weiterbildung absolvieren",
         "einen Kurs zur Erweiterung beruflicher Kenntnisse abschliessen"
+      ],
+      [
+        "die Stellenausschreibung",
+        "ein Text, in dem eine Firma eine freie Stelle beschreibt"
+      ],
+      [
+        "die Bewerbungsunterlagen",
+        "Dokumente wie Lebenslauf und Arbeitszeugnisse"
+      ],
+      [
+        "das Vorstellungsgespräch",
+        "ein Gespräch mit einem möglichen Arbeitgeber"
+      ],
+      [
+        "die Probezeit",
+        "erste Wochen oder Monate zum gegenseitigen Kennenlernen"
+      ],
+      [
+        "die Ansprechperson",
+        "Person, an die man sich mit Fragen wenden kann"
+      ],
+      [
+        "der Kundendienst",
+        "Abteilung, die Fragen und Probleme der Kundschaft klärt"
+      ],
+      [
+        "die Anfrage",
+        "eine Bitte um Auskunft"
+      ],
+      [
+        "die Rückfrage",
+        "eine weitere Frage, um etwas genauer zu verstehen"
+      ],
+      [
+        "die Lieferzeit",
+        "Zeit zwischen Bestellung und Lieferung"
+      ],
+      [
+        "die Verzögerung",
+        "etwas dauert länger als geplant"
+      ],
+      [
+        "die Übergabe",
+        "Informationen oder Aufgaben an die nächste Person weitergeben"
+      ],
+      [
+        "die Frist einhalten",
+        "etwas rechtzeitig erledigen"
+      ],
+      [
+        "für etwas zuständig sein",
+        "einen bestimmten Arbeitsbereich betreuen"
+      ],
+      [
+        "eine Schicht übernehmen",
+        "zu einer vereinbarten Zeit für jemanden arbeiten"
+      ],
+      [
+        "eine Übersicht erstellen",
+        "wichtige Informationen geordnet aufschreiben"
+      ],
+      [
+        "jemanden einarbeiten",
+        "einer neuen Person die Aufgaben zeigen"
+      ],
+      [
+        "eine Lösung vorschlagen",
+        "sagen, wie man ein Problem lösen könnte"
+      ],
+      [
+        "Rücksprache halten",
+        "etwas vor einer Entscheidung mit jemandem besprechen"
+      ],
+      [
+        "eine Zusage erhalten",
+        "eine positive Antwort bekommen"
+      ],
+      [
+        "eine Absage erhalten",
+        "erfahren, dass man die Stelle nicht bekommt"
+      ],
+      [
+        "die Teamleitung",
+        "Person oder Gruppe, die ein Team führt"
+      ],
+      [
+        "skeptisch",
+        "noch nicht überzeugt"
+      ],
+      [
+        "sorgfältig",
+        "genau und mit viel Aufmerksamkeit"
+      ],
+      [
+        "belastbar",
+        "auch unter Druck gut arbeiten können"
       ]
     ],
     "dialogue": [
-      "A: Können Sie uns etwas über Ihren beruflichen Werdegang erzählen?",
-      "B: Nach meiner Ausbildung habe ich zwei Jahre im Verkauf gearbeitet. Seit 2023 bin ich im Kundendienst tätig.",
-      "A: Welche Aufgaben übernehmen Sie dort?",
-      "B: Ich beantworte Kundenanfragen und arbeite neue Mitarbeitende ein. Letztes Jahr habe ich zudem eine Weiterbildung abgeschlossen."
+      "A: Frau Meier, können Sie uns kurz Ihren Werdegang beschreiben?",
+      "B: Gerne. Von 2019 bis 2022 habe ich im Verkauf gearbeitet. Seit 2022 bin ich im Kundendienst tätig.",
+      "A: Was fiel Ihnen am Anfang schwer?",
+      "B: Als ich neu im Team war, musste ich oft nachfragen, weil jedes Geschäft andere Lieferzeiten hatte.",
+      "A: Was haben Sie dann unternommen?",
+      "B: Nachdem ich eine Weiterbildung abgeschlossen hatte, habe ich die häufigsten Fragen gesammelt.",
+      "A: Wie haben Ihre Kolleginnen und Kollegen reagiert?",
+      "B: Zuerst waren einige skeptisch. Obwohl wir wenig Zeit hatten, haben wir die Übersicht zwei Wochen lang getestet.",
+      "A: Und was hat sich dadurch verändert?",
+      "B: Neue Mitarbeitende sagen, dass sie jetzt weniger Hilfe brauchen. Heute nutzen wir die Liste täglich.",
+      "A: Warum möchten Sie unser Team leiten?",
+      "B: Ich möchte mehr Verantwortung übernehmen und die Einarbeitung neuer Mitarbeitender verbessern."
     ],
     "checklist": [
-      "Ich habe mindestens zwei berufliche Stationen zeitlich eingeordnet.",
-      "Ich habe meine Aufgaben und einen konkreten Erfolg beschrieben.",
-      "Ich habe erklärt, welche Fähigkeiten ich für die neue Stelle mitbringe."
+      "Betreff, persönliche Anrede, Dank und Gruss sind vorhanden.",
+      "Ich nenne zwei Stationen, meine Handlung und das Ergebnis.",
+      "Im weil-Satz steht das konjugierte Verb am Ende. Ich biete eine Unterlage an."
     ],
-    "theory": "Ein beruflicher Werdegang wird verständlich, wenn du zuerst frühere Stationen nennst, dann deine aktuelle Tätigkeit erklärst und schliesslich ein konkretes Beispiel für deine Fähigkeiten gibst. Unterscheide abgeschlossene Tätigkeiten von Aufgaben, die du heute noch erledigst. Vermeide allgemeine Aussagen wie „Ich bin gut“ und beschreibe stattdessen, was du tatsächlich getan hast.",
+    "theory": "Du bewirbst dich als Teamleiterin oder Teamleiter im Kundendienst. Im Gespräch fragt Frau Keller nach einer schwierigen Situation. Du erklärst, was du getan hast und was sich dadurch verändert hat.",
     "pronunciation": "Betone die erste Silbe von Werdegang und die zweite Silbe von Erfahrung. Mache nach Zeitangaben wie „Seit drei Jahren“ eine kurze natürliche Pause, wenn du deinen Werdegang mündlich vorstellst.",
     "reading": "Lea hat nach der Schule eine Ausbildung im Detailhandel abgeschlossen. Von 2019 bis 2022 arbeitete sie in einem kleinen Geschäft. Dort beriet sie Kunden, kontrollierte Lieferungen und half bei der Planung der Warenbestände. Seit 2022 arbeitet sie im Kundendienst eines grösseren Unternehmens. Zu Beginn brauchte sie mehrere Wochen für die Einarbeitung. Heute beantwortet sie Anfragen selbstständig und unterstützt neue Mitarbeitende. Im vergangenen Jahr absolvierte sie eine Weiterbildung im Bereich Kommunikation. Danach schlug sie vor, häufige Kundenfragen in einer gemeinsamen Übersicht zu sammeln. Das Team nutzt diese Übersicht inzwischen täglich. Lea möchte sich nun für eine Stelle mit mehr Verantwortung bewerben. Besonders wichtig ist ihr, dass sie weiterhin mit Menschen arbeiten und ihre Kenntnisse erweitern kann.",
-    "speaking": "Stelle deinen beruflichen oder schulischen Werdegang in zwei Minuten vor. Nenne zwei Stationen, deine aktuellen Aufgaben, eine Herausforderung und einen konkreten Erfolg. Wenn du noch keine Berufserfahrung hast, verwende Beispiele aus Schule, Praktikum oder Freiwilligenarbeit.",
-    "writing": "Schreibe eine kurze berufliche Vorstellung für ein Bewerbungsgespräch (80–110 Wörter). Beschreibe frühere Stationen, aktuelle Aufgaben, einen Erfolg und deine Motivation für die neue Stelle.",
-    "modelResponse": "Nach meiner Ausbildung im Detailhandel habe ich zwei Jahre in einem kleinen Geschäft gearbeitet. Dort war ich für die Beratung und die Kontrolle der Lieferungen zuständig. Seit 2022 arbeite ich im Kundendienst. Ich beantworte täglich Anfragen und unterstütze neue Mitarbeitende bei der Einarbeitung. Letztes Jahr habe ich eine Weiterbildung in Kommunikation abgeschlossen. Anschliessend habe ich eine Übersicht mit häufigen Kundenfragen erstellt, die unser Team heute regelmässig nutzt. Ich arbeite gerne selbstständig und tausche mich mit meinen Kollegen aus. Nun möchte ich mehr Verantwortung übernehmen und meine beruflichen Kenntnisse weiterentwickeln.",
+    "speaking": "Antworte in 90 Sekunden auf die Frage «Wann haben Sie ein Problem im Team gelöst?» Beschreibe die Situation, deine Handlung und das Ergebnis. Verwende «als» und «weil». Du kannst auch vom Praktikum, von der Schule oder von Freiwilligenarbeit erzählen.",
+    "writing": "Schreibe Frau Keller nach dem Vorstellungsgespräch eine E-Mail mit 80–110 Wörtern. Bedanke dich, beschreibe zwei berufliche Stationen und nenne einen konkreten Erfolg. Begründe mit «weil», warum dich die Stelle interessiert. Biete an, eine Unterlage nachzureichen.",
+    "modelResponse": "Betreff: Unser Gespräch zur Teamleitung im Kundendienst\n\nSehr geehrte Frau Keller\n\nVielen Dank für das offene Gespräch am Dienstag. Besonders interessant fand ich Ihre Frage zur Einarbeitung.\n\nVon 2019 bis 2022 habe ich im Verkauf gearbeitet. Seit 2022 betreue ich Kundenanfragen. Als ich dort anfing, fehlte uns eine gemeinsame Liste der Lieferzeiten. Ich habe mit meinem Team eine Übersicht erstellt, die neue Mitarbeitende heute täglich nutzen.\n\nDie Stelle interessiert mich, weil ich meine Erfahrung in der Beratung weitergeben möchte. Gerne sende ich Ihnen auf Wunsch mein Weiterbildungszertifikat.\n\nFreundliche Grüsse\nLea Meier",
     "exercises": [
       [
         "Welche Aussage beschreibt eine Tätigkeit, die bis heute dauert?",
@@ -236,32 +340,32 @@ export const germanAdvanced: AdvancedLesson[] = [
         "Nachdem hatte ich die Ausbildung abgeschlossen, fand ich eine Stelle."
       ],
       [
-        "Was bedeutet Einarbeitung?",
-        "Eine neue Tätigkeit kennenlernen.",
-        "Eine Arbeitsstelle kündigen.",
-        "Eine Rechnung bezahlen.",
-        "Eine Ferienreise planen."
+        "Die Lieferzeiten waren unterschiedlich. Wie begründest du deine Rückfragen?",
+        "Ich fragte nach, weil die Lieferzeiten unterschiedlich waren.",
+        "Ich fragte nach, weil waren die Lieferzeiten unterschiedlich.",
+        "Ich fragte nach, obwohl die Lieferzeiten unterschiedlich waren.",
+        "Ich fragte nach, dass die Lieferzeiten unterschiedlich waren."
       ],
       [
-        "Was bedeutet selbstständig arbeiten in diesem Zusammenhang?",
-        "Aufgaben ohne ständige Anleitung erledigen.",
-        "Immer allein im Büro sitzen.",
-        "Keine Verantwortung übernehmen.",
-        "Ausschliesslich ein eigenes Unternehmen führen."
+        "Welche Form gibt eine Aussage richtig wieder?",
+        "Lea sagt, dass sie im Kundendienst arbeitet.",
+        "Lea sagt, dass arbeitet sie im Kundendienst.",
+        "Lea sagt, das sie im Kundendienst arbeitet.",
+        "Lea sagt, dass sie arbeitet im Kundendienst."
       ],
       [
-        "Welche Aussage nennt einen konkreten beruflichen Erfolg?",
-        "Ich habe eine Übersicht erstellt, die das Team täglich nutzt.",
-        "Ich bin bestimmt sehr gut.",
-        "Meine Arbeit ist irgendwie interessant.",
-        "Ich möchte vielleicht etwas Neues machen."
+        "Welcher Satz beschreibt den einmaligen Stellenwechsel im Jahr 2022?",
+        "Als ich 2022 die Stelle wechselte, war ich nervös.",
+        "Immer wenn ich die Stelle wechsle, bin ich nervös.",
+        "Seit 2022 bin ich nervös.",
+        "Wenn ich nächstes Jahr wechsle, bin ich nervös."
       ],
       [
-        "Welche Formulierung passt zu einem Bewerbungsgespräch?",
-        "Ich möchte meine Erfahrung im Kundendienst einbringen.",
-        "Die Stelle ist mir eigentlich egal.",
-        "Sie müssen mich sofort einstellen.",
-        "Über meine Aufgaben sage ich nichts."
+        "Wie zeigst du, dass der Test trotz Zeitmangel stattfand?",
+        "Obwohl wir wenig Zeit hatten, testeten wir die Liste.",
+        "Weil wir wenig Zeit hatten, testeten wir die Liste.",
+        "Obwohl wir hatten wenig Zeit, testeten wir die Liste.",
+        "Obwohl wir wenig Zeit hatten, wir testeten die Liste."
       ],
       [
         "Wo arbeitete Lea von 2019 bis 2022?",
@@ -278,18 +382,18 @@ export const germanAdvanced: AdvancedLesson[] = [
         "Sie wechselte in die Buchhaltung."
       ],
       [
-        "Welche Aufgabe übernimmt Lea heute zusätzlich zu Kundenanfragen?",
-        "Sie unterstützt neue Mitarbeitende.",
-        "Sie organisiert Geschäftsreisen.",
-        "Sie repariert technische Geräte.",
-        "Sie erstellt Lohnabrechnungen."
+        "Wie lange hat das Team die Übersicht laut Interview getestet?",
+        "Zwei Wochen.",
+        "Zwei Monate.",
+        "Drei Tage.",
+        "Ein Jahr."
       ],
       [
-        "Warum möchte Lea eine neue Stelle?",
-        "Sie möchte mehr Verantwortung übernehmen.",
-        "Sie möchte nicht mehr mit Menschen arbeiten.",
-        "Sie möchte ihre Weiterbildung abbrechen.",
-        "Sie möchte weniger Kenntnisse erwerben."
+        "Wie bietest du Frau Keller höflich eine Unterlage an?",
+        "Gerne sende ich Ihnen mein Zertifikat.",
+        "Hol dir das Zertifikat ab.",
+        "Schick mir dein Zertifikat.",
+        "Mein Zertifikat brauche ich selbst."
       ]
     ]
   },

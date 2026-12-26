@@ -25,3 +25,6 @@
 .mt-advanced .mt-exercise-question button.option:focus-visible{outline:3px solid #527fc1;outline-offset:3px}
 .mt-advanced .mt-choice-letter{display:grid;place-items:center;min-height:2rem;border:1px solid currentColor;border-radius:.45rem;font-weight:700}
 .mt-advanced .mt-choice-mark{text-align:center;font-weight:700}
+.academy-path .career-grammar .lp-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.academy-path .career-grammar .lp-index button{text-align:center;overflow-wrap:anywhere}
+@media(max-width:620px){.academy-path .career-grammar .lp-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
