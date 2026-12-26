@@ -6,6 +6,8 @@ import type { Course } from '../courses/catalog';
 
 type RouteProps = {
   lessonId:string;
+  onPlacement?:()=>void;
+  recommendation?:string;
   userId:string;
   onBack:()=>void;
   onComplete:()=>void;

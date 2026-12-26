@@ -10,7 +10,7 @@ import { germanAdvanced } from '../src/courses/advanced/de.ts';
 import { englishAdvanced } from '../src/courses/advanced/en.ts';
 import { frenchAdvanced } from '../src/courses/advanced/fr.ts';
 import { foundationCatalog, advancedCatalog } from '../src/courses/lessonCatalog.ts';
-import { lessons } from '../src/content.ts';
+import { createServer } from 'vite';
 
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const meta = l => ({id:l.id,course:l.course,title:l.title});
@@ -22,18 +22,26 @@ const expectedFoundation = [
 const expectedAdvanced = [...germanAdvanced,...englishAdvanced,...frenchAdvanced].map(l=>({...meta(l),level:l.level}));
 assert.deepEqual(foundationCatalog,expectedFoundation);
 assert.deepEqual(advancedCatalog,expectedAdvanced);
-const available = [...lessons.filter(l=>l.level!=='A1'),...foundationCatalog,...advancedCatalog];
+const server=await createServer({configFile:false,optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false},appType:'custom'});
+const available=[...foundationCatalog,...advancedCatalog];
+try {
+  const {a2Catalog}=await server.ssrLoadModule('/src/courses/a2Catalog.ts');
+  const {units}=await server.ssrLoadModule('/src/courses/pathways/catalog.ts');
+  available.push(...a2Catalog,...units);
+} finally {await server.close()}
+for(const id of ['de1','de2','de3','en2','en3']) assert.ok(available.some(l=>l.id===id),id);
 assert.equal(new Set(available.map(l=>l.id)).size,available.length);
 const counts = Object.fromEntries(['de','en','fr'].map(c=>[c,available.filter(l=>l.course===c).length]));
-assert.deepEqual(counts,{de:32,en:30,fr:28},'V13.5.0 B1.02 expected lesson counts');
-assert.equal(available.length,90);
+assert.deepEqual(counts,{de:324,en:324,fr:324},'A1–C2 expected lesson counts');
+assert.equal(available.length,972);
 const catalogCheck = execFileSync(process.execPath,[fileURLToPath(new URL('./generate-lesson-catalog.mjs',import.meta.url)),'--check'],{encoding:'utf8',windowsHide:true});
 assert.match(catalogCheck,/PASS/);
 const app=read('src/App.tsx');
 const routes=read('src/components/lazyLessonViews.tsx');
 const boundary=read('src/components/LazyPageBoundary.tsx');
 const requiredDynamic = [
-  'src/components/placement/PlacementTest.tsx',
+  'src/components/placement/PlacementTest.tsx','src/components/A2View.tsx','src/components/GrammarPath.tsx',
+  'src/courses/pathways/de.ts','src/courses/pathways/en.ts','src/courses/pathways/fr.ts',
   'src/components/FoundationViewer.tsx','src/components/AdvancedLessonViewer.tsx',
   'src/courses/foundation.ts','src/courses/foundation2.ts','src/courses/foundation3.ts',
   'src/courses/advanced/de.ts','src/courses/advanced/en.ts','src/courses/advanced/fr.ts'
@@ -55,7 +63,7 @@ assert.match(app,/changeProgress\(advancedLesson\.id\)/);
 assert.match(boundary,/getDerivedStateFromError/);
 assert.match(boundary,/<Suspense fallback=/);
 assert.match(boundary,/window\.location\.reload\(\)/);
-console.log('PASS: All 90 lesson catalog entries verified (DE 32 / EN 30 / FR 28)');
+console.log('PASS: All 972 lesson catalog entries verified (DE 324 / EN 324 / FR 324)');
 console.log('PASS: Lightweight catalog is current; route imports, route-level loading and recovery guards verified');
 console.log('PASS: Existing lesson completion callback connections preserved');
 
@@ -90,7 +98,7 @@ if(process.argv.includes('--build')) {
   const baseline=1118090;
   const kb=n=>(n/1000).toFixed(2)+' kB';
   const reduction=100*(1-startup.raw/baseline);
-  console.log('PASS: All 9 lesson/viewer/test source modules are separate deferred entries, outside the initial JS dependency graph');
+  console.log('PASS: All 14 lesson/viewer/test source modules are separate deferred entries, outside the initial JS dependency graph');
   console.log('Initial JS files: '+initialFiles.size+'; '+kb(startup.raw)+' raw / '+kb(startup.gzip)+' gzip');
   console.log('Total emitted JS: '+kb(total.raw)+' raw / '+kb(total.gzip)+' gzip (includes deferred modules)');
   console.log('Startup reduction vs. V13.4.0: '+reduction.toFixed(1)+'% (prior entry '+kb(baseline)+')');

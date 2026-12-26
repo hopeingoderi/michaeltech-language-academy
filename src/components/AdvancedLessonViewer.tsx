@@ -1,3 +1,7 @@
+import {TeachingText, ColorKey} from './TeachingText';
+import {GuidedOverview,type LevelHelp} from './LessonOverview';
+import { useLessonPath, Tools, Terms } from "./LessonPath";
+import AdvancedVocabularyMastery from './AdvancedVocabularyMastery';
 import { useState } from 'react';
 import { useLessonSpeech } from '../audio/useSpeechPlayback';
 import type { FoundationLesson } from '../courses/foundation';
@@ -16,40 +20,61 @@ const copy = {
   fr: {goals:'Objectifs d’apprentissage',grammar:'Grammaire et usages',vocabulary:'Vocabulaire en contexte',dialogue:'Dialogue',reading:'Compréhension écrite',speaking:'Expression orale',writing:'Expression écrite',model:'Texte modèle et autoévaluation',draft:'Rédige ton brouillon …',practice:'Les activités orales et écrites sont en autoformation. Le brouillon n’est ni enregistré ni évalué automatiquement.',passInfo:'Pour valider la leçon, obtiens au moins 80 % aux exercices notés.',audioError:'Audio indisponible',back:'Retour aux cours',cards:'Cartes mémoire',flip:'Retourner',next:'Suivant',prev:'Précédent',audio:'Écouter',exercises:'Exercices',check:'Vérifier',retry:'Réessayer',correct:'Correct',wrong:'Pas tout à fait',solution:'Solution',type:'Saisir la réponse',result:'Résultat',best:'Meilleur score',pass:'Réussi',fail:'Réessayez'}
 };
 
-export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete}:{lesson:AdvancedLesson;userId:string;onBack:()=>void;onComplete:()=>void}) {
+export default function AdvancedLessonViewer({lesson:l,userId,onBack,onComplete,onPlacement,recommendation}:LevelHelp & {lesson:AdvancedLesson;userId:string;onBack:()=>void;onComplete:()=>void}) {
   const t=copy[l.course];
   const [draft,setDraft]=useState('');
   const [audioError,setAudioError]=useState(false);
   const [reviewed,setReviewed]=useState<Record<number,boolean>>({});
   // The listening workshop consumes the same lesson text, not A1 fallback exercises.
   const listeningLesson:FoundationLesson={...l,exercises:l.exercises.map(([prompt,correct,distractor]):[string,string,string]=>[prompt,correct,distractor])};
+  const {step,menu,footer}=useLessonPath(l.course);
   const speak = useLessonSpeech(l.course, () => setAudioError(true), () => setAudioError(false));
   const dialogueText = l.dialogue.map(s=>s.replace(/^[AB]:\s*/, '')).join(' ');
-  return <article className="lesson premium-lesson mt-advanced" lang={l.course}>
+  return <article className="lesson premium-lesson mt-advanced academy-path" lang={l.course}>
     <button className="secondary" onClick={onBack}>{t.back}</button>
-    <header className="mt-advanced-head">
-      <span className="level">{l.level}</span><h1>{l.title}</h1><p>{l.theory}</p>
+    <header className="ap-banner">
+      <div className="ap-kicker">{l.level}</div><h1>{l.title}</h1>
     </header>
-    <section className="mt-learning-panel"><h2>{t.goals}</h2><ul>{l.objectives.map(s=><li key={s}>{s}</li>)}</ul></section>
-    <section className="mt-learning-panel"><h2>{t.grammar}</h2><ul className="mt-advanced-notes">{l.grammar.map(s=><li key={s}>{s}</li>)}</ul></section>
+    {menu}
+    {audioError&&<p role="alert">{t.audioError}</p>}
+    <div hidden={step!==0}>
+      <GuidedOverview lesson={listeningLesson} level={l.level} goals={l.objectives} speak={speak}
+        onPlacement={onPlacement} recommendation={recommendation}/>
+    </div>
+    <div hidden={step!==1}>
+    <section className="mt-learning-panel"><h2>{t.grammar}</h2><ColorKey course={l.course}/><ul className="mt-advanced-notes">{l.grammar.map(s=><li key={s}><TeachingText course={l.course} text={s}/></li>)}</ul></section>
     {l.id==='advanced-b1-de-02'&&<AdvancedGrammarExcellence key={"grammar:"+l.id}/>}
     {l.id==='advanced-b1-de-02'&&<AdvancedSentenceBuilder key={"sentence:"+l.id}/>}
+    </div>
+    <div hidden={step!==2}>
     <section className="mt-learning-panel"><h2>{t.vocabulary}</h2>
+      <Tools course={l.course} kind="advanced">
+      <AdvancedVocabularyMastery key={l.id} lesson={l} speak={speak}/>
       <dl className="mt-advanced-words">{l.vocabulary.map(([word,meaning])=><div key={word}><dt>{word} <button className="secondary" aria-label={speak.label?.(word,t.audio)+': '+word} onClick={()=>speak(word)}>{speak.symbol?.(word)}</button></dt><dd>{meaning}</dd></div>)}</dl>
-      <Flashcards words={l.vocabulary} speak={speak} labels={t}/>
+      <Flashcards course={l.course} level={l.level} context={[...l.dialogue,l.reading]} words={l.vocabulary} speak={speak} labels={t}/>
       <MemoryEngine key={userId+':'+l.id} userId={userId} words={l.vocabulary} course={l.course} speak={speak}/>
+      </Tools>
     </section>
-    <section className="mt-learning-panel"><h2>{t.dialogue}</h2><div className="mt-advanced-dialogue">{l.dialogue.map((s,i)=><p key={i}>{s}</p>)}</div><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button></section>
-    <section className="mt-learning-panel"><h2>{t.reading}</h2><p className="mt-advanced-reading">{l.reading}</p><button className="secondary" onClick={()=>speak(l.reading)}>{speak.label?.(l.reading,t.audio)}</button></section>
-    {audioError&&<p role="alert">{t.audioError}</p>}
+    </div>
+    <div hidden={step!==3}>
+    <Tools course={l.course} kind="listen">
+    <section className="mt-learning-panel"><h2>{t.dialogue}</h2><div className="mt-advanced-dialogue">{l.dialogue.map((s,i)=><p key={i}><Terms value={s} words={l.vocabulary}/></p>)}</div><button className="secondary" onClick={()=>speak(dialogueText)}>{speak.label?.(dialogueText,t.audio)}</button></section>
+    <section className="mt-learning-panel"><h2>{t.reading}</h2><p className="mt-advanced-reading"><Terms value={l.reading} words={l.vocabulary}/></p><button className="secondary" onClick={()=>speak(l.reading)}>{speak.label?.(l.reading,t.audio)}</button></section>
     <ListeningMastery9 key={"listening:"+l.id} lesson={listeningLesson} level={l.level}/>
+    </Tools>
+    </div>
+    <div hidden={step!==4}>
     <section className="mt-learning-panel"><h2>{t.speaking}</h2><p>{l.speaking}</p></section>
     <section className="mt-learning-panel"><h2>{t.writing}</h2><p>{l.writing}</p><textarea className="didactic-draft" rows={7} aria-label={t.writing} placeholder={t.draft} value={draft} onChange={e=>setDraft(e.target.value)}/>
       <p className="mt-advanced-caption">{t.practice}</p>
       <details><summary>{t.model}</summary><p>{l.modelResponse}</p><ul className="mt-advanced-checklist">{l.checklist.map((s,i)=><li key={s}><label><input type="checkbox" checked={!!reviewed[i]} onChange={e=>setReviewed(p=>({...p,[i]:e.target.checked}))}/>{s}</label></li>)}</ul></details>
     </section>
+    </div>
+    <div hidden={step!==5}>
     <p className="didactic-instruction">{t.passInfo}</p>
     <ExerciseEngine key={"assessment:"+l.id} userId={userId} questions={l.exercises} course={l.course} id={l.id} onComplete={onComplete} labels={t} shuffleChoices/>
+    </div>
+    {footer}
     <button className="secondary" onClick={onBack}>{t.back}</button>
   </article>;
 }

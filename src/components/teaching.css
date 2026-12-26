@@ -1,0 +1,12 @@
+.teach-key{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.teach-key span{font-size:.91rem}
+.teach-key .teach,mark.teach[class],.academy-path mark.teach[class]{font-weight:720;font-style:normal;padding:.03em .19em;border-radius:.27em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:var(--highlight);color:var(--foreground)}
+.teach-0{--highlight:#deecff;--foreground:#13477e}
+.teach-1{--highlight:#d4f6e9;--foreground:#03574a}
+.teach-2{--highlight:#eee5ff;--foreground:#5c3587}
+.teach-3{--highlight:#ffefc8;--foreground:#784401}
+.teach-key .teach{padding:.2em .45em}
+.gx4 .definition-title{display:inline-block;margin-bottom:.4rem;font-size:1.12em}
+.level-tip{margin:1.1rem 0;padding:1rem;background:var(--surface);border-left:4px solid #c3964b;border-radius:10px}
+.level-tip summary{font-weight:720;cursor:pointer}
+.grammar-path .level-tip b{background:transparent;color:inherit}

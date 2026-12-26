@@ -1,0 +1,9 @@
+.deck-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}
+.deck .deck-controls [aria-pressed=true]{background:#17374e;color:white}
+.deck progress{width:100%}
+.deck .deck-face{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1.5rem;width:100%;min-height:245px;padding:1.4rem;background:linear-gradient(115deg,#112c43,#195060);color:#fff;border:1px solid #a0844f;border-radius:20px;white-space:normal}
+.deck .deck-face[aria-pressed=true]{background:var(--soft);color:var(--text)}
+.deck-face strong{font-size:clamp(1.45rem,3vw,2.35rem);line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.deck-face small{font-size:1rem;font-weight:550}
+.deck summary{cursor:pointer;padding:.75rem}
+.deck-quiz input{display:block;width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);font:inherit;border-radius:10px;padding:.7em;margin:.5rem 0}

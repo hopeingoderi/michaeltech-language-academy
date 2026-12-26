@@ -1,0 +1,20 @@
+.academy-info,.home-practice>div{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.academy-info{justify-content:center;margin:.65rem auto;font-size:1rem}
+.academy-info button,.home-practice button{font:inherit;font-weight:650;min-height:44px;padding:.5em .8em;border-radius:10px}
+.academy-info button{background:transparent;border:1px solid transparent;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.academy-info button:hover{border-color:currentColor}
+.academy-info dialog{width:min(620px,92vw);max-height:82dvh;overflow:auto;padding:0 clamp(16px,4vw,30px) 22px;background:var(--surface,#fff);color:var(--text,#12283c);border:1px solid var(--border,#ccc);border-radius:18px;text-align:start;line-height:1.6;overscroll-behavior:contain}
+.academy-info dialog::backdrop{background:#061829ab}
+.academy-info .info-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;background:inherit;padding-block:.7rem;border-bottom:1px solid var(--border,#ccc)}
+.academy-info h2,.academy-info p{margin:0}
+.academy-info h3{margin:1em 0 .3em;font-size:1.1rem}
+.hero.academy-home{grid-template-columns:1.45fr 1fr;padding:clamp(20px,4vw,56px);background:linear-gradient(120deg,#10293f,#18465a)}
+.academy-home h1{font-size:clamp(2rem,4.1vw,3.4rem);text-wrap:balance}
+.academy-home .secondary{margin:6px 0 6px .55rem}
+.hero .home-practice{display:block;min-width:0;background:#ffffff0c;padding:clamp(15px,2vw,24px)}
+.home-practice h2{margin:0 0 .7rem;font-size:1.1rem;color:#f4d392}
+.home-practice blockquote{font-weight:700;font-size:clamp(1.18rem,2vw,1.55rem);margin:1.1rem 0 .35rem;line-height:1.35}
+.home-practice button{background:#10293f;color:white;border:1px solid #ffffff70;font-size:.92rem}
+.home-practice button[aria-pressed=true],.home-practice button:hover{color:#10293f;background:#f2d49b}
+.home-practice p{font-size:1rem;margin:0 0 1rem}
+@media(max-width:820px){.hero.academy-home{grid-template-columns:minmax(0,1fr);gap:1rem}.academy-home .secondary{margin-left:0}.academy-home .primary{margin-right:.5rem}}

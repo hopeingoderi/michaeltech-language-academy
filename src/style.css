@@ -560,3 +560,8 @@ html[data-theme="dark"] {--bg:#0b1120;--surface:#101a2c;--soft:#192235;--border:
 .mt-header-tools > .secondary { min-height:44px; }
 @media(max-width:1150px) { .mt-main-header { grid-template-columns:minmax(0,1fr) auto; } .mt-main-header > nav { grid-column:1/-1; grid-row:2; width:100%; } }
 @media(max-width:650px) { .mt-main-header { grid-template-columns:minmax(0,1fr); } .mt-main-header > nav { grid-row:3; justify-content:space-between; } .mt-header-tools { grid-row:2; } .mt-main-header .brand { justify-self:start; } }
+
+.course-topic {padding: .6rem 1rem; border: 1px solid #8194a966; border-radius: 14px; margin-block: .45rem; min-width: 0}
+.course-topic summary {cursor:pointer; font-weight:700; padding-block:.7rem; overflow-wrap:anywhere}
+.lessonlist .course-topic button {display:block; width:100%; margin-block:.45rem; text-align:start; white-space:normal}
+.course-topic mark {background:#ccf3e9; color:#034f47; padding:.1em .25em}

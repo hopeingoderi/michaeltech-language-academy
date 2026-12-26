@@ -74,7 +74,10 @@ const engine=readFileSync(new URL('../src/components/learning/ExerciseEngine.tsx
 assert.match(app,/\.\.\.advancedLessons/);
 assert.match(app,/advancedLessons\.find\(l=>l\.id===page\)/);
 assert.match(app,/advancedLessons\.some\(l => l\.course === c && l\.level === level\)/);
-assert.match(app,/advancedLessons\.filter\(l=>l\.course===course&&l\.level===level\)/);
+assert.match(app,/\.\.\.advancedLessons,\.\.\.units\]\.filter\(l=>l\.course===course\)/);
+const picker=readFileSync(new URL('../src/components/LevelMenu.tsx',import.meta.url),'utf8');
+assert.match(picker,/lessons\.filter\(row=>row\.level===l\)/);
+assert.match(picker,/open\(row\.id\)/);
 assert.match(app,/changeProgress\(advancedLesson\.id\)/);
 assert.match(app,/changeProgress\(fullLesson\.id\)/);
 assert.match(viewer,/level=\{l\.level\}/);

@@ -1,3 +1,6 @@
+import LessonOverview from "./LessonOverview";
+import { useLessonPath, Tools, Terms } from "./LessonPath";
+import { lessonLabels } from "./lessonLabels";
 import { useLessonSpeech } from "../audio/useSpeechPlayback";
 import ListeningMastery9 from "./ListeningMastery9";
 import VocabularyMastery8 from "./VocabularyMastery8";
@@ -11,120 +14,45 @@ import Flashcards from "./learning/Flashcards";
 import ExerciseEngine from "./learning/ExerciseEngine";
 import type { FoundationLesson } from "../courses/foundation";
 export default function FoundationViewer({
-  lesson: l,
+  lesson: l, onPlacement, recommendation,
   userId,
   onBack,
   onComplete,
 }: {
   lesson: FoundationLesson;
+  onPlacement?:()=>void;
+  recommendation?:string;
   userId: string;
   onBack: () => void;
   onComplete: () => void;
 }) {
   const [audio, setAudio] = useState("");
-  const labels = {
-    de: {
-      grammar: "Grammatik",
-      vocabulary: "Wortschatz",
-      dialogue: "Dialog",
-      pronunciation: "Aussprache",
-      reading: "Lesen und Hören",
-      speaking: "Sprechen",
-      writing: "Schreiben",
-      back: "Zurück zu den Kursen",
-      audioError: "Audio nicht verfügbar",
-      lesson: "Lektion",
-
-      cards: "Karteikarten",
-      flip: "Umdrehen",
-      next: "Weiter",
-      prev: "Zurück",
-      audio: "Anhören",
-      exercises: "Übungen",
-      check: "Prüfen",
-      retry: "Wiederholen",
-      correct: "Richtig",
-      wrong: "Noch nicht richtig",
-      solution: "Lösung",
-      type: "Antwort eingeben",
-      result: "Ergebnis",
-      best: "Bestleistung",
-      pass: "Bestanden",
-      fail: "Bitte wiederholen",
-    },
-    en: {
-      grammar: "Grammar",
-      vocabulary: "Vocabulary",
-      dialogue: "Dialogue",
-      pronunciation: "Pronunciation",
-      reading: "Reading and listening",
-      speaking: "Speaking",
-      writing: "Writing",
-      back: "Back to courses",
-      audioError: "Audio unavailable",
-      lesson: "Lesson",
-
-      cards: "Flashcards",
-      flip: "Flip card",
-      next: "Next",
-      prev: "Previous",
-      audio: "Listen",
-      exercises: "Exercises",
-      check: "Check",
-      retry: "Retry",
-      correct: "Correct",
-      wrong: "Not quite",
-      solution: "Solution",
-      type: "Enter answer",
-      result: "Result",
-      best: "Best score",
-      pass: "Passed",
-      fail: "Please retry",
-    },
-    fr: {
-      grammar: "Grammaire",
-      vocabulary: "Vocabulaire",
-      dialogue: "Dialogue",
-      pronunciation: "Prononciation",
-      reading: "Lecture et écoute",
-      speaking: "Expression orale",
-      writing: "Expression écrite",
-      back: "Retour aux cours",
-      audioError: "Audio indisponible",
-      lesson: "Leçon",
-
-      cards: "Cartes mémoire",
-      flip: "Retourner",
-      next: "Suivant",
-      prev: "Précédent",
-      audio: "Écouter",
-      exercises: "Exercices",
-      check: "Vérifier",
-      retry: "Réessayer",
-      correct: "Correct",
-      wrong: "Pas tout à fait",
-      solution: "Solution",
-      type: "Saisir la réponse",
-      result: "Résultat",
-      best: "Meilleur score",
-      pass: "Réussi",
-      fail: "Réessayez",
-    },
-  }[l.course];
+  const labels = lessonLabels(l.course);
   const tasks = taskContent(l);
   const [draft, setDraft] = useState("");
+  const {step,menu,footer}=useLessonPath(l.course);
   const speak = useLessonSpeech(l.course, () => setAudio(labels.audioError), () => setAudio(""));
   return (
-    <article className="lesson premium-lesson" lang={l.course}>
-      <span className="level">A1 · {labels.lesson} {l.id.slice(-2)}</span>
-      {Number(l.id.slice(-2)) > 8 && <h1>{l.title}</h1>}
-      {Number(l.id.slice(-2)) > 8 && <><p className="lesson-intro">{l.theory}</p><section className="didactic-goals"><h2>{tasks.goalTitle}</h2><ul>{tasks.goals.map(g => <li key={g}>{g}</li>)}</ul></section></>}
-      <h2>{labels.grammar}</h2>
+    <article className="lesson premium-lesson academy-path" lang={l.course}>
+      <header className="ap-banner">
+        <div className="ap-kicker">A1 · {labels.lesson} {l.id.slice(-2)}</div>
+        <h1>{l.title}</h1>
+      </header>
+      {menu}
+      <p role="status">{audio}</p>
+      <div hidden={step!==0}>
+        <LessonOverview onPlacement={onPlacement} recommendation={recommendation} lesson={l} prompts={tasks.prompts} speak={speak}/>
+      </div>
+      <div hidden={step!==1}>
+      <Tools course={l.course} kind="grammar">
       <GrammarExcellence key={"GrammarExcellence:"+l.id} lesson={l} />
       <SentenceBuilder6 key={"SentenceBuilder6:"+l.id} course={l.course} speak={speak} />
-      <h2>{labels.vocabulary}</h2>
+      </Tools>
+      </div>
+      <div hidden={step!==2}>
+      <Tools course={l.course} kind="foundation">
       <VocabularyMastery8 key={"VocabularyMastery8:"+l.id} lesson={l} speak={speak} />
-      <Flashcards words={l.vocabulary} speak={speak} labels={labels} />
+      <Flashcards course={l.course} level="A1" context={[...l.dialogue,l.reading]} words={l.vocabulary} speak={speak} labels={labels} />
 
       <MemoryEngine
         key={`${userId}:${l.id}`}
@@ -133,22 +61,32 @@ export default function FoundationViewer({
         course={l.course}
         speak={speak}
       />
+      </Tools>
+      </div>
+      <div hidden={step!==3}>
+      <Tools course={l.course} kind="listen">
+      <>
       <h2>{labels.dialogue}</h2>
       {l.dialogue.map((s) => (
-        <p key={s}>{s}</p>
+        <p key={s}><Terms value={s} words={l.vocabulary}/></p>
       ))}
       <button className="secondary" onClick={() => speak(l.dialogue.join(" "))}>
         {speak.label?.(l.dialogue.join(" "), labels.audio)}
       </button>
-      <p role="status">{audio}</p>
       <h2>{labels.pronunciation}</h2>
       <p>{l.pronunciation}</p>
+      </>
+      <>
       <h2>{labels.reading}</h2>
       <button className="secondary" onClick={() => speak(l.reading)}>
         {speak.label?.(l.reading, labels.audio)}
       </button>
-      <p>{l.reading}</p>
+      <p><Terms value={l.reading} words={l.vocabulary}/></p>
+      </>
       <ListeningMastery9 key={"ListeningMastery9:"+l.id} lesson={l} />
+      </Tools>
+      </div>
+      <div hidden={step!==4}>
       <h2>{labels.speaking}</h2>
       <p className="didactic-instruction">{tasks.speaking}</p>
       <ol>{tasks.prompts.map(q => <li key={q}>{q}</li>)}</ol>
@@ -156,6 +94,8 @@ export default function FoundationViewer({
       <h2>{labels.writing}</h2>
       <p className="didactic-instruction">{tasks.writing}</p>
       <textarea key={"textarea:"+l.id} className="didactic-draft" rows={5} aria-label={labels.writing} placeholder={tasks.placeholder} value={draft} onChange={e => setDraft(e.target.value)} />
+    </div>
+    <div hidden={step!==5}>
       <ExerciseEngine
         key={"ExerciseEngine:"+l.id}
         userId={userId}
@@ -165,7 +105,9 @@ export default function FoundationViewer({
         onComplete={onComplete}
         labels={labels}
       />
-      <button className="secondary" onClick={onBack}>
+      </div>
+    {footer}
+    <button className="secondary" onClick={onBack}>
         {labels.back}
       </button>
     </article>

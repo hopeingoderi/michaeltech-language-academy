@@ -1,3 +1,4 @@
+import {AcademyInfo} from '../components/AcademyInfo';
 import './auth.css';
 import './welcome.css';
 import React, { useEffect, useState, useRef } from 'react';
@@ -281,8 +282,8 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       {showWelcome && (
         <section className="mt-welcome-intro" aria-labelledby="mt-welcome-title">
           <WelcomeBrand />
-          <h1 id="mt-welcome-title">Dein Weg zu neuen Möglichkeiten.</h1>
-          <p className="mt-welcome-lead">Lerne Sprachen in deinem eigenen Tempo und erreiche Schritt für Schritt deine persönlichen Ziele.</p>
+          <h1 id="mt-welcome-title">Was möchtest du morgen sagen können?</h1>
+          <p className="mt-welcome-lead">Übe echte Gespräche für deinen Alltag und deinen Beruf. Höre zu, sprich mit und entdecke Schritt für Schritt die Grammatik dahinter.</p>
           <p className="mt-welcome-languages"><span lang="de">Deutsch</span><span aria-hidden="true">·</span><span lang="en">English</span><span aria-hidden="true">·</span><span lang="fr">Français</span></p>
           <ul className="mt-welcome-benefits">
             <li>Persönlicher Einstufungstest</li>
@@ -333,6 +334,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       </div>
     )}
     {(mode==='forgot' || mode==='resend') && <button type="button" className="auth-link" disabled={busy} onClick={()=>changeMode('login')}>Zurück zur Anmeldung</button>}
+        <AcademyInfo lang="de" compact/>
       </div>
     </div>
   </div>;

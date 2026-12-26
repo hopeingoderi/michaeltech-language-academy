@@ -1,0 +1,51 @@
+.academy-path{--lp-blue:#154889;--lp-sky:#e3eeff;--lp-teal:#07594d;--lp-mint:#d6f5ee;--lp-amber:#794409;--lp-honey:#ffefcb;overflow-wrap:anywhere}
+[data-theme=dark] .academy-path{--lp-blue:#cddeff;--lp-sky:#203f67;--lp-teal:#aff5e6;--lp-mint:#114841;--lp-amber:#ffdf9e;--lp-honey:#503619}
+.academy-path [hidden]{display:none!important}
+.academy-path .ap-banner{position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,4vw,32px);border-radius:20px;background:linear-gradient(115deg,#102b41,#194456);color:white}
+.academy-path .ap-banner h1{color:white;line-height:1.2;margin:10px 0}
+.academy-path .ap-kicker{font-size:.86rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#f6d697}
+.academy-path .ap-heading,.academy-path .ap-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:24px 0 16px;scroll-margin-top:105px}
+.academy-path .ap-path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:18px 0 8px}
+.academy-path .ap-path button{font-size:.96rem;min-width:0;padding:11px 3px}
+.academy-path .ap-footer{padding-top:18px;border-top:1px solid var(--border)}
+.academy-path .ap-footer .primary{margin-left:auto}
+.academy-path :is(p,li,textarea,.option,.didactic-instruction){font-size:clamp(1.05rem,1rem + .25vw,1.18rem);line-height:1.72}
+.academy-path :is(.ap-scene small,.ap-line+small,.ap-parts small){font-size:1rem}
+.academy-path :is(.lp-options,.lp-index){display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 22px}
+.academy-path :is(.lp-options,.lp-index) button{flex:1 1 auto;color:var(--text);background:var(--surface);border:1px solid var(--border);min-height:46px;padding:10px 13px;font-size:1rem;border-radius:11px;line-height:1.35}
+.academy-path .lp-options [aria-pressed=true]{background:var(--lp-sky);color:var(--lp-blue);border-color:var(--lp-blue);font-weight:750}
+.academy-path .lp-index button{flex:1 1 145px;text-align:left;border-radius:0;border:0;border-bottom:3px solid var(--border)}
+.academy-path .lp-index button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:750}
+.academy-path .lp-guide h3{font-size:1.55rem;line-height:1.3;margin-bottom:8px}
+.lp-guide>p{max-width:65ch}
+.lp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lp-example{display:flex;flex-direction:column;align-items:flex-start;background:var(--soft);border:1px solid var(--border);border-top:4px solid var(--ink);border-radius:14px;padding:18px}
+.lp-tone1{--ink:var(--lp-blue);--paper:var(--lp-sky)}
+.lp-tone2{--ink:var(--lp-teal);--paper:var(--lp-mint)}
+.lp-example small,.lp-tip b{display:block;color:var(--ink);font-weight:750;letter-spacing:.04em;font-size:.96rem}
+.lp-example button{margin-top:auto;min-height:44px}
+.academy-path mark{color:var(--ink,var(--lp-blue));background:var(--paper,var(--lp-sky));font-weight:750;padding:.04em .15em;border-radius:4px;box-decoration-break:clone}
+.academy-path .lp-example p{font-size:1.24rem;line-height:1.65;margin:12px 0 20px}
+.lp-tip{--ink:var(--lp-amber);padding:14px 20px;border-radius:12px;background:var(--lp-honey);color:var(--ink)}
+.academy-path .mt-advanced-words dt{color:var(--lp-blue);font-weight:750}
+.academy-path button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:900px){.academy-path .ap-path{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.lp-pair{grid-template-columns:1fr}.academy-path .lp-index button{flex-basis:100%;padding:8px}.academy-path .lp-options button{flex:1 1 40%;padding:9px 4px}.academy-path .ap-path button{font-size:.88rem}.academy-path .ap-banner{padding:18px}}
+
+@media(max-width:365px){.academy-path .ap-path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the lesson heading centred independently of the label length. */
+.academy-path > header.ap-banner {
+  display: block;
+  text-align: center;
+}
+.academy-path > header.ap-banner > h1 {
+  margin: 9px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.academy-path > header.ap-banner > :is(p,ul) {
+  margin-inline: auto;
+  text-align: start;
+}

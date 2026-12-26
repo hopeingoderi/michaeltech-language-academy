@@ -13,7 +13,7 @@ const labels = {
 } as const;
 const clean = (s:string) => s.replace(/^\s*[AB]:\s*/i,'').trim();
 const normalize = (s:string) => s.normalize('NFC').toLocaleLowerCase().replace(/[.!?,;:«»“”]/g,'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
-export default function ListeningMastery9({lesson:l,level='A1'}:{lesson:FoundationLesson;level?:'A1'|'B1'|'B2'|'C1'|'C2'}) {
+export default function ListeningMastery9({lesson:l,level='A1'}:{lesson:FoundationLesson;level?:'A1'|'A2'|'B1'|'B2'|'C1'|'C2'}) {
  const t=labels[l.course];
  const [deepChoices,setDeepChoices]=useState<Record<string,number>>({});
  const [source,setSource]=useState(0), [tab,setTab]=useState(0), [rate,setRate]=useState<number|undefined>(undefined), [index,setIndex]=useState(0), [reveal,setReveal]=useState(false), [choice,setChoice]=useState(''), [draft,setDraft]=useState(''), [checked,setChecked]=useState(false), [dictChecked,setDictChecked]=useState(false), [solution,setSolution]=useState(false), [error,setError]=useState(false), [scores,setScores]=useState<Record<string,boolean>>({});
