@@ -18,10 +18,10 @@ export const practice: Record<typeof a2Catalog[number]['id'], Practice> = {
     brief: "Du triffst einen Freund. Erzähle von deinem gestrigen Ausflug nach Bern.",
     turns: [["Wo warst du gestern?", "Ich bin nach Bern gefahren.", "Ich fahre morgen nach Bern.", "Gestern liegt in der Vergangenheit. Morgen beschreibt einen Plan."], ["Und was hast du dort gemacht?", "Ich habe das Museum besucht.", "Ich bin das Museum besucht.", "Besuchen braucht haben, auch wenn du dafür irgendwohin gehst."]],
     roles: ["Zeit", "Hilfsverb", "Person und Ziel", "Partizip"],
-    examples: [["Gestern", "bin", "ich nach Bern", "gefahren."], ["Am Samstag", "sind", "wir nach Thun", "gefahren."], ["Danach", "habe", "ich das Schloss", "besucht."]],
+    examples: [["Gestern", "bin", "ich nach Bern", "gefahren."], ["Am Samstag", "sind", "wir nach Thun", "gefahren."], ["Danach", "habe", "ich das Schloss", "besucht."], ["Am Morgen","hast","du den Bus","verpasst."], ["Um zehn","seid","ihr in Bern","angekommen."], ["Am Abend","hat","sie uns","abgeholt."]],
     checks: [["Wie beginnt der Satz mit Gestern?", "Gestern bin ich gewandert.", "Gestern ich bin gewandert.", "Gestern besetzt den ersten Platz. Danach folgt bin."], ["Was passt zu wir?", "Wir sind angekommen.", "Wir haben angekommen.", "Ankommen beschreibt das Erreichen eines Ziels. Verwende sein."]],
-    letter: "Gestern bin ich mit dem Zug nach Bern gefahren. Dort habe ich das Museum besucht. Dann habe ich am Fluss gegessen. Am Abend bin ich zurückgefahren.",
-    criteria: ["Tag und Ziel", "Verkehrsmittel", "Erlebnis im Perfekt"],
+    letter: "Gestern bin ich mit dem Zug nach Bern gefahren. Dort habe ich das Museum besucht. Danach habe ich am Fluss gegessen. Am Abend bin ich zurückgefahren.",
+    criteria: ["Ich nenne Tag, Ziel und Verkehrsmittel.", "Ich verwende «haben» und «sein» im Perfekt.", "Ich erzähle vier Sätze mit «danach» und einer Rückkehr."],
   },
   "a2-de-appointment": {
     scene: "Am Telefon in der Praxis",

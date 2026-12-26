@@ -1,3 +1,4 @@
+import {TripLab,TripReview,tripHints} from './TripLab';
 import {TeachingText, ColorKey} from './TeachingText';
 import {GuidedOverview,type LevelHelp} from './LessonOverview';
 import { build, type Material, type Book } from '../courses/pathways/build';
@@ -70,6 +71,7 @@ export function withBook(book:Book){
 
 function Lesson({material,onPlacement,recommendation,lessonId,userId,onBack,onComplete}:Props) {
   const l=material?.lesson ?? getA2Lesson(lessonId);
+  const trip=l.id==="a2-de-past";
   const entry=a2Catalog.find(item=>item.id===lessonId)!;
   const p=material?.practice ?? practice[entry.id], t=text[l.course], labels=lessonLabels(l.course);
   const {step,menu,footer}=useLessonPath(l.course);
@@ -123,6 +125,7 @@ function Lesson({material,onPlacement,recommendation,lessonId,userId,onBack,onCo
     {menu}
     <div role="status">{audio}</div>
     <div hidden={step!==0}>
+      {trip && <p className="ap-note">Etwa 35–45 Minuten · Du kennst «haben» und «sein» im Präsens.</p>}
       <GuidedOverview lesson={l} level={material?.level??'A2'} speak={speak} goals={l.goals}
         material={material} onPlacement={onPlacement} recommendation={recommendation}/>
     </div>
@@ -146,7 +149,7 @@ function Lesson({material,onPlacement,recommendation,lessonId,userId,onBack,onCo
         })}
         {material.legacy && <div className="ap-note"><h3>{material.legacy.title}</h3>
           <p>{material.legacy.phrase}</p><p>{material.legacy.explanation}</p></div>}
-      </div> : <FocusGuide lesson={entry} speak={speak}/>}
+      </div> : trip ? <TripLab speak={speak}/> : <FocusGuide lesson={entry} speak={speak}/>}
       <div>
 
         <h3>{t.lab}</h3><p>{t.guide}</p>
@@ -175,7 +178,9 @@ function Lesson({material,onPlacement,recommendation,lessonId,userId,onBack,onCo
     </div>
     <div hidden={step!==2}>
       <Tools course={l.course} kind="words" names={{de:['Wörter','Karten','Lücken','Wiederholen'],en:['Words','Flashcards','Fill the gap','Review'],fr:['Mots','Cartes','Texte à trous','Révision']}[l.course]}>
-      <VocabularyMastery8 level={material?.level} lesson={l} speak={speak}/>
+      <>{trip && <details><summary>Nomen mit Artikel und Plural lernen</summary>
+        {['der Zug – die Züge','der Bahnhof – die Bahnhöfe','die Fahrkarte – die Fahrkarten','der See – die Seen','die Reise – die Reisen','die Verspätung – die Verspätungen','der Anschluss – die Anschlüsse','die Anzeigetafel – die Anzeigetafeln','das Gleis – die Gleise'].map(line=><div key={line} className="ap-line"><span>{line}</span>{listen(line)}</div>)}
+      </details>}<VocabularyMastery8 level={material?.level} lesson={l} speak={speak}/></>
       <Flashcards course={l.course} level={material?.level??'A2'} context={[...l.dialogue,l.reading]} words={l.vocabulary} speak={speak} labels={labels}/>
       <A2Recall lesson={l} speak={speak}/>
       <MemoryEngine userId={userId} words={l.vocabulary} course={l.course} speak={speak}/>
@@ -231,7 +236,11 @@ function Lesson({material,onPlacement,recommendation,lessonId,userId,onBack,onCo
     <div hidden={step!==5}>
       <p className="ap-note">{t.threshold}</p>
       {material && <details><summary>{labels.reading}</summary><p style={{whiteSpace:"pre-line"}}>{l.reading}</p></details>}
-      <ExerciseEngine userId={userId} questions={l.exercises} shuffleChoices course={l.course}
+      {trip && <details><summary>Dialog anhören und Lesetext öffnen</summary>
+        {listen(l.dialogue.map(s=>s.slice(3)).join(' '),t.full)}
+        <h3>Noras Ausflug</h3><p>{l.reading}</p>
+      </details>}
+      <ExerciseEngine hints={trip?tripHints:undefined} review={trip?missed=><TripReview missed={missed}/>:undefined} userId={userId} questions={l.exercises} shuffleChoices course={l.course}
         id={l.id} onComplete={onComplete} labels={labels}/>
     </div>
     {footer}
