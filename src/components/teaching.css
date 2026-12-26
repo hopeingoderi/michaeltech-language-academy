@@ -10,3 +10,9 @@
 .level-tip{margin:1.1rem 0;padding:1rem;background:var(--surface);border-left:4px solid #c3964b;border-radius:10px}
 .level-tip summary{font-weight:720;cursor:pointer}
 .grammar-path .level-tip b{background:transparent;color:inherit}
+
+/* Match the Academy theme even when the device uses another scheme. */
+html[data-theme="dark"] .teach-0{--highlight:#203958;--foreground:#b9dcff}
+html[data-theme="dark"] .teach-1{--highlight:#103d38;--foreground:#95f1d7}
+html[data-theme="dark"] .teach-2{--highlight:#392b51;--foreground:#e0c6ff}
+html[data-theme="dark"] .teach-3{--highlight:#493619;--foreground:#ffda92}

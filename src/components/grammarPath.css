@@ -12,3 +12,5 @@
 .gp-line{border-bottom:1px solid var(--border);padding-bottom:.7em}
 .gp-line span{flex:1 1 10rem}
 .gp-line b{padding:.12em .4em}
+[data-theme="dark"] .grammar-path mark:where(:not(.teach)){background:#103d38;color:#95f1d7}
+[data-theme="dark"] .grammar-path b:where(:not(.level-tip *)){background:#203958;color:#b9dcff}
